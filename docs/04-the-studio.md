@@ -3,6 +3,11 @@
 **Status: a proposal. Nothing here is built.** `studio/index.html` is a working mock with real
 August-2026 rates behind it, so the shape can be argued with before any of it is written.
 
+**`studio/marketing.html` is the second mock**, and the one to argue with now: the same gates
+pointed at the actual job — promo, engagement and in-app cuts for the Bizzing apps — with the
+three paths (new · version · batch), the three-level timeline, and keys as the first screen. It
+opens from disk and calls nothing.
+
 This is deliberately *not* a Bizzing India tool. The pipeline in this repo happens to make
 Panchatantra films, but nothing in it is about the Panchatantra — it is a way of making video
 where structural truths are enforced rather than requested, and that generalises to any video

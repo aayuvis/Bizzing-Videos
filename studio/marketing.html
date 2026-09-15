@@ -1,0 +1,1007 @@
+<title>Bizzing Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* ---- tokens: the app's own (bizzingindia.com/app/tokens.css), dark derived ---- */
+:root{
+  --ground:#efecfa; --card:#ffffff; --card2:#f6f4fc; --line:rgba(30,20,70,.10); --line2:rgba(30,20,70,.22);
+  --text:#1e1440; --muted:#7b719c; --accent:#5b3fd6; --accent-soft:rgba(91,63,214,.10); --accent-ink:#ffffff;
+  --good:#1fa971; --good-soft:rgba(31,169,113,.12); --bad:#d2544f; --bad-soft:rgba(210,84,79,.12);
+  --lit:#e9a13b; --lit-soft:rgba(233,161,59,.16); --verm:#d94f3d; --sage:#7a9a6a; --sage-soft:rgba(122,154,106,.18); --mist:#cdc9dd;
+  --shadow:0 1px 2px rgba(30,20,70,.05),0 8px 24px rgba(30,20,70,.06);
+  --display:'Fraunces',Georgia,serif; --body:'Hanken Grotesk','Segoe UI',sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --pill:999px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#14102a; --card:#1d1740; --card2:#241d4d; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.22);
+    --text:#efecfa; --muted:#a199c4; --accent:#9b86f0; --accent-soft:rgba(155,134,240,.16); --accent-ink:#14102a;
+    --good:#3fc98f; --good-soft:rgba(63,201,143,.16); --bad:#e8736e; --bad-soft:rgba(232,115,110,.16);
+    --lit:#f0b354; --lit-soft:rgba(240,179,84,.18); --verm:#ef6a58; --sage:#93b384; --sage-soft:rgba(147,179,132,.2); --mist:#4a4370;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#14102a; --card:#1d1740; --card2:#241d4d; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.22);
+  --text:#efecfa; --muted:#a199c4; --accent:#9b86f0; --accent-soft:rgba(155,134,240,.16); --accent-ink:#14102a;
+  --good:#3fc98f; --good-soft:rgba(63,201,143,.16); --bad:#e8736e; --bad-soft:rgba(232,115,110,.16);
+  --lit:#f0b354; --lit-soft:rgba(240,179,84,.18); --verm:#ef6a58; --sage:#93b384; --sage-soft:rgba(147,179,132,.2); --mist:#4a4370;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--text);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:26px;line-height:1.2}
+h2{font-size:20px;line-height:1.25}
+h3{font-size:16px;line-height:1.3}
+p{margin:0}
+.mono{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.money{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px}
+.money.big{font-size:22px;font-weight:700}
+
+/* ---- shell ---- */
+.app{height:100%;display:grid;grid-template-rows:auto 1fr;}
+.top{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.wordmark{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.wordmark span{color:var(--accent)}
+.top .jobname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:14px}
+.body{display:grid;grid-template-columns:232px minmax(0,1fr) 296px;min-height:0}
+.rail{border-right:1px solid var(--line);padding:16px 12px;overflow:auto;background:var(--card2)}
+.main{overflow:auto;padding:22px 24px 60px}
+.side{border-left:1px solid var(--line);padding:16px 14px;overflow:auto;background:var(--card2);display:flex;flex-direction:column;gap:14px}
+.wrap{max-width:980px}
+
+/* ---- chips & pills ---- */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:var(--pill);font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.chip.ok{color:var(--good);border-color:transparent;background:var(--good-soft)}
+.chip.no{color:var(--bad);border-color:transparent;background:var(--bad-soft)}
+.chip.warn{color:#8a5a0a;border-color:transparent;background:var(--lit-soft)}
+:root[data-theme="dark"] .chip.warn{color:var(--lit)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.warn{color:var(--lit)}}
+.chip.acc{color:var(--accent);border-color:transparent;background:var(--accent-soft)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+
+/* ---- buttons ---- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--card);font-weight:600;font-size:14px;line-height:1}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--accent)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn kbd{font:11px var(--mono);opacity:.7;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.actions .spacer{flex:1}
+
+/* ---- forms ---- */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.field .hint{font-size:12.5px;color:var(--muted)}
+input[type=text],input[type=password],input[type=number],select,textarea{padding:9px 11px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card);width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{resize:vertical;min-height:64px;line-height:1.45}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
+.seg button{padding:8px 12px;border:0;background:transparent;font-weight:600;font-size:13.5px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);cursor:pointer}
+.check.on{border-color:var(--accent);background:var(--accent-soft)}
+.check input{margin-top:3px}
+
+/* ---- cards ---- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.card.lift{box-shadow:var(--shadow);border-color:transparent}
+.card.pick{cursor:pointer;transition:border-color .12s}
+.card.pick:hover{border-color:var(--accent)}
+.card.pick.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.head{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.head .sub{color:var(--muted);max-width:62ch}
+.note{padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:13.5px}
+.note.warn{border-color:var(--lit);background:var(--lit-soft)}
+.note.bad{border-color:var(--bad);background:var(--bad-soft)}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line2)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tscroll{overflow-x:auto}
+
+/* ---- ladder (rail) ---- */
+.ladder{display:flex;flex-direction:column;gap:2px}
+.gate{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;padding:8px 8px;border-radius:var(--r-sm);text-align:left;border:0;background:transparent;width:100%}
+.gate .n{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:700 10px var(--mono);color:var(--muted);margin-top:2px}
+.gate .t{font-weight:600;font-size:13.5px;line-height:1.25}
+.gate .d{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.gate .c{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.gate.done .n{background:var(--good);border-color:var(--good);color:#fff}
+.gate.live{background:var(--card);box-shadow:var(--shadow)}
+.gate.live .n{border-color:var(--accent);color:var(--accent)}
+.gate.wait{opacity:.6}
+.gate.skip{display:none}
+.railhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 8px 8px}
+.rail .path{font-size:12px;color:var(--muted)}
+
+/* ---- ledger (side) ---- */
+.meter{display:flex;flex-direction:column;gap:6px}
+.meter .bar{height:10px;border-radius:var(--pill);background:var(--line);overflow:hidden;position:relative}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:var(--pill)}
+.meter .bar i.fc{background:var(--lit);opacity:.55}
+.meter.over .bar i.fc{background:var(--bad);opacity:.7}
+.meter .nums{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+.meter.over .nums b{color:var(--bad)}
+.env{display:flex;height:8px;border-radius:var(--pill);overflow:hidden;gap:1px}
+.env i{display:block}
+.envkey{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;font-size:12px;align-items:center}
+.envkey i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ledger{display:flex;flex-direction:column;gap:0;font-size:12.5px}
+.ledger .li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ledger .li .w{line-height:1.3}
+.ledger .li .g{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.ledger .li .m{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.ledger .li.free .m{color:var(--muted)}
+.keys-mini{display:flex;flex-direction:column;gap:6px}
+
+/* ---- keys screen ---- */
+.keyrow{display:grid;grid-template-columns:1fr;gap:12px}
+.keyline{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.keyline:last-child{border-bottom:0}
+.keyline .v{font-family:var(--mono);font-size:12.5px}
+.pw{display:flex;gap:8px;align-items:center}
+.pw input{flex:1}
+pre.env{white-space:pre;font:12.5px/1.5 var(--mono);padding:12px 14px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);overflow:auto;margin:0}
+
+/* ---- home ---- */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.paths .card h3{margin-bottom:6px}
+.paths .steps{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+.cal{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
+.cal .h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:4px 6px}
+.cal .lab{font-weight:600;font-size:13px;padding:8px 6px;color:var(--muted)}
+.cal .cell{min-height:52px;border:1px dashed var(--line2);border-radius:var(--r-sm);padding:6px}
+.cal .job{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);font-size:12.5px;line-height:1.3;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.cal .job:hover{border-color:var(--accent)}
+.cal .job .st{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.src{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:13px;align-items:center}
+.src .id{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* ---- brief ---- */
+.budget{display:flex;flex-direction:column;gap:10px}
+.budget .in{display:flex;align-items:center;gap:8px;font-family:var(--mono)}
+.budget .in span{font-size:22px;font-weight:700}
+.budget .in input{width:120px;font-size:22px;font-weight:700;font-family:var(--mono)}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.reco{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;align-items:baseline}
+.reco .a{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.reco .on{color:var(--accent);font-weight:700}
+.reco .on .a{color:var(--accent)}
+.prof{display:flex;flex-direction:column;gap:6px}
+.prof .p{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);cursor:pointer}
+.prof .p.on{border-color:var(--accent);background:var(--accent-soft)}
+.prof .ar{width:28px;height:28px;border-radius:5px;background:var(--mist);display:grid;place-items:center}
+.prof .ar i{display:block;background:var(--accent);border-radius:2px}
+.prof .p .d{font-size:12px;color:var(--muted)}
+
+/* ---- treatments ---- */
+.treat .thumb{aspect-ratio:16/9;border-radius:var(--r-sm);position:relative;overflow:hidden;margin-bottom:10px;background:var(--mist)}
+.treat .thumb svg{width:100%;height:100%;display:block}
+.treat .titles{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.treat .titles label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.treat .titles input{margin-top:3px}
+.treat .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* ---- beats ---- */
+.beats td.vo{min-width:260px}
+.beats textarea{min-height:44px;padding:6px 8px;font-size:13.5px}
+.beats .cue{font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:2px}
+.beats .cue b{color:var(--accent)}
+.beats select{padding:5px 8px;font-size:13px}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.tag.fact{background:var(--accent-soft);color:var(--accent)}
+.tag.mood{background:var(--lit-soft);color:#8a5a0a}
+:root[data-theme="dark"] .tag.mood{color:var(--lit)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.mood{color:var(--lit)}}
+.tag.none{background:var(--line);color:var(--muted)}
+.tot{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;padding:10px 0}
+
+/* ---- timeline ---- */
+.tl{position:relative;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);padding:14px 14px 10px;overflow:hidden}
+.tl .rowl{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;margin-bottom:6px}
+.tl .rowl .l{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tl .track{position:relative;height:30px;display:flex;gap:2px}
+.tl .track.blocks{height:24px}
+.tl .track.heat{height:8px;border-radius:4px;overflow:hidden}
+.tl .blk,.tl .bt{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 7px;font-size:11.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;position:relative}
+.tl .blk{color:#fff;opacity:.92}
+.tl .bt{border:1px solid var(--line2);background:var(--card2);cursor:grab;justify-content:space-between;gap:6px}
+.tl .bt:active{cursor:grabbing}
+.tl .bt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);background:var(--accent-soft)}
+.tl .bt .id{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.tl .bt .rh{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--verm)}
+.tl .bt.over{border-style:dashed}
+.tl canvas{width:100%;height:44px;display:block;border-radius:6px;background:var(--card2)}
+.tl .heat i{display:block;height:100%}
+.tl .ph{position:absolute;top:10px;bottom:6px;width:2px;background:var(--verm);pointer-events:none;z-index:2}
+.tl .ph::after{content:"";position:absolute;top:-4px;left:-4px;border:5px solid transparent;border-top:6px solid var(--verm)}
+.tl .ruler{display:grid;grid-template-columns:64px 1fr;gap:10px;margin-top:4px}
+.tl .ruler .r{display:flex;justify-content:space-between;font:10.5px var(--mono);color:var(--muted)}
+.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.transport .tc{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;min-width:110px}
+.kbd{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.kbd kbd{font:11px var(--mono);border:1px solid var(--line2);border-radius:4px;padding:1px 5px;color:var(--text)}
+.editor{margin-top:14px}
+.editor .g{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.editor .props{display:flex;flex-direction:column;gap:10px}
+.editor .props .field label{font-size:12px}
+.b-story{background:var(--sage)} .b-app{background:var(--accent)} .b-lesson{background:var(--lit)} .b-cta{background:var(--verm)} .b-title{background:var(--mist);color:var(--text)!important}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+
+/* ---- contact sheet ---- */
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.asset{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.asset.flag{border-color:var(--bad)}
+.asset .img{aspect-ratio:16/9;background:var(--mist);position:relative}
+.asset .img svg{width:100%;height:100%;display:block}
+.asset .img.v{aspect-ratio:9/16;max-height:200px}
+.asset .img.s{aspect-ratio:1/1}
+.asset .m{padding:8px 10px;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.asset .m .nm{font-family:var(--mono);font-size:11.5px}
+.asset .m .why{color:var(--bad);font-size:12px;line-height:1.35}
+.asset .m .row{gap:6px}
+.asset .stamp{position:absolute;right:6px;bottom:6px;font:10px var(--mono);background:rgba(0,0,0,.55);color:#fff;padding:2px 5px;border-radius:4px}
+
+/* ---- review ---- */
+.stage{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;position:relative;background:#1a1438;box-shadow:var(--shadow)}
+.stage svg{width:100%;height:100%;display:block}
+.stage .stamp{position:absolute;left:10px;top:10px;font:11px var(--mono);background:rgba(0,0,0,.6);color:#fff;padding:4px 8px;border-radius:5px}
+.stage .stamp.stale{background:var(--bad)}
+.stage .shot{position:absolute;right:10px;top:10px;font:11px var(--mono);background:rgba(0,0,0,.6);color:#fff;padding:4px 8px;border-radius:5px}
+.notes{display:flex;flex-direction:column;gap:8px}
+.notes .n{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:13.5px}
+.notes .n .sh{font-family:var(--mono);font-size:11.5px;color:var(--accent);padding-top:2px}
+.notes .n.done{opacity:.55;text-decoration:line-through}
+.shotstrip{display:flex;gap:4px;flex-wrap:wrap}
+.shotstrip i{display:inline-block;padding:3px 7px;border-radius:5px;font:11px var(--mono);background:var(--line);color:var(--muted)}
+.shotstrip i.chg{background:var(--lit-soft);color:#8a5a0a}
+:root[data-theme="dark"] .shotstrip i.chg{color:var(--lit)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shotstrip i.chg{color:var(--lit)}}
+
+/* ---- ship ---- */
+.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.out{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.out.on{border-color:var(--accent);background:var(--accent-soft)}
+.out .fr{border-radius:6px;background:var(--mist);display:grid;place-items:center;font:11px var(--mono);color:var(--text);overflow:hidden}
+.out .fr.r169{aspect-ratio:16/9} .out .fr.r916{aspect-ratio:9/16;max-height:160px;width:90px} .out .fr.r11{aspect-ratio:1/1;width:120px}
+.out .d{font-size:12px;color:var(--muted);line-height:1.35}
+
+/* ---- batch ---- */
+.batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+
+/* ---- responsive ---- */
+@media (max-width:1080px){.body{grid-template-columns:200px minmax(0,1fr)}.side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){
+  .body{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  .rail{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
+  .ladder{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .gate{grid-template-columns:18px 1fr;min-width:150px}
+  .gate .d,.gate .c{display:none}
+  .main{padding:16px 16px 60px}
+  .grid2,.grid3,.paths{grid-template-columns:1fr}
+  .editor .g{grid-template-columns:1fr}
+  .keyline{grid-template-columns:1fr}
+  .cal{grid-template-columns:90px repeat(4,140px);overflow-x:auto}
+  .top .jobname{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app" id="app">
+  <div class="top">
+    <div class="wordmark">Bizzing <span>Studio</span></div>
+    <div class="jobname" id="jobname"></div>
+    <div id="topchips" class="row" style="gap:6px"></div>
+  </div>
+  <div class="body">
+    <nav class="rail" id="rail" aria-label="Gates"></nav>
+    <main class="main" id="main"></main>
+    <aside class="side" id="side" aria-label="Ledger"></aside>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   BIZZING STUDIO — a clickable mock of the marketing-video console.
+   Nothing here calls a model. The key never leaves this page: it is held
+   in memory, shown masked, and formatted for .env.local on request.
+   Rates are the repo's own (docs/04, dated Aug 2026) and are marked as such.
+   ===================================================================== */
+
+// ---- rates (docs/04-the-studio.md, Aug 2026; the real adapters self-report) ----
+var RATE = { img_fast:0.02, img_pro:0.134, veo_fast:0.15, veo_std:0.75, kling:0.10, tts_min:0.03, words:0.01 };
+var CONTINGENCY = 0.24;
+
+var ARCH = {
+  stills:     { name:"Narrated stills",       assetRate:RATE.img_fast, motion:0,             takes:1.2, rank:0 },
+  composited: { name:"Composited cut-out",    assetRate:0.04,          motion:0,             takes:1.3, rank:1 },
+  storybook:  { name:"Interpolated storybook",assetRate:RATE.img_pro,  motion:0,             takes:1.4, rank:2 },
+  hybrid:     { name:"Hybrid",                assetRate:0.05,          motion:RATE.veo_fast, takes:1.8, rank:3 },
+  i2v:        { name:"Keyframe → motion",     assetRate:0.04,          motion:RATE.kling,    takes:2.5, rank:4 },
+  gen:        { name:"Pure generative",       assetRate:0,             motion:RATE.veo_std,  takes:3.0, rank:5 }
+};
+
+var PRODUCTS = {
+  india:   { name:"Bizzing India",   voice:"en-IN-Chirp3-HD-Laomedeia @ 1.02", badge:"🪔 Katha" },
+  bee:     { name:"Bizzing Bee",     voice:"(app narrator)",                    badge:"" },
+  finance: { name:"Bizzing Finance", voice:"(app narrator)",                    badge:"" }
+};
+
+// the eight films, from studio/projects/bizzing-india.json
+var FILMS = [
+  { id:"pt-talkative-tortoise", title:"The Tortoise Who Had to Have the Last Word", secs:86.13,  prim:"carry" },
+  { id:"pt-monkey-crocodile",   title:"The Monkey Who Kept His Heart in a Tree",    secs:119.83, prim:"ride"  },
+  { id:"jt-crocodile-rock",     title:"The Rock That Answered Back",                secs:133.79, prim:"rock"  },
+  { id:"pt-monkey-wedge",       title:"The Monkey and the Wedge",                   secs:108.83, prim:"troop" },
+  { id:"jt-partridge-elders",   title:"Who Was Here First?",                        secs:112.54, prim:"scale" },
+  { id:"jt-monkey-gardener",    title:"The Monkeys Who Watered the Garden",         secs:118.29, prim:"world" },
+  { id:"jt-golden-goose",       title:"The Goose Who Gave Gold",                    secs:117.75, prim:"count" },
+  { id:"fk-ridley-night",       title:"The Night the Sea Comes Ashore",             secs:171.04, prim:"many"  }
+];
+
+// tortoise cue list, seg names exactly as films/pt-talkative-tortoise/scenes.json.
+// Per-seg lengths here are illustrative; the tool measures them from the clip.
+var TORTOISE_SEGS = [
+  ["hook",7.2,"lake-full"],["0",8.1,"lake-full"],["1",9.4,"lake-dry"],["2",8.8,"lake-dry"],["3",9.1,"lake-dry"],
+  ["4",8.6,"sky-gold"],["5",9.9,"village-air"],["6",8.3,"sky-gold"],["7",8.5,"sky-gold"],["moral",8.23,"lake-night"]
+];
+
+var PROFILES = {
+  episode:{ name:"Episode",  where:"YouTube",          ar:"16:9", d:"Title card, end card, the badge. Made for Kids on, comments off." },
+  short:  { name:"Short",    where:"YouTube Shorts",   ar:"9:16", d:"Hook in 3s. Safe-zone crop. Captions burned in." },
+  reel:   { name:"Reel",     where:"Instagram",        ar:"9:16", d:"Parent-facing. CTA to the app. Captions burned in." },
+  inapp:  { name:"In-app",   where:"the app",          ar:"1:1",  d:"No title card, no CTA, no link. ≤ 6 MB for the offline PWA." }
+};
+
+var GATES = {
+  brief:  { n:"Brief",                 d:"Budget first. Product, platform, audience, runtime." },
+  treat:  { n:"Packaging & treatment", d:"Three routes, each with a title and a thumbnail. Pick or merge." },
+  beats:  { n:"Beat sheet",            d:"Every line, typed and priced. This is the script." },
+  cut:    { n:"Radio cut & animatic",  d:"Hear it before you see it. This is the pacing." },
+  sheet:  { n:"Contact sheet",         d:"Every asset on one page, judged in one call." },
+  batch:  { n:"Contact sheet × N",     d:"One page for the whole batch." },
+  review: { n:"Review cut",            d:"720p, stamped. Notes re-render only what moved." },
+  ship:   { n:"Version out & ship",    d:"Cutdowns from one library. Publishing stays human." }
+};
+var PATHS = { new:["brief","treat","beats","cut","sheet","review","ship"], version:["brief","beats","cut","review","ship"], batch:["brief","batch","ship"] };
+
+// ---- canned proposals (what the model would return) ----
+var TREATMENTS = [
+  { k:"rulebook", name:"The rulebook", pitch:"Eight things the app refuses to do, said plainly to a parent. No story clips — just the rules and one screen of the parent page.",
+    titles:["Your kid's app has no ads. Here's why that took work.","8 rules we wrote before we wrote a line of code","What a children's app owes a parent"],
+    thumb:{bg:"#5b3fd6", fg:"#e9a13b", shape:"list"}, secs:60, beats:8, cost:"cheapest", risk:"Dry. Lives or dies on the hook." },
+  { k:"tortoise", name:"Meet the tortoise", pitch:"Open on the film's own hook, in the app's own narrator. One rule surfaces from the story. The app appears once, at the end.",
+    titles:["The tortoise who could not stop talking","A Panchatantra story, told the way it's told","Why our tortoise sounds like your grandmother's"],
+    thumb:{bg:"#e9a13b", fg:"#7a9a6a", shape:"tortoise"}, secs:90, beats:10, cost:"reuses film 1", risk:"Story-first means the app is 5 seconds in 90. That is the point." },
+  { k:"family", name:"Ask your family", pitch:"Diaspora nostalgia, parent voice. \"The stories you grew up with\" — and the one line that says why the narrator is Indian.",
+    titles:["The stories you grew up with, for the kid you're raising","We recorded 646 clips again. Because of one name.","An Indian narrator was the point"],
+    thumb:{bg:"#d94f3d", fg:"#efecfa", shape:"family"}, secs:45, beats:7, cost:"cheap", risk:"Warmest. Closest to an ad. Watch the tone." }
+];
+
+function tortoiseBeats(){
+  var pick = { hook:"hook", story:["3","4","5"] };
+  var b = [];
+  b.push(beat("hook","title","fact","hook", null, 7.2, "app", "exists"));
+  pick.story.forEach(function(s){
+    var seg = TORTOISE_SEGS.filter(function(x){return x[0]===s})[0];
+    b.push(beat(s,"story","fact", s==="4"?"rehook":"open", null, seg[1], "app","exists", seg[2]));
+  });
+  b.push(beat("app","app","fact","payoff","Every Bizzing India story, in the app — the same tortoise, the same voice.",5.0,"tts","capture"));
+  b.push(beat("cta","cta","fact","close","Bizzing India. Link below.",3.0,"tts","exists"));
+  return b;
+}
+function explainerBeats(){
+  return [
+    beat("hook","title","fact","hook","Your kid's app has no ads. Here's why that took work.",4.4,"tts","new"),
+    beat("r1","lesson","fact","open","Every Bizzing app takes no ads and tracks no child. Not as a setting — as a rule in the code.",6.8,"tts","new"),
+    beat("app","app","fact","payoff","This is the parent page. It is the only place money is ever mentioned.",5.2,"tts","capture"),
+    beat("story","story","mood","rehook","The stories are the point. The Tortoise Who Had to Have the Last Word — told the way it's told, with an Indian narrator.",8.9,"tts","exists","lake-full"),
+    beat("r2","lesson","fact","open","Every story wears a badge: Katha, a story as it's told. Itihaas, what evidence shows. Aaj, how it lives today.",8.6,"tts","new"),
+    beat("r3","lesson","mood","rehook","And the one thing we refused to draw…",2.6,"tts","new"),
+    beat("r4","lesson","fact","payoff","Nothing sacred to anyone is ever the villain. The Forgetting is a grey mist — on purpose.",6.4,"tts","new"),
+    beat("cta","cta","fact","close","Bizzing India. For the stories you grew up with. Link below.",4.2,"tts","exists")
+  ];
+}
+function beat(id,type,load,role,vo,secs,src,asset,plate){
+  return { id:id, type:type, load:load, role:role, vo:vo, secs:secs, src:src, asset:asset, plate:plate||null, trimH:0, trimT:0 };
+}
+
+// ---- state ----
+var state = {
+  screen:"keys",
+  keys:{ gemkey:"", gdrive:"" }, keyShown:false, keyChecked:null,
+  job:null,
+  jobs:[
+    { id:"ep9",   name:"Ep 9 · The Goose Who Gave Gold",  plat:"youtube", week:0, at:"review", path:"new" },
+    { id:"tsh",   name:"Tortoise · Story Short",          plat:"shorts",  week:0, at:"cut",    path:"version" },
+    { id:"ads",   name:"Why we don't run ads",            plat:"reels",   week:0, at:"beats",  path:"new" },
+    { id:"bank",  name:"Bizzington · the bank",           plat:"inapp",   week:1, at:"brief",  path:"new" },
+    { id:"b8",    name:"8 Story Shorts (batch)",          plat:"shorts",  week:1, at:"batch",  path:"batch" },
+    { id:"badge", name:"Why every story wears a badge",   plat:"reels",   week:2, at:"brief",  path:"new" }
+  ],
+  ledger:[], spent:0,
+  sel:null, playing:false, t:0, _raf:null, _last:0,
+  notes:[], changed:{}, renderedAt:null, noteDraft:"", noteShot:"",
+  sheet:null, treat:null, titlePick:{}, outs:{episode:false,short:true,reel:true,inapp:false},
+  batchSel:{}, batchDone:false, released:false, drag:null
+};
+
+// ---- helpers ----
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+var money = function(n){ return "$"+(Math.round(n*100)/100).toFixed(2); };
+var mmss = function(t){ t=Math.max(0,t); var m=Math.floor(t/60), s=t-m*60; return m+":"+(s<10?"0":"")+s.toFixed(1); };
+var now = function(){ var d=new Date(); return d.toTimeString().slice(0,8); };
+function setPath(o,p,v){ var ks=p.split("."); for(var i=0;i<ks.length-1;i++){ o=o[ks[i]]; } o[ks[ks.length-1]]=v; }
+function getPath(o,p){ return p.split(".").reduce(function(a,k){ return a==null?a:a[k]; },o); }
+function beatDur(b){ return Math.max(0.5, b.secs - b.trimH - b.trimT); }
+function totalSecs(j){ return j.beats.reduce(function(a,b){ return a+beatDur(b); },0); }
+
+function keyLooksRight(k){ k=(k||"").trim(); return k.length>=35 && /^AIza[0-9A-Za-z_\-]+$/.test(k); }
+function maskKey(k){ if(!k) return "—"; return k.slice(0,6)+"…"+k.slice(-4); }
+
+// ---- cost model ----
+function beatCost(b, j){
+  var a = ARCH[j.arch]; var c = 0;
+  if (b.src==="tts" && b.vo) c += (beatDur(b)/60)*RATE.tts_min;
+  if (b.asset==="new"){
+    if (b.load==="mood" && a.motion) c += beatDur(b)*a.motion*a.takes;
+    else c += a.assetRate*a.takes;
+  }
+  return c;
+}
+function parts(j){
+  var words = j.path==="new" ? (3*RATE.words + RATE.words) : (j.path==="version"? RATE.words : 0);
+  var thumbs = j.path==="new" ? 3*RATE.img_fast : (j.path==="batch" ? (countBatch()*RATE.img_fast) : RATE.img_fast);
+  var voice=0, stills=0, motion=0;
+  (j.beats||[]).forEach(function(b){
+    var a=ARCH[j.arch];
+    if (b.src==="tts" && b.vo) voice += (beatDur(b)/60)*RATE.tts_min;
+    if (b.asset==="new"){ if (b.load==="mood" && a.motion) motion += beatDur(b)*a.motion*a.takes; else stills += a.assetRate*a.takes; }
+  });
+  var sub = words+thumbs+voice+stills+motion;
+  return { words:words, thumbs:thumbs, voice:voice, stills:stills, motion:motion, cont:sub*CONTINGENCY, total:sub*(1+CONTINGENCY) };
+}
+function forecast(j){ return parts(j).total; }
+function countBatch(){ var n=0; for(var k in state.batchSel) if(state.batchSel[k]) n++; return n||FILMS.length; }
+function gateCost(g, j){
+  var p = parts(j);
+  switch(g){
+    case "brief": return 0;
+    case "treat": return 3*RATE.words + p.thumbs;
+    case "beats": return RATE.words;
+    case "cut":   return p.voice;
+    case "sheet": return p.stills + p.motion;
+    case "batch": return p.thumbs + p.voice;
+    case "review": return 0;
+    case "ship":  return 0;
+  } return 0;
+}
+// what each archetype would cost for this brief (new path) — drives the budget ladder
+function archLadder(j){
+  return Object.keys(ARCH).filter(function(k){return k!=="composited"}).map(function(k){
+    var jj = Object.assign({}, j, {arch:k}); return { k:k, name:ARCH[k].name, cost:forecast(jj), rank:ARCH[k].rank };
+  }).sort(function(a,b){return a.rank-b.rank});
+}
+function recommendArch(j){
+  if (j.path!=="new") return "composited";
+  var lad = archLadder(j), best="stills";
+  lad.forEach(function(r){ if (r.cost<=j.budget) best=r.k; });
+  return best;
+}
+
+// ---- job lifecycle ----
+function newJob(path){
+  var j = {
+    path:path, product:"india", kind: path==="version"?"engagement":"promo",
+    platforms: path==="version"?{short:true,reel:true,inapp:false,episode:false}:{reel:true,short:true,inapp:false,episode:false},
+    audience: path==="version"?"both":"parent", budget: path==="new"?25:5, runtime: path==="new"?60:40,
+    source:"pt-talkative-tortoise", narrator: path==="version"?"app":"tts", arch:"composited",
+    template:"storyShort", beats:[], name: path==="new"?"Why we don't run ads":(path==="version"?"Tortoise · Story Short":"8 Story Shorts"),
+    approved:{}
+  };
+  j.arch = recommendArch(j);
+  state.job=j; state.sel=null; state.notes=[]; state.changed={}; state.renderedAt=null; state.sheet=null; state.treat=null; state.titlePick={}; state.batchDone=false; state.released=false;
+  state.screen="brief";
+}
+function ensureBeats(j){
+  if (j.beats.length) return;
+  j.beats = j.path==="version" ? tortoiseBeats() : explainerBeats();
+  if (j.path==="version"){ j.beats.forEach(function(b){ if(b.src==="tts") b.src = j.narrator==="app"?"tts":"tts"; }); }
+}
+function ensureSheet(j){
+  if (state.sheet) return;
+  state.sheet = [
+    { id:"thumb-a", kind:"thumb", ar:"v", ok:true,  cost:RATE.img_fast, art:{bg:"#5b3fd6",fg:"#e9a13b",shape:"list"} },
+    { id:"thumb-b", kind:"thumb", ar:"v", ok:false, cost:RATE.img_fast, art:{bg:"#e9a13b",fg:"#5b3fd6",shape:"text"},
+      why:"Generated lettering in the image. Titles are composited in the app's own type. Redraw without text." },
+    { id:"thumb-c", kind:"thumb", ar:"v", ok:true,  cost:RATE.img_fast, art:{bg:"#d94f3d",fg:"#efecfa",shape:"family"} },
+    { id:"parent-page", kind:"capture", ar:"h", ok:true, cost:0, art:{bg:"#efecfa",fg:"#5b3fd6",shape:"ui"}, note:"screen capture — $0" },
+    { id:"lake-full", kind:"plate", ar:"h", ok:true, cost:0, art:{bg:"#e9a13b",fg:"#7a9a6a",shape:"lake"}, note:"exists · film 1 — $0" },
+    { id:"badge-card", kind:"composite", ar:"h", ok:true, cost:0, art:{bg:"#1e1440",fg:"#e9a13b",shape:"badge"}, note:"set in Fraunces by cards.js — $0" },
+    { id:"mist-plate", kind:"plate", ar:"h", ok:false, cost:RATE.img_fast*1.2, art:{bg:"#cdc9dd",fg:"#7b719c",shape:"face"},
+      why:"A face in the mist. Vismriti is impersonal, deliberately — nothing sacred to anyone is the antagonist. Redraw." },
+    { id:"end-card", kind:"composite", ar:"h", ok:true, cost:0, art:{bg:"#5b3fd6",fg:"#efecfa",shape:"end"}, note:"composited — $0" }
+  ];
+}
+
+function log(gate, what, cost){
+  state.ledger.unshift({ t:now(), gate:gate, what:what, cost:cost||0 });
+  state.spent += (cost||0);
+}
+function curIdx(){ var j=state.job; if(!j) return -1; return PATHS[j.path].indexOf(state.screen); }
+function advance(){
+  var j=state.job; if(!j) return;
+  var seq=PATHS[j.path], i=seq.indexOf(state.screen); if(i<0) return;
+  var g=seq[i];
+  if (!j.approved[g]){
+    var c=gateCost(g,j);
+    if (forecast(j)>j.budget && c>0){ log(g,"Refused: forecast "+money(forecast(j))+" is over the cap "+money(j.budget),0); render(); return; }
+    j.approved[g]=true;
+    log(g, GATES[g].n+" approved", c);
+    if (g==="review"){ state.notes.forEach(function(n){n.done=true}); }
+  }
+  if (i<seq.length-1){ state.screen=seq[i+1]; prime(); }
+  render();
+}
+function goto(g){ var j=state.job; if(!j) return; var seq=PATHS[j.path]; var i=seq.indexOf(g); var cur=seq.indexOf(state.screen); if(i<=cur || j.approved[seq[i-1]]){ state.screen=g; prime(); render(); } }
+function prime(){
+  var j=state.job; if(!j) return;
+  if (state.screen==="beats"||state.screen==="cut"||state.screen==="review") ensureBeats(j);
+  if (state.screen==="sheet") ensureSheet(j);
+  if (state.screen==="review" && !state.renderedAt){ state.renderedAt=now(); log("review","Rendered "+j.beats.length+" shots · "+mmss(totalSecs(j))+" · local, $0",0); }
+  if (state.screen==="cut" && state.sel==null) state.sel = j.beats[0] && j.beats[0].id;
+}
+
+// ---- render ----
+function render(){
+  $("rail").innerHTML = renderRail();
+  $("side").innerHTML = renderSide();
+  var j=state.job;
+  $("jobname").textContent = j ? (PRODUCTS[j.product].name+" · "+j.name+" · "+(j.path==="new"?"new":j.path)) : "";
+  $("topchips").innerHTML = '<span class="chip '+(keyLooksRight(state.keys.gemkey)?"ok":"no")+'"><i class="dot"></i>GEMKEY '+(keyLooksRight(state.keys.gemkey)?"set":"missing")+'</span>'
+    + (j ? '<span class="chip acc">'+esc(ARCH[j.arch].name)+'</span>' : '');
+  var m=$("main");
+  var R = { keys:renderKeys, home:renderHome, brief:renderBrief, treat:renderTreat, beats:renderBeats, cut:renderCut, sheet:renderSheet, batch:renderBatch, review:renderReview, ship:renderShip };
+  m.innerHTML = '<div class="wrap">'+R[state.screen]()+'</div>';
+  if (state.screen==="cut") drawWave();
+  var f=m.querySelector("[data-autofocus]"); if(f) f.focus();
+}
+
+function renderRail(){
+  var j=state.job;
+  var path = j?j.path:"new";
+  var seq = PATHS[path];
+  var cur = j?seq.indexOf(state.screen):-1;
+  var html = '<div class="railhead"><span class="eyebrow">Gates</span><span class="path">'+(j?(path==="new"?"new video · 7":path==="version"?"version · 5":"batch · 3"):"no job")+'</span></div><div class="ladder">';
+  seq.forEach(function(g,i){
+    var st = !j ? "wait" : (j.approved[g] ? "done" : (i===cur ? "live" : "wait"));
+    var c = j ? gateCost(g,j) : 0;
+    html += '<button class="gate '+st+'" data-act="goto" data-g="'+g+'" '+(!j?"disabled":"")+'>'
+      + '<span class="n">'+(st==="done"?"✓":(i+1))+'</span>'
+      + '<span><span class="t">'+esc(GATES[g].n)+'</span><span class="d" style="display:block">'+esc(GATES[g].d)+'</span></span>'
+      + '<span class="c">'+(j?(c>0?money(c):"$0"):"")+'</span></button>';
+  });
+  html += '</div>';
+  if (j) html += '<div style="margin:14px 8px 0" class="small muted">'+(path==="version"?"Assets and voice come from the film. Nothing is drawn.":path==="batch"?"One brief, one sheet, one approval.":"Everything before gate 5 costs cents.")+'</div>';
+  html += '<div style="margin:14px 8px 0"><button class="btn sm ghost" data-act="home">← All jobs</button></div>';
+  return html;
+}
+
+function renderSide(){
+  var j=state.job;
+  var html='';
+  if (j){
+    var f=forecast(j), cap=j.budget, over=f>cap, p=parts(j);
+    var pct=function(x){ return Math.min(100, 100*x/cap); };
+    html += '<div class="meter '+(over?"over":"")+'"><div class="eyebrow">Budget</div>'
+      + '<div class="bar"><i class="fc" style="width:'+pct(f)+'%"></i><i style="width:'+pct(state.spent)+'%"></i></div>'
+      + '<div class="nums"><span>spent '+money(state.spent)+'</span><b>forecast '+money(f)+'</b><span>cap '+money(cap)+'</span></div>'
+      + (over?'<div class="note bad small">Forecast is over the cap. The next paid gate will refuse until you cut beats, drop motion, or raise the cap.</div>':'')
+      + '</div>';
+    var tot=p.total||1;
+    var seg=function(v,c){ return v>0?'<i style="width:'+(100*v/tot)+'%;background:'+c+'"></i>':''; };
+    html += '<div><div class="eyebrow" style="margin-bottom:6px">Envelope</div><div class="env">'
+      + seg(p.words,"var(--mist)") + seg(p.thumbs,"var(--sage)") + seg(p.voice,"var(--accent)") + seg(p.stills,"var(--lit)") + seg(p.motion,"var(--verm)") + seg(p.cont,"var(--line2)") + '</div>'
+      + '<div class="envkey" style="margin-top:8px">'
+      + '<i style="background:var(--mist)"></i><span>words</span><span class="money">'+money(p.words)+'</span>'
+      + '<i style="background:var(--sage)"></i><span>thumbnails</span><span class="money">'+money(p.thumbs)+'</span>'
+      + '<i style="background:var(--accent)"></i><span>voice</span><span class="money">'+money(p.voice)+'</span>'
+      + '<i style="background:var(--lit)"></i><span>stills</span><span class="money">'+money(p.stills)+'</span>'
+      + '<i style="background:var(--verm)"></i><span>motion</span><span class="money">'+money(p.motion)+'</span>'
+      + '<i style="background:var(--line2)"></i><span>contingency 24%</span><span class="money">'+money(p.cont)+'</span>'
+      + '</div></div>';
+  } else {
+    html += '<div><div class="eyebrow">Budget</div><p class="small muted" style="margin-top:6px">Open a job to see its forecast against its cap.</p></div>';
+  }
+  html += '<div><div class="eyebrow" style="margin-bottom:4px">Ledger <span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0">· append-only</span></div><div class="ledger">';
+  if (!state.ledger.length) html += '<p class="small muted" style="padding:6px 0">No calls yet. Every entry names the gate that authorised it.</p>';
+  state.ledger.slice(0,14).forEach(function(l){
+    html += '<div class="li '+(l.cost?"" :"free")+'"><div><div class="w">'+esc(l.what)+'</div><div class="g">'+l.t+' · '+esc(GATES[l.gate]?GATES[l.gate].n:l.gate)+'</div></div><div class="m">'+(l.cost?money(l.cost):"—")+'</div></div>';
+  });
+  html += '</div></div>';
+  html += '<div class="keys-mini"><div class="eyebrow">Keys</div>'
+    + '<div class="row" style="gap:6px"><span class="chip '+(keyLooksRight(state.keys.gemkey)?"ok":"no")+'">GEMKEY</span><span class="chip '+(state.keys.gdrive?"ok":"")+'">GDRIVE '+(state.keys.gdrive?"":"optional")+'</span><span class="chip">YouTube · never</span></div>'
+    + '<button class="btn sm ghost" data-act="screen" data-s="keys" style="align-self:flex-start;padding-left:0">Change keys</button></div>';
+  return html;
+}
+
+// ---- screens ----
+function renderKeys(){
+  var k=state.keys.gemkey, ok=keyLooksRight(k);
+  return '<div class="head"><span class="eyebrow">Before anything</span><h1>Keys</h1><p class="sub">One Google key covers the whole stack — the agent, the images, the narration and any motion. It is held in this page\'s memory only, shown masked, and never sent anywhere from here. The daemon reads it from the environment.</p></div>'
+  + '<div class="card stack">'
+  + '<div class="keyline"><div><b>GEMKEY</b><div class="small muted">required</div></div>'
+  + '<div class="pw"><input id="gemkey" type="'+(state.keyShown?"text":"password")+'" data-bind="keys.gemkey" value="'+esc(k)+'" placeholder="AIza…" autocomplete="off" spellcheck="false" data-autofocus>'
+  + '<button class="btn sm" data-act="togglekey">'+(state.keyShown?"Hide":"Show")+'</button><button class="btn sm" data-act="checkkey">Check</button></div>'
+  + '<div>'+(state.keyChecked===null?'<span class="chip">not checked</span>':(ok?'<span class="chip ok"><i class="dot"></i>looks like a Google API key</span>':'<span class="chip no"><i class="dot"></i>doesn\'t look right — Google keys start with AIza and run 39 characters</span>'))+'</div></div>'
+  + '<div class="keyline"><div><b>GDRIVE_FOLDER_ID</b><div class="small muted">optional · masters never go in git</div></div>'
+  + '<input id="gdrive" type="text" data-bind="keys.gdrive" value="'+esc(state.keys.gdrive)+'" placeholder="folder id for the archive" autocomplete="off"><div><span class="chip '+(state.keys.gdrive?"ok":"")+'">'+(state.keys.gdrive?"set":"skip for now")+'</span></div></div>'
+  + '<div class="keyline"><div><b>Not asked</b></div><div class="small muted">OpenAI / ElevenLabs — narration is Gemini TTS or the app\'s own clips. Kling / Runway — motion, if any, is Veo under the same key.</div><div></div></div>'
+  + '<div class="keyline"><div><b>Never asked</b></div><div class="small"><b>YouTube.</b> There is deliberately no upload key. Publishing is a human action.</div><div><span class="chip">by design</span></div></div>'
+  + '</div>'
+  + '<div class="grid2" style="margin-top:16px"><div class="card"><div class="eyebrow" style="margin-bottom:8px">What this page writes for you</div><pre class="env" id="envOut">'+esc(envFile())+'</pre><div class="row" style="margin-top:10px"><button class="btn sm" data-act="copyenv">Copy .env.local</button><span class="small muted" id="copied"></span></div></div>'
+  + '<div class="card"><div class="eyebrow" style="margin-bottom:8px">Or pass it on the command line</div><pre class="env">GEMKEY=… node pipeline/studio.js --job ads\n\n# the daemon watches studio/jobs/&lt;slug&gt;/brief.json\n# and runs the state machine; the console only edits\n# that file.</pre><p class="small muted" style="margin-top:10px">Same key, same ledger, no browser.</p></div></div>'
+  + '<div class="actions"><span class="small muted">'+(ok?"Ready.":"Enter a key to continue — every gate after this one needs it.")+'</span><span class="spacer"></span><button class="btn primary" data-act="screen" data-s="home" '+(ok?"":"disabled")+'>Continue <kbd>⌘↵</kbd></button></div>';
+}
+function envFile(){ return "# studio/.env.local — gitignored\nGEMKEY="+(state.keys.gemkey?maskKey(state.keys.gemkey):"")+"\n"+(state.keys.gdrive?"GDRIVE_FOLDER_ID="+state.keys.gdrive+"\n":"# GDRIVE_FOLDER_ID=\n")+"# no YouTube key, by design"; }
+
+function renderHome(){
+  var weeks=["This week","Next","Wk 3","Wk 4"];
+  var plats={youtube:"YouTube",shorts:"Shorts",reels:"Reels",inapp:"In-app"};
+  var html = '<div class="head"><span class="eyebrow">Bizzing India · calendar</span><h1>What are we making?</h1><p class="sub">Most of what a channel needs is a version of something that exists. Start there; make something new when the calendar has a hole nothing fills.</p></div>';
+  html += '<div class="paths">'
+    + '<div class="card pick" data-act="new" data-p="version"><span class="eyebrow">Fastest</span><h3>Version a film</h3><p class="small">A Short, a Reel or an in-app clip from one of the eight films. Nothing drawn, nothing recorded.</p><div class="steps">brief → beats → cut → review → ship · 3 touches</div></div>'
+    + '<div class="card pick" data-act="new" data-p="new"><span class="eyebrow">New</span><h3>Make something new</h3><p class="small">A "Why we don\'t…" explainer, a tour, a parent-facing story. Budget first, then three treatments.</p><div class="steps">7 gates · under a dollar before gate 5</div></div>'
+    + '<div class="card pick" data-act="new" data-p="batch"><span class="eyebrow">Fill a column</span><h3>Batch</h3><p class="small">One template across every film. Eight Story Shorts on one contact sheet, one approval.</p><div class="steps">brief → sheet → ship · 1 touch after the brief</div></div>'
+    + '</div>';
+  html += '<h2 style="margin:26px 0 10px">Calendar</h2><div class="tscroll"><div class="cal"><div></div>';
+  weeks.forEach(function(w){ html+='<div class="h">'+w+'</div>'; });
+  Object.keys(plats).forEach(function(p){
+    html += '<div class="lab">'+plats[p]+'</div>';
+    for (var w=0;w<4;w++){
+      var js=state.jobs.filter(function(x){return x.plat===p&&x.week===w});
+      html += '<div class="cell">'+js.map(function(x){ return '<div class="job" data-act="open" data-id="'+x.id+'"><span>'+esc(x.name)+'</span><span class="st">at · '+esc(GATES[x.at].n.toLowerCase())+'</span></div>'; }).join("")+'</div>';
+    }
+  });
+  html += '</div></div>';
+  html += '<h2 style="margin:26px 0 10px">Sources · eight films, already paid for</h2><div class="srcs">'+FILMS.map(function(f){ return '<div class="src"><div><div>'+esc(f.title)+'</div><div class="id">'+f.id+' · '+f.prim+'</div></div><span class="mono muted">'+mmss(f.secs)+'</span></div>'; }).join("")+'</div>';
+  html += '<p class="small muted" style="margin-top:18px">Mock. Jobs and the calendar are examples; the eight films, their lengths and cue names are the repo\'s.</p>';
+  return html;
+}
+
+function renderBrief(){
+  var j=state.job; var lad=archLadder(j);
+  var isNew=j.path==="new", isB=j.path==="batch", isV=j.path==="version";
+  var html = '<div class="head"><span class="eyebrow">Gate 1 · $0</span><h1>Brief</h1><p class="sub">The budget comes first because it decides the archetype, and the archetype decides everything the money can buy. Nothing is spent here.</p></div>';
+  html += '<div class="grid2">';
+  // left: budget
+  html += '<div class="card stack"><div class="eyebrow">Budget</div><div class="budget"><div class="in"><span>$</span><input id="budget" type="number" min="1" step="1" data-bind="job.budget" value="'+j.budget+'"></div>'
+    + '<div class="presets">'+[5,25,100,400].map(function(v){ return '<button class="btn sm '+(j.budget===v?"primary":"")+'" data-act="budget" data-v="'+v+'">$'+v+'</button>'; }).join("")+'</div></div>'
+    + (isNew ? '<div><div class="eyebrow" style="margin-bottom:6px">At this budget, for '+j.runtime+'s</div><div class="reco">'+lad.map(function(r){ var on=r.k===j.arch; return '<span class="'+(on?"on":"")+'"><span class="a">'+money(r.cost)+'</span></span><span class="'+(on?"on":"")+'">'+esc(r.name)+(on?" ← recommended":"")+(r.cost>j.budget?' <span class="muted small">over</span>':'')+'</span>'; }).join("")+'</div></div>'
+      : '<div class="note">'+(isV?"A version inherits the film's archetype — <b>composited</b> — and its cast, plates and narration. The only new spend is any new line of voice.":"A batch inherits every film's assets. The spend is thumbnails and the voice for the app moment and CTA.")+'</div>')
+    + '<div class="field"><label for="runtime">Target runtime</label><div class="row"><input id="runtime" type="number" min="10" max="600" data-bind="job.runtime" value="'+j.runtime+'" style="width:110px"><span class="small muted">seconds · the real length is measured from the voice</span></div></div>'
+    + '</div>';
+  // right: what
+  html += '<div class="card stack"><div class="eyebrow">What</div>'
+    + '<div class="field"><label for="jname">Job name</label><input id="jname" type="text" data-bind="job.name" value="'+esc(j.name)+'"></div>'
+    + '<div class="field"><label for="product">Product</label><select id="product" data-bind="job.product">'+Object.keys(PRODUCTS).map(function(k){return '<option value="'+k+'" '+(j.product===k?"selected":"")+'>'+PRODUCTS[k].name+'</option>'}).join("")+'</select></div>'
+    + (isV||isB ? '<div class="field"><label for="source">'+(isB?"Template":"Source film")+'</label>'+(isB?'<select id="tmpl" data-bind="job.template"><option value="storyShort">Story Short · hook → 3 story cues → app moment → CTA</option><option value="wordDay">Word of the day · one cue → app moment</option></select>':'<select id="source" data-bind="job.source">'+FILMS.map(function(f){return '<option value="'+f.id+'" '+(j.source===f.id?"selected":"")+'>'+esc(f.title)+' · '+mmss(f.secs)+'</option>'}).join("")+'</select>')+'</div>' : '')
+    + '<div class="field"><label>Content type</label><div class="seg">'+[["promo","Promo"],["engagement","Engagement"],["inapp","In-app"]].map(function(x){return '<button class="'+(j.kind===x[0]?"on":"")+'" data-act="set" data-k="job.kind" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="hint">'+(j.kind==="promo"?"The app is the subject. Parent-facing. CTA.":j.kind==="engagement"?"The app's subject is the subject. The app is the destination.":"Lives inside the product. No CTA, no link, the app's voice only.")+'</div></div>'
+    + '<div class="field"><label>Audience</label><div class="seg">'+[["parent","Parent"],["child","Child"],["both","Both"]].map(function(x){return '<button class="'+(j.audience===x[0]?"on":"")+'" data-act="set" data-k="job.audience" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="hint">Parents are on Instagram. Kids are on YouTube Kids. The same source serves both with a different profile.</div></div>'
+    + '<div class="field"><label>Narration</label><div class="seg">'+[["app","The app's narrator"],["tts","Gemini TTS"]].map(function(x){return '<button class="'+(j.narrator===x[0]?"on":"")+'" data-act="set" data-k="job.narrator" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="hint">'+(j.narrator==="app"?"Story lines come from the app's clips and are not rewritten. Only new marketing lines are synthesised.":"New lines only. A story is never re-voiced — a child who opens the app meets the same narrator.")+'</div></div>'
+    + '</div>';
+  html += '</div>';
+  // profiles
+  html += '<div class="card" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">Deliverables · one library, many cuts</div><div class="prof">'
+    + Object.keys(PROFILES).map(function(k){ var p=PROFILES[k]; var on=!!j.platforms[k]; return '<div class="p '+(on?"on":"")+'" data-act="plat" data-k="'+k+'"><span class="ar">'+arIcon(p.ar)+'</span><span><b>'+p.name+'</b> <span class="muted small">· '+p.where+' · '+p.ar+'</span><div class="d">'+p.d+'</div></span><span class="chip '+(on?"acc":"")+'">'+(on?"yes":"no")+'</span></div>'; }).join("")
+    + '</div></div>';
+  html += '<div class="actions"><span class="small muted">Approving costs nothing. It writes <span class="mono">brief.json</span>.</span><span class="spacer"></span><button class="btn primary" data-act="advance">Approve brief <kbd>⌘↵</kbd></button></div>';
+  return html;
+}
+function arIcon(ar){ var w=ar==="16:9"?20:ar==="9:16"?11:16, h=ar==="16:9"?11:ar==="9:16"?20:16; return '<i style="width:'+w+'px;height:'+h+'px"></i>'; }
+
+function renderTreat(){
+  var j=state.job;
+  var html = '<div class="head"><span class="eyebrow">Gate 2 · '+money(gateCost("treat",j))+'</span><h1>Packaging &amp; treatment</h1><p class="sub">Title and thumbnail before the script — if nobody would click it, nothing downstream matters. Three routes to the same promise. Pick one, or merge two.</p></div>';
+  html += '<div class="grid3">';
+  TREATMENTS.forEach(function(t,i){
+    var on=state.treat===i;
+    html += '<div class="card pick treat '+(on?"on":"")+'" data-act="treat" data-i="'+i+'">'
+      + '<div class="thumb">'+thumbSvg(t.thumb)+'</div>'
+      + '<span class="eyebrow">'+(i===0?"A":i===1?"B":"C")+' · ~'+t.secs+'s · '+t.beats+' beats</span><h3>'+esc(t.name)+'</h3><p class="small" style="margin-top:6px">'+esc(t.pitch)+'</p>'
+      + '<div class="titles">'+t.titles.map(function(tt,k){ return '<label><input type="radio" name="title'+i+'" data-act="title" data-i="'+i+'" data-k="'+k+'" '+((state.titlePick[i]||0)===k?"checked":"")+'><span>'+esc(tt)+'</span></label>'; }).join("")+'</div>'
+      + '<div class="meta"><span class="chip">'+esc(t.cost)+'</span></div><p class="small muted" style="margin-top:8px">'+esc(t.risk)+'</p>'
+      + '</div>';
+  });
+  html += '</div>';
+  html += '<div class="note" style="margin-top:14px">Thumbnails here are concepts. Real ones are drawn at gate 5 with <b>no lettering in the image</b> — titles are composited in the app\'s own type, and YouTube\'s Test &amp; Compare can run the three against each other.</div>';
+  html += '<div class="actions"><span class="small muted">'+(state.treat==null?"Pick a treatment.":"Route "+["A","B","C"][state.treat]+" · \""+esc(TREATMENTS[state.treat].titles[state.titlePick[state.treat]||0])+"\"")+'</span><span class="spacer"></span><button class="btn" data-act="advance" '+(state.treat==null?"disabled":"")+'>Merge later</button><button class="btn primary" data-act="advance" '+(state.treat==null?"disabled":"")+'>Approve &amp; write beats <kbd>⌘↵</kbd></button></div>';
+  return html;
+}
+function thumbSvg(a){
+  var s='<svg viewBox="0 0 160 90" role="img" aria-label="thumbnail concept"><rect width="160" height="90" fill="'+a.bg+'"/>';
+  if (a.shape==="list"){ for(var i=0;i<5;i++) s+='<rect x="22" y="'+(16+i*12)+'" width="'+(70+((i*37)%50))+'" height="5" rx="2" fill="'+a.fg+'" opacity="'+(1-i*.12)+'"/>'; }
+  else if (a.shape==="tortoise"){ s+='<ellipse cx="80" cy="60" rx="34" ry="18" fill="'+a.fg+'"/><circle cx="118" cy="52" r="9" fill="'+a.fg+'"/><rect x="0" y="74" width="160" height="16" fill="'+a.fg+'" opacity=".5"/>'; }
+  else if (a.shape==="family"){ s+='<circle cx="60" cy="40" r="12" fill="'+a.fg+'"/><circle cx="100" cy="42" r="12" fill="'+a.fg+'"/><circle cx="80" cy="60" r="8" fill="'+a.fg+'"/><rect x="40" y="70" width="80" height="20" rx="10" fill="'+a.fg+'" opacity=".6"/>'; }
+  else if (a.shape==="text"){ s+='<text x="80" y="52" font-size="22" text-anchor="middle" fill="'+a.fg+'" font-family="serif" font-weight="700">NO ADS!!</text>'; }
+  else if (a.shape==="ui"){ s+='<rect x="18" y="12" width="124" height="66" rx="6" fill="#fff" stroke="'+a.fg+'"/><rect x="26" y="20" width="60" height="6" rx="2" fill="'+a.fg+'"/><rect x="26" y="32" width="108" height="4" rx="2" fill="'+a.fg+'" opacity=".4"/><rect x="26" y="40" width="90" height="4" rx="2" fill="'+a.fg+'" opacity=".4"/><rect x="26" y="58" width="40" height="12" rx="6" fill="'+a.fg+'"/>'; }
+  else if (a.shape==="lake"){ s+='<rect x="0" y="52" width="160" height="38" fill="#7a9a6a"/><ellipse cx="80" cy="64" rx="60" ry="10" fill="#5b3fd6" opacity=".55"/><circle cx="118" cy="24" r="10" fill="#fff" opacity=".7"/>'; }
+  else if (a.shape==="badge"){ s+='<text x="80" y="54" font-size="18" text-anchor="middle" fill="'+a.fg+'" font-family="Fraunces, serif">🪔 Katha</text>'; }
+  else if (a.shape==="face"){ s+='<ellipse cx="80" cy="50" rx="50" ry="26" fill="'+a.fg+'" opacity=".5"/><circle cx="70" cy="46" r="3" fill="#1e1440"/><circle cx="90" cy="46" r="3" fill="#1e1440"/><path d="M70 58 q10 6 20 0" stroke="#1e1440" fill="none"/>'; }
+  else if (a.shape==="end"){ s+='<text x="80" y="48" font-size="12" text-anchor="middle" fill="'+a.fg+'" font-family="Fraunces, serif">Bizzing India</text><rect x="60" y="58" width="40" height="3" fill="'+a.fg+'" opacity=".6"/>'; }
+  return s+'</svg>';
+}
+
+function renderBeats(){
+  var j=state.job; var tot=totalSecs(j);
+  var html = '<div class="head"><span class="eyebrow">Gate 3 · '+money(gateCost("beats",j))+'</span><h1>Beat sheet</h1><p class="sub">This is the script. Every line is typed by what it does, tagged by what its picture has to carry, and priced. A <b>fact</b> beat never goes near a generative model; only a <b>mood</b> beat can.</p></div>';
+  if (j.path==="version") html += '<div class="note" style="margin-bottom:14px">Story lines are the app\'s own clips — named by cue (<span class="mono">seg</span>), never rewritten here. Editing the script means choosing <i>which</i> cues, and writing the two marketing lines around them.</div>';
+  html += '<div class="tscroll"><table class="beats"><thead><tr><th>#</th><th>Line</th><th>Type</th><th>Carries</th><th>Role</th><th style="text-align:right">Secs</th><th style="text-align:right">Cost</th><th></th></tr></thead><tbody>';
+  j.beats.forEach(function(b,i){
+    var isApp=b.src==="app";
+    html += '<tr><td class="mono muted">'+(i+1)+'</td>'
+      + '<td class="vo">'+(isApp
+          ? '<div class="cue"><span><b>▶ '+esc(b.id)+'.mp3</b> · from the app'+(b.plate?' · '+esc(b.plate):'')+'</span><span class="muted">text lives in the app; pick a different cue to change it</span><select data-act="cue" data-i="'+i+'" style="margin-top:4px;width:auto">'+TORTOISE_SEGS.map(function(s){return '<option value="'+s[0]+'" '+(s[0]===b.id?"selected":"")+'>'+s[0]+' · '+s[1].toFixed(1)+'s · '+s[2]+'</option>'}).join("")+'</select></div>'
+          : '<textarea data-act="vo" data-i="'+i+'" aria-label="line '+(i+1)+'">'+esc(b.vo)+'</textarea>')+'</td>'
+      + '<td><select data-act="btype" data-i="'+i+'">'+["title","story","lesson","app","cta"].map(function(t){return '<option value="'+t+'" '+(b.type===t?"selected":"")+'>'+t+'</option>'}).join("")+'</select></td>'
+      + '<td><button class="tag '+b.load+'" data-act="load" data-i="'+i+'" style="border:0;cursor:pointer" title="toggle">'+b.load+'</button></td>'
+      + '<td><select data-act="role" data-i="'+i+'">'+["hook","open","rehook","payoff","close"].map(function(r){return '<option value="'+r+'" '+(b.role===r?"selected":"")+'>'+r+'</option>'}).join("")+'</select></td>'
+      + '<td class="mono" style="text-align:right">'+beatDur(b).toFixed(1)+'</td>'
+      + '<td class="money" style="text-align:right">'+(beatCost(b,j)>0?money(beatCost(b,j)):"—")+'</td>'
+      + '<td><div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm ghost" data-act="mv" data-i="'+i+'" data-d="-1" aria-label="move up">↑</button><button class="btn sm ghost" data-act="mv" data-i="'+i+'" data-d="1" aria-label="move down">↓</button><button class="btn sm ghost" data-act="del" data-i="'+i+'" aria-label="remove">×</button></div></td></tr>';
+  });
+  html += '</tbody></table></div>';
+  html += '<div class="tot"><span>'+j.beats.length+' beats</span><span>'+mmss(tot)+' · target '+j.runtime+'s</span><span>fact '+j.beats.filter(function(b){return b.load==="fact"}).length+' · mood '+j.beats.filter(function(b){return b.load==="mood"}).length+'</span><span>picture '+money(parts(j).stills+parts(j).motion)+' · voice '+money(parts(j).voice)+'</span></div>';
+  html += '<div class="row"><button class="btn sm" data-act="add">+ Add a line</button><span class="small muted">A new TTS line costs its seconds of voice and, if it needs a new picture, one still.</span></div>';
+  html += '<div class="actions"><span class="small muted">'+(Math.abs(tot-j.runtime)>j.runtime*.25?'<span class="chip warn">'+(tot>j.runtime?"long":"short")+' by '+Math.abs(tot-j.runtime).toFixed(0)+'s</span> The audio is the clock — cut beats, never stretch them.':'Within range of the target.')+'</span><span class="spacer"></span><button class="btn primary" data-act="advance">Approve &amp; record <kbd>⌘↵</kbd></button></div>';
+  return html;
+}
+
+function renderCut(){
+  var j=state.job; var tot=totalSecs(j); var sel=j.beats.filter(function(b){return b.id===state.sel})[0];
+  var html = '<div class="head"><span class="eyebrow">Gate 4 · '+money(gateCost("cut",j))+'</span><h1>Radio cut &amp; animatic</h1><p class="sub">The narration is recorded, so this is the real runtime. Listen with no pictures: if it holds, it holds. Drag to reorder, click to edit, and the picture re-times itself from the voice — nothing is ever stretched.</p></div>';
+  // timeline
+  var blocks=[]; j.beats.forEach(function(b){ var L=blocks[blocks.length-1]; if(L&&L.type===b.type){L.secs+=beatDur(b);} else blocks.push({type:b.type,secs:beatDur(b)}); });
+  html += '<div class="tl" id="tl">'
+    + '<div class="rowl"><span class="l">Blocks</span><div class="track blocks">'+blocks.map(function(bk){ return '<div class="blk b-'+bk.type+'" style="flex:'+bk.secs+' 1 0" title="'+bk.type+' · '+bk.secs.toFixed(1)+'s">'+bk.type+'</div>'; }).join("")+'</div></div>'
+    + '<div class="rowl"><span class="l">Beats</span><div class="track beats" id="beattrack">'+j.beats.map(function(b,i){ return '<div class="bt '+(b.id===state.sel?"sel":"")+'" draggable="true" data-act="sel" data-i="'+i+'" data-di="'+i+'" style="flex:'+beatDur(b)+' 1 0" title="'+esc(b.src==="app"?b.id+".mp3":b.vo)+'">'+(b.role==="hook"||b.role==="rehook"?'<span class="rh"></span>':'')+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(b.src==="app"?"▶ "+b.id:b.vo)+'</span><span class="id">'+beatDur(b).toFixed(1)+'</span></div>'; }).join("")+'</div></div>'
+    + '<div class="rowl"><span class="l">Cues</span><canvas id="wave" width="900" height="44" aria-label="narration waveform"></canvas></div>'
+    + '<div class="rowl"><span class="l">Drop risk</span><div class="track heat">'+heat(j).map(function(r){ return '<i style="flex:1;background:'+(r<.35?"var(--good)":r<.7?"var(--lit)":"var(--bad)")+';opacity:'+(0.25+r*.6)+'"></i>'; }).join("")+'</div></div>'
+    + '<div class="ruler"><span></span><div class="r"><span>0:00</span><span>'+mmss(tot/2)+'</span><span>'+mmss(tot)+'</span></div></div>'
+    + '<div class="ph" id="ph" style="left:calc(88px + (100% - 102px) * '+(Math.min(1,state.t/Math.max(1,tot)))+')"></div>'
+    + '</div>';
+  html += '<div class="legend"><span><i class="b-story"></i>story</span><span><i class="b-lesson"></i>lesson</span><span><i class="b-app"></i>app</span><span><i class="b-cta"></i>CTA</span><span><i class="b-title"></i>title</span><span><i style="background:var(--verm);width:3px"></i> hook / re-hook</span><span>heat: seconds since the last hook, re-hook or payoff</span></div>';
+  html += '<div class="transport"><button class="btn sm" data-act="play">'+(state.playing?"❚❚ Pause":"▶ Play")+'</button><span class="tc">'+mmss(state.t)+' / '+mmss(tot)+'</span><div class="kbd"><span><kbd>space</kbd> play</span><span><kbd>J</kbd> −5s</span><span><kbd>K</kbd> pause</span><span><kbd>L</kbd> +5s</span><span><kbd>←</kbd><kbd>→</kbd> select</span><span><kbd>I</kbd><kbd>O</kbd> trim head / tail</span><span><kbd>⌫</kbd> remove</span></div></div>';
+  // editor
+  if (sel){
+    var i=j.beats.indexOf(sel); var isApp=sel.src==="app";
+    html += '<div class="card editor"><div class="row" style="justify-content:space-between"><span class="eyebrow">Beat '+(i+1)+' · '+esc(sel.id)+'</span><span class="row" style="gap:6px"><button class="btn sm" data-act="mv" data-i="'+i+'" data-d="-1">◀ earlier</button><button class="btn sm" data-act="mv" data-i="'+i+'" data-d="1">later ▶</button><button class="btn sm" data-act="del" data-i="'+i+'">Remove</button></span></div>'
+      + '<div class="g" style="margin-top:10px"><div class="field"><label for="edvo">Line</label>'
+      + (isApp ? '<div class="note">▶ <b>'+esc(sel.id)+'.mp3</b> · the app\'s narration · '+sel.secs.toFixed(1)+'s'+(sel.plate?' · plate <span class="mono">'+esc(sel.plate)+'</span>':'')+'<div class="small muted" style="margin-top:4px">Not re-recordable here — a child who opens the app meets this exact voice. Trim it with I / O, or pick another cue on the beat sheet.</div></div>'
+               : '<textarea id="edvo" data-act="vo" data-i="'+i+'">'+esc(sel.vo)+'</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-act="rerec" data-i="'+i+'">Re-record this cue · '+money((beatDur(sel)/60)*RATE.tts_min)+'</button><span class="small muted">one cue, seconds — not the track</span></div>')
+      + '</div><div class="props">'
+      + '<div class="field"><label>Type</label><div class="seg">'+["title","story","lesson","app","cta"].map(function(t){return '<button class="'+(sel.type===t?"on":"")+'" data-act="btype" data-i="'+i+'" data-v="'+t+'">'+t+'</button>'}).join("")+'</div></div>'
+      + '<div class="field"><label>Carries</label><div class="seg"><button class="'+(sel.load==="fact"?"on":"")+'" data-act="setload" data-i="'+i+'" data-v="fact">fact</button><button class="'+(sel.load==="mood"?"on":"")+'" data-act="setload" data-i="'+i+'" data-v="mood">mood</button></div><div class="hint">'+(sel.load==="fact"?"Rigged. Never generated.":"May be generated if the archetype buys motion. "+(ARCH[j.arch].motion?"This one costs "+money(beatDur(sel)*ARCH[j.arch].motion*ARCH[j.arch].takes)+" of Veo.":"This archetype buys no motion, so it is a still."))+'</div></div>'
+      + '<div class="field"><label>Role</label><div class="seg">'+["hook","open","rehook","payoff","close"].map(function(r){return '<button class="'+(sel.role===r?"on":"")+'" data-act="role" data-i="'+i+'" data-v="'+r+'">'+r+'</button>'}).join("")+'</div></div>'
+      + '<div class="row small muted">trim head '+sel.trimH.toFixed(1)+'s · tail '+sel.trimT.toFixed(1)+'s · plays '+beatDur(sel).toFixed(1)+'s</div>'
+      + '</div></div></div>';
+  }
+  html += '<div class="actions"><span class="small muted">Approving records every TTS cue once and writes the animatic. The picture is stills from the contact sheet on this exact timeline.</span><span class="spacer"></span><button class="btn primary" data-act="advance">Approve cut <kbd>⌘↵</kbd></button></div>';
+  return html;
+}
+function heat(j){
+  var out=[], since=0, n=40, tot=totalSecs(j), step=tot/n, t=0, bi=0, acc=0;
+  var marks=[]; j.beats.forEach(function(b){ if(b.role==="hook"||b.role==="rehook"||b.role==="payoff") marks.push(acc); acc+=beatDur(b); });
+  for (var k=0;k<n;k++){ t=k*step; var last=-1e9; marks.forEach(function(m){ if(m<=t) last=m; }); since=t-last; out.push(Math.min(1, since/45)); }
+  return out;
+}
+function drawWave(){
+  var c=$("wave"); if(!c) return; var j=state.job; var ctx=c.getContext("2d");
+  var W=c.width, H=c.height, tot=totalSecs(j); ctx.clearRect(0,0,W,H);
+  var css=getComputedStyle(document.documentElement);
+  var acc=0;
+  j.beats.forEach(function(b){
+    var x0=W*acc/tot, x1=W*(acc+beatDur(b))/tot; acc+=beatDur(b);
+    var seed=0; for(var i=0;i<b.id.length;i++) seed=(seed*31+b.id.charCodeAt(i))&0xffff;
+    ctx.fillStyle = b.src==="app" ? css.getPropertyValue("--sage").trim() : css.getPropertyValue("--accent").trim();
+    var pad=2; for (var x=x0+pad; x<x1-pad; x+=3){ seed=(seed*1103515245+12345)&0x7fffffff; var a=(seed%1000)/1000; var env=Math.sin(Math.PI*(x-x0)/(x1-x0)); var h=(4+a*30)*Math.max(.25,env); ctx.fillRect(x,H/2-h/2,2,h); }
+  });
+}
+
+function renderSheet(){
+  var j=state.job; ensureSheet(j); var flagged=state.sheet.filter(function(a){return !a.ok}).length;
+  var html = '<div class="head"><span class="eyebrow">Gate 5 · '+money(gateCost("sheet",j))+'</span><h1>Contact sheet</h1><p class="sub">Every asset for the film on one page, before a single frame renders — judged in one vision call, then by you. The agent flags what it cannot defend; you overrule it in either direction.</p></div>';
+  html += '<div class="row" style="margin-bottom:12px"><span class="chip '+(flagged?"no":"ok")+'"><i class="dot"></i>'+flagged+' flagged of '+state.sheet.length+'</span><span class="chip">'+state.sheet.filter(function(a){return a.cost===0}).length+' cost nothing</span><span class="small muted">Existing plates, screen captures and composited cards are free. Only new drawings are paid for.</span></div>';
+  html += '<div class="sheet">'+state.sheet.map(function(a,i){
+    return '<div class="asset '+(a.ok?"":"flag")+'"><div class="img '+(a.ar==="v"?"v":"")+'">'+thumbSvg(a.art)+'<span class="stamp">'+a.kind+'</span></div><div class="m"><span class="nm">'+a.id+'</span>'
+      + (a.ok ? '<span class="small muted">'+esc(a.note||("new drawing · "+money(a.cost)))+'</span>' : '<span class="why">'+esc(a.why)+'</span>')
+      + '<div class="row">'+(a.ok?'<button class="btn sm ghost" data-act="flagit" data-i="'+i+'">Flag</button>':'<button class="btn sm" data-act="redraw" data-i="'+i+'">Redraw · '+money(RATE.img_fast*1.2)+'</button><button class="btn sm ghost" data-act="okit" data-i="'+i+'">Overrule · keep</button>')+'</div></div></div>';
+  }).join("")+'</div>';
+  html += '<div class="actions"><span class="small muted">'+(flagged?'<span class="chip no">'+flagged+' flagged</span> Redraw or overrule each one first.':"Every asset is approved.")+'</span><span class="spacer"></span><button class="btn primary" data-act="advance" '+(flagged?"disabled":"")+'>Approve sheet &amp; render <kbd>⌘↵</kbd></button></div>';
+  return html;
+}
+
+function renderBatch(){
+  var j=state.job;
+  var html = '<div class="head"><span class="eyebrow">Gate 2 · '+money(gateCost("batch",j))+'</span><h1>Contact sheet × '+countBatch()+'</h1><p class="sub">One template — hook, three story cues, an app moment, a CTA — across every film. Eight Shorts, one page, one approval. Nothing is drawn; each one reuses its film\'s plates, cast and narration.</p></div>';
+  html += '<div class="batch">'+FILMS.map(function(f){ var on=state.batchSel[f.id]!==false; return '<div class="asset '+(on?"":"")+'" style="opacity:'+(on?1:.45)+'"><div class="img v" style="max-height:220px">'+thumbSvg({bg:["#5b3fd6","#e9a13b","#d94f3d","#7a9a6a"][f.title.length%4],fg:"#efecfa",shape:f.prim==="carry"?"tortoise":"lake"})+'<span class="stamp">9:16 · ~40s</span></div><div class="m"><span class="nm">'+f.id+'</span><span class="small">'+esc(f.title)+'</span><label class="row small" style="gap:6px"><input type="checkbox" data-act="bsel" data-id="'+f.id+'" '+(on?"checked":"")+'> include</label></div></div>'; }).join("")+'</div>';
+  html += '<div class="actions"><span class="small muted">'+countBatch()+' Shorts · '+money(gateCost("batch",j))+' in thumbnails and two lines of voice each.</span><span class="spacer"></span><button class="btn primary" data-act="advance">Approve all &amp; render <kbd>⌘↵</kbd></button></div>';
+  return html;
+}
+
+function renderReview(){
+  var j=state.job; var tot=totalSecs(j); var chg=Object.keys(state.changed).filter(function(k){return state.changed[k]}); var stale=chg.length>0;
+  var html = '<div class="head"><span class="eyebrow">Gate 6 · $0 · rendered locally</span><h1>Review cut</h1><p class="sub">720p, watermark-free, stamped with its render time. A note names a shot; re-rendering does only the shots that moved. A cut older than the last note is never shown as current.</p></div>';
+  html += '<div class="grid2" style="grid-template-columns:3fr 2fr">';
+  html += '<div><div class="stage">'+stageSvg(j)+'<span class="stamp '+(stale?"stale":"")+'">'+(stale?"STALE · "+chg.length+" shot"+(chg.length>1?"s":"")+" changed since ":"rendered ")+state.renderedAt+'</span><span class="shot">shot '+shotAt(j,state.t)+' · '+mmss(state.t)+'</span></div>'
+    + '<div class="transport"><button class="btn sm" data-act="play">'+(state.playing?"❚❚ Pause":"▶ Play")+'</button><span class="tc">'+mmss(state.t)+' / '+mmss(tot)+'</span><span class="small muted">J K L · space</span></div>'
+    + '<div class="shotstrip" style="margin-top:10px">'+j.beats.map(function(b,i){ return '<i class="'+(state.changed[b.id]?"chg":"")+'">'+String(i).padStart(2,"0")+' '+esc(b.id)+'</i>'; }).join("")+'</div>'
+    + '</div>';
+  html += '<div class="card stack"><div class="eyebrow">Notes</div>'
+    + '<div class="field"><div class="row"><select id="noteShot" data-bind="noteShot" style="width:auto">'+j.beats.map(function(b,i){ return '<option value="'+b.id+'" '+(state.noteShot===b.id?"selected":"")+'>shot '+String(i).padStart(2,"0")+' · '+b.id+'</option>'; }).join("")+'</select></div><textarea id="noteText" data-bind="noteDraft" placeholder="e.g. the app moment is two seconds too long; cut on the tap">'+esc(state.noteDraft)+'</textarea><div class="row"><button class="btn sm" data-act="addnote">Add note</button><span class="small muted">marks that shot as changed</span></div></div>'
+    + '<div class="notes">'+(state.notes.length?state.notes.map(function(n,i){ return '<div class="n '+(n.done?"done":"")+'"><span class="sh">'+esc(n.shot)+'</span><span>'+esc(n.text)+'</span><span class="mono muted small">'+n.t+'</span></div>'; }).join(""):'<p class="small muted">No notes. If it\'s right, approve it.</p>')+'</div>'
+    + (stale?'<button class="btn" data-act="rerender">Re-render '+chg.length+' shot'+(chg.length>1?"s":"")+' · $0 · seconds</button>':'')
+    + '</div>';
+  html += '</div>';
+  html += '<div class="actions"><span class="small muted">'+(stale?'<span class="chip warn">stale</span> Re-render before approving — the cut on screen predates your notes.':'Current. Picture and sound gated against each other.')+'</span><span class="spacer"></span><button class="btn primary" data-act="advance" '+(stale?"disabled":"")+'>Approve cut <kbd>⌘↵</kbd></button></div>';
+  return html;
+}
+function shotAt(j,t){ var acc=0; for (var i=0;i<j.beats.length;i++){ acc+=beatDur(j.beats[i]); if (t<acc) return String(i).padStart(2,"0"); } return String(j.beats.length-1).padStart(2,"0"); }
+function stageSvg(j){
+  var b=j.beats[+shotAt(j,state.t)]||j.beats[0];
+  var sky = b.plate==="lake-night" ? "#5b3fd6" : (b.type==="app"?"#efecfa":(b.type==="cta"||b.type==="title")?"#5b3fd6":"#e9a13b");
+  var s='<svg viewBox="0 0 320 180" role="img" aria-label="preview frame"><rect width="320" height="180" fill="'+sky+'"/>';
+  if (b.type==="story"||b.type==="title"&&b.src==="app"){ s+='<rect y="120" width="320" height="60" fill="#7a9a6a"/><ellipse cx="160" cy="132" rx="120" ry="16" fill="#5b3fd6" opacity=".5"/><ellipse cx="160" cy="118" rx="40" ry="20" fill="#7a9a6a" stroke="#1e1440" stroke-width="2"/><circle cx="205" cy="108" r="10" fill="#7a9a6a" stroke="#1e1440" stroke-width="2"/><path d="M70 70 q40 -18 80 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M170 70 q40 -18 80 0" stroke="#fff" stroke-width="3" fill="none"/>'; }
+  else if (b.type==="app"){ s+='<rect x="40" y="20" width="240" height="140" rx="10" fill="#fff" stroke="#5b3fd6"/><rect x="56" y="36" width="110" height="10" rx="3" fill="#5b3fd6"/><rect x="56" y="58" width="208" height="6" rx="3" fill="#5b3fd6" opacity=".35"/><rect x="56" y="72" width="180" height="6" rx="3" fill="#5b3fd6" opacity=".35"/><rect x="56" y="86" width="196" height="6" rx="3" fill="#5b3fd6" opacity=".35"/><rect x="56" y="118" width="80" height="22" rx="11" fill="#5b3fd6"/>'; }
+  else if (b.type==="cta"){ s+='<text x="160" y="92" font-size="20" text-anchor="middle" fill="#efecfa" font-family="Fraunces, serif" font-weight="600">Bizzing India</text><rect x="120" y="104" width="80" height="3" fill="#e9a13b"/>'; }
+  else { s+='<text x="160" y="96" font-size="15" text-anchor="middle" fill="#1e1440" font-family="Fraunces, serif" font-weight="600">'+esc((b.vo||"").slice(0,42))+'</text>'; }
+  return s+'</svg>';
+}
+
+function renderShip(){
+  var j=state.job; var outs=Object.keys(PROFILES).filter(function(k){return j.platforms[k]});
+  var html = '<div class="head"><span class="eyebrow">Gate 7 · $0</span><h1>Version out &amp; ship</h1><p class="sub">One library, every cut. Each deliverable is a profile over the same shots — re-cutting costs nothing. Then it goes to Drive, <span class="mono">released.json</span> records which cut is live, and a person uploads it.</p></div>';
+  html += '<div class="outs">'+outs.map(function(k){ var p=PROFILES[k]; var on=!!state.outs[k]; return '<div class="out '+(on?"on":"")+'" data-act="out" data-k="'+k+'"><div class="row" style="justify-content:space-between"><b>'+p.name+'</b><span class="chip '+(on?"acc":"")+'">'+(on?"approved":"approve")+'</span></div><div class="fr '+(p.ar==="16:9"?"r169":p.ar==="9:16"?"r916":"r11")+'">'+p.ar+'</div><div class="d">'+p.where+' · '+p.d+'</div></div>'; }).join("")+'</div>';
+  var okd=outs.filter(function(k){return state.outs[k]});
+  html += '<div class="grid2" style="margin-top:16px"><div class="card"><div class="eyebrow" style="margin-bottom:8px">released.json</div><pre class="env">'+esc(JSON.stringify({ job:j.name, product:j.product, source:j.path==="version"?j.source:null, cuts:okd.map(function(k){return {profile:k, ar:PROFILES[k].ar, secs:+totalSecs(j).toFixed(2)}}), spent:+state.spent.toFixed(2), rendered:state.renderedAt, disclosure:"Composited from generated stills; narration "+(j.narrator==="app"?"from the app":"synthesised")+". No generated motion." },null,1))+'</pre></div>'
+    + '<div class="card stack"><div class="eyebrow">Ship</div>'
+    + '<button class="btn" data-act="drive" '+(state.keys.gdrive&&okd.length&&!state.released?"":"disabled")+'>'+(state.released?"✓ Copied to Drive":"Copy masters to Drive")+'</button>'
+    + (!state.keys.gdrive?'<p class="small muted">Needs GDRIVE_FOLDER_ID — set it on the Keys screen. Masters never go in git.</p>':'')
+    + '<div class="note warn"><b>Publishing is a human action.</b> There is no YouTube or Instagram key in this tool and there will not be one. Descriptions carry the AI disclosure above; child-facing cuts go up Made for Kids, comments off.</div>'
+    + '<div class="small muted">Total spent on this job: <b class="money">'+money(state.spent)+'</b> against a cap of '+money(j.budget)+'.</div>'
+    + '</div></div>';
+  html += '<div class="actions"><span class="small muted">'+okd.length+' of '+outs.length+' cuts approved.</span><span class="spacer"></span><button class="btn primary" data-act="finish" '+(okd.length?"":"disabled")+'>Write released.json &amp; close job</button></div>';
+  return html;
+}
+
+// ---- events ----
+document.addEventListener("click", function(e){
+  var t=e.target.closest("[data-act]"); if(!t) return;
+  var act=t.dataset.act, j=state.job, i=+t.dataset.i;
+  switch(act){
+    case "screen": if (t.dataset.s==="home" && !keyLooksRight(state.keys.gemkey)) return; state.screen=t.dataset.s; if(state.screen==="home"){ stopPlay(); } break;
+    case "home": stopPlay(); state.screen="home"; break;
+    case "togglekey": state.keyShown=!state.keyShown; break;
+    case "checkkey": state.keyChecked=keyLooksRight(state.keys.gemkey); break;
+    case "copyenv": navigator.clipboard && navigator.clipboard.writeText(envFile().replace(maskKey(state.keys.gemkey),state.keys.gemkey)).then(function(){ var c=$("copied"); if(c) c.textContent="Copied — paste into studio/.env.local"; }); return;
+    case "new": newJob(t.dataset.p); break;
+    case "open": var jb=state.jobs.filter(function(x){return x.id===t.dataset.id})[0]; newJob(jb.path); state.job.name=jb.name; var seq=PATHS[jb.path]; for (var k=0;k<seq.indexOf(jb.at);k++){ state.job.approved[seq[k]]=true; } state.screen=jb.at; prime(); if (jb.at==="review"){ ensureBeats(state.job); state.renderedAt=state.renderedAt||now(); } break;
+    case "goto": goto(t.dataset.g); return;
+    case "advance": advance(); return;
+    case "budget": j.budget=+t.dataset.v; j.arch=recommendArch(j); break;
+    case "set": setPath(state,t.dataset.k,t.dataset.v); if(t.dataset.k==="job.narrator"&&j.beats.length){ } j.arch=recommendArch(j); break;
+    case "plat": j.platforms[t.dataset.k]=!j.platforms[t.dataset.k]; break;
+    case "treat": state.treat=i; if (!(i in state.titlePick)) state.titlePick[i]=0; if (i===1){ j.name="Meet the tortoise"; j.narrator="app"; } else if (i===2){ j.name="Ask your family"; } else { j.name="Why we don't run ads"; } break;
+    case "title": state.titlePick[i]=+t.dataset.k; state.treat=i; return;
+    case "load": j.beats[i].load = j.beats[i].load==="fact"?"mood":"fact"; break;
+    case "setload": j.beats[i].load=t.dataset.v; break;
+    case "btype": if (t.tagName==="SELECT") return; j.beats[i].type=t.dataset.v; break;
+    case "role": if (t.tagName==="SELECT") return; j.beats[i].role=t.dataset.v; break;
+    case "mv": var d=+t.dataset.d, n=i+d; if (n<0||n>=j.beats.length) return; var tmp=j.beats[i]; j.beats[i]=j.beats[n]; j.beats[n]=tmp; markChanged(j.beats[i].id); markChanged(j.beats[n].id); break;
+    case "del": var rm=j.beats.splice(i,1)[0]; if (state.sel===rm.id) state.sel=j.beats[0]&&j.beats[0].id; log(state.screen,"Removed beat "+rm.id,0); break;
+    case "add": j.beats.push(beat("new"+(j.beats.length+1),"lesson","fact","open","",3.0,"tts","new")); state.sel="new"+j.beats.length; break;
+    case "sel": state.sel=j.beats[i].id; break;
+    case "rerec": var c=(beatDur(j.beats[i])/60)*RATE.tts_min; j.beats[i].secs=Math.max(1.5, (j.beats[i].vo.split(/\s+/).filter(Boolean).length/2.6)); j.beats[i].trimH=0; j.beats[i].trimT=0; log("cut","Re-recorded cue "+j.beats[i].id+" · "+j.beats[i].secs.toFixed(1)+"s",c); markChanged(j.beats[i].id); break;
+    case "play": togglePlay(); return;
+    case "flagit": state.sheet[i].ok=false; state.sheet[i].why="Flagged by you."; break;
+    case "okit": state.sheet[i].ok=true; state.sheet[i].note="kept — overruled"; log("sheet","Overruled flag on "+state.sheet[i].id,0); break;
+    case "redraw": state.sheet[i].ok=true; state.sheet[i].note="redrawn · "+money(RATE.img_fast*1.2); state.sheet[i].art=Object.assign({},state.sheet[i].art,{shape:state.sheet[i].id==="thumb-b"?"list":"lake"}); log("sheet","Redrew "+state.sheet[i].id,RATE.img_fast*1.2); break;
+    case "bsel": state.batchSel[t.dataset.id]=t.checked; break;
+    case "addnote": if(!state.noteDraft.trim()) return; var sh=state.noteShot||j.beats[0].id; state.notes.unshift({shot:sh,text:state.noteDraft.trim(),t:now()}); markChanged(sh); state.noteDraft=""; break;
+    case "rerender": var n2=Object.keys(state.changed).filter(function(k){return state.changed[k]}).length; state.changed={}; state.renderedAt=now(); state.notes.forEach(function(x){x.done=true}); log("review","Re-rendered "+n2+" shot"+(n2>1?"s":"")+" · local, $0",0); break;
+    case "out": state.outs[t.dataset.k]=!state.outs[t.dataset.k]; break;
+    case "drive": state.released=true; log("ship","Copied masters to Drive",0); break;
+    case "finish": log("ship","Wrote released.json · "+Object.keys(state.outs).filter(function(k){return state.outs[k]&&j.platforms[k]}).join(", "),0); j.approved.ship=true; var jb2=state.jobs.filter(function(x){return x.name===j.name})[0]; if(jb2) jb2.at="ship"; stopPlay(); state.screen="home"; state.job=null; break;
+    case "cue": return;
+    case "vo": return;
+  }
+  render();
+});
+function markChanged(id){ if (state.renderedAt) state.changed[id]=true; }
+
+document.addEventListener("input", function(e){
+  var t=e.target; var j=state.job;
+  if (t.dataset.bind){ var v=t.type==="number"?+t.value:t.value; setPath(state,t.dataset.bind,v);
+    if (t.dataset.bind==="job.budget"||t.dataset.bind==="job.runtime"){ j.arch=recommendArch(j); $("side").innerHTML=renderSide(); $("rail").innerHTML=renderRail(); if(state.screen==="brief"){ var r=document.querySelector(".reco"); if(r){ var lad=archLadder(j); r.innerHTML=lad.map(function(x){ var on=x.k===j.arch; return '<span class="'+(on?"on":"")+'"><span class="a">'+money(x.cost)+'</span></span><span class="'+(on?"on":"")+'">'+esc(x.name)+(on?" ← recommended":"")+(x.cost>j.budget?' <span class="muted small">over</span>':'')+'</span>'; }).join(""); } } }
+    if (t.dataset.bind==="keys.gemkey"){ state.keyChecked=null; $("topchips").innerHTML=''; var eo=$("envOut"); if(eo) eo.textContent=envFile(); var b=document.querySelector('[data-act="screen"][data-s="home"]'); if(b) b.disabled=!keyLooksRight(state.keys.gemkey); }
+    if (t.dataset.bind==="keys.gdrive"){ var eo2=$("envOut"); if(eo2) eo2.textContent=envFile(); }
+    return;
+  }
+  if (t.dataset.act==="vo"){ j.beats[+t.dataset.i].vo=t.value; markChanged(j.beats[+t.dataset.i].id); var tr=t.closest("tr"); if(tr){ var cell=tr.querySelector("td.money"); if(cell) cell.textContent=beatCost(j.beats[+t.dataset.i],j)>0?money(beatCost(j.beats[+t.dataset.i],j)):"—"; } $("side").innerHTML=renderSide(); }
+});
+document.addEventListener("change", function(e){
+  var t=e.target; var j=state.job; if(!t.dataset.act) return; var i=+t.dataset.i;
+  if (t.dataset.act==="btype"){ j.beats[i].type=t.value; render(); }
+  if (t.dataset.act==="role"){ j.beats[i].role=t.value; render(); }
+  if (t.dataset.act==="cue"){ var seg=TORTOISE_SEGS.filter(function(s){return s[0]===t.value})[0]; var b=j.beats[i]; b.id=seg[0]; b.secs=seg[1]; b.plate=seg[2]; b.trimH=0; b.trimT=0; markChanged(b.id); render(); }
+  if (t.dataset.act==="bsel"){ state.batchSel[t.dataset.id]=t.checked; render(); }
+});
+
+// drag to reorder beats (mouse); touch uses the ◀ ▶ buttons
+document.addEventListener("dragstart", function(e){ var t=e.target.closest(".bt"); if(!t) return; state.drag=+t.dataset.di; e.dataTransfer.effectAllowed="move"; });
+document.addEventListener("dragover", function(e){ var t=e.target.closest(".bt"); if(!t) return; e.preventDefault(); t.classList.add("over"); });
+document.addEventListener("dragleave", function(e){ var t=e.target.closest(".bt"); if(t) t.classList.remove("over"); });
+document.addEventListener("drop", function(e){ var t=e.target.closest(".bt"); if(!t||state.drag==null) return; e.preventDefault(); var j=state.job, from=state.drag, to=+t.dataset.di; if(from===to) return; var b=j.beats.splice(from,1)[0]; j.beats.splice(to,0,b); markChanged(b.id); state.drag=null; render(); });
+
+// transport
+function togglePlay(){ if (state.playing) stopPlay(); else { state.playing=true; state._last=performance.now(); tick(); } render(); }
+function stopPlay(){ state.playing=false; if(state._raf) cancelAnimationFrame(state._raf); state._raf=null; }
+function tick(){
+  if (!state.playing) return;
+  var n=performance.now(); state.t += (n-state._last)/1000; state._last=n;
+  var tot=state.job?totalSecs(state.job):0;
+  if (state.t>=tot){ state.t=tot; stopPlay(); render(); return; }
+  var ph=$("ph"); if(ph) ph.style.left="calc(88px + (100% - 102px) * "+(state.t/tot)+")";
+  var tc=document.querySelector(".transport .tc"); if(tc) tc.textContent=mmss(state.t)+" / "+mmss(tot);
+  if (state.screen==="review"){ var sh=document.querySelector(".stage .shot"); if(sh) sh.textContent="shot "+shotAt(state.job,state.t)+" · "+mmss(state.t); var st=document.querySelector(".stage svg"); if(st){ var w=document.createElement("div"); w.innerHTML=stageSvg(state.job); st.replaceWith(w.firstChild); } }
+  state._raf=requestAnimationFrame(tick);
+}
+document.addEventListener("keydown", function(e){
+  var tag=(e.target.tagName||"").toLowerCase(); var typing = tag==="input"||tag==="textarea"||tag==="select";
+  if ((e.metaKey||e.ctrlKey) && e.key==="Enter"){ e.preventDefault(); if (state.screen==="keys"){ if(keyLooksRight(state.keys.gemkey)){ state.screen="home"; render(); } } else if (state.job){ var btn=document.querySelector('.actions .btn.primary'); if(btn&&!btn.disabled) btn.click(); } return; }
+  if (typing) return;
+  var j=state.job; if(!j) return;
+  if (state.screen!=="cut" && state.screen!=="review") return;
+  var tot=totalSecs(j);
+  if (e.key===" "){ e.preventDefault(); togglePlay(); return; }
+  if (e.key==="j"||e.key==="J"){ state.t=Math.max(0,state.t-5); render(); return; }
+  if (e.key==="k"||e.key==="K"){ stopPlay(); render(); return; }
+  if (e.key==="l"||e.key==="L"){ if(!state.playing){ state.t=Math.min(tot,state.t+5); render(); } return; }
+  if (state.screen!=="cut") return;
+  var idx=j.beats.findIndex(function(b){return b.id===state.sel});
+  if (e.key==="ArrowLeft"){ state.sel=j.beats[Math.max(0,idx-1)].id; render(); }
+  if (e.key==="ArrowRight"){ state.sel=j.beats[Math.min(j.beats.length-1,idx+1)].id; render(); }
+  if (e.key==="i"||e.key==="I"){ var b=j.beats[idx]; if(b&&beatDur(b)>1){ b.trimH+=0.5; markChanged(b.id); render(); } }
+  if (e.key==="o"||e.key==="O"){ var b2=j.beats[idx]; if(b2&&beatDur(b2)>1){ b2.trimT+=0.5; markChanged(b2.id); render(); } }
+  if (e.key==="Backspace"||e.key==="Delete"){ if(idx>=0){ var rm=j.beats.splice(idx,1)[0]; state.sel=j.beats[0]&&j.beats[0].id; log("cut","Removed beat "+rm.id,0); render(); } }
+});
+window.addEventListener("resize", function(){ if(state.screen==="cut") drawWave(); });
+
+render();
+</script>
