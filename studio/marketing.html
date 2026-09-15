@@ -462,7 +462,7 @@ function getPath(o,p){ return p.split(".").reduce(function(a,k){ return a==null?
 function beatDur(b){ return Math.max(0.5, b.secs - b.trimH - b.trimT); }
 function totalSecs(j){ return j.beats.reduce(function(a,b){ return a+beatDur(b); },0); }
 
-function keyLooksRight(k){ k=(k||"").trim(); return k.length>=35 && /^AIza[0-9A-Za-z_\-]+$/.test(k); }
+function keyLooksRight(k){ k=(k||"").trim(); return k.length>=35 && /^(AIza|AQ\.)[0-9A-Za-z_\-]+$/.test(k); }
 function maskKey(k){ if(!k) return "—"; return k.slice(0,6)+"…"+k.slice(-4); }
 
 // ---- cost model ----
@@ -657,9 +657,9 @@ function renderKeys(){
   return '<div class="head"><span class="eyebrow">Before anything</span><h1>Keys</h1><p class="sub">One Google key covers the whole stack — the agent, the images, the narration and any motion. It is held in this page\'s memory only, shown masked, and never sent anywhere from here. The daemon reads it from the environment.</p></div>'
   + '<div class="card stack">'
   + '<div class="keyline"><div><b>GEMKEY</b><div class="small muted">required</div></div>'
-  + '<div class="pw"><input id="gemkey" type="'+(state.keyShown?"text":"password")+'" data-bind="keys.gemkey" value="'+esc(k)+'" placeholder="AIza…" autocomplete="off" spellcheck="false" data-autofocus>'
+  + '<div class="pw"><input id="gemkey" type="'+(state.keyShown?"text":"password")+'" data-bind="keys.gemkey" value="'+esc(k)+'" placeholder="AIza… or AQ.…" autocomplete="off" spellcheck="false" data-autofocus>'
   + '<button class="btn sm" data-act="togglekey">'+(state.keyShown?"Hide":"Show")+'</button><button class="btn sm" data-act="checkkey">Check</button></div>'
-  + '<div>'+(state.keyChecked===null?'<span class="chip">not checked</span>':(ok?'<span class="chip ok"><i class="dot"></i>looks like a Google API key</span>':'<span class="chip no"><i class="dot"></i>doesn\'t look right — Google keys start with AIza and run 39 characters</span>'))+'</div></div>'
+  + '<div>'+(state.keyChecked===null?'<span class="chip">not checked</span>':(ok?'<span class="chip ok"><i class="dot"></i>looks like a Google API key</span>':'<span class="chip no"><i class="dot"></i>doesn\'t look right — Google AI Studio keys start with AIza or AQ.</span>'))+'</div></div>'
   + '<div class="keyline"><div><b>GDRIVE_FOLDER_ID</b><div class="small muted">optional · masters never go in git</div></div>'
   + '<input id="gdrive" type="text" data-bind="keys.gdrive" value="'+esc(state.keys.gdrive)+'" placeholder="folder id for the archive" autocomplete="off"><div><span class="chip '+(state.keys.gdrive?"ok":"")+'">'+(state.keys.gdrive?"set":"skip for now")+'</span></div></div>'
   + '<div class="keyline"><div><b>Not asked</b></div><div class="small muted">OpenAI / ElevenLabs — narration is Gemini TTS or the app\'s own clips. Kling / Runway — motion, if any, is Veo under the same key.</div><div></div></div>'
