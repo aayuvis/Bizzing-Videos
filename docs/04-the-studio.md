@@ -8,6 +8,12 @@ pointed at the actual job — promo, engagement and in-app cuts for the Bizzing 
 three paths (new · version · batch), the three-level timeline, and keys as the first screen. It
 opens from disk and calls nothing.
 
+Its picture library is real. `studio/build-library.cjs` turns the asset scanner's manifest
+(Bizzing-Bee `tools/asset-library/scan.cjs`, which *executes* the art modules because most of
+the art is not in a file) into `studio/lib/` — one JSON per app with every picture's thumbnail,
+plus counts, each app's palette and type, the story list and the cast. `studio/lib/` is build
+output and is never committed: a copy of the app's art is a fork, and a fork drifts.
+
 This is deliberately *not* a Bizzing India tool. The pipeline in this repo happens to make
 Panchatantra films, but nothing in it is about the Panchatantra — it is a way of making video
 where structural truths are enforced rather than requested, and that generalises to any video

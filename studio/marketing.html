@@ -1,35 +1,35 @@
 <title>Bizzing Studio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <style>
-/* ---- tokens: the app's own (bizzingindia.com/app/tokens.css), dark derived ---- */
+/* ---- tokens: bizzingindia.com/app/tokens.css, dark derived ---- */
 :root{
-  --ground:#efecfa; --card:#ffffff; --card2:#f6f4fc; --line:rgba(30,20,70,.10); --line2:rgba(30,20,70,.22);
+  --ground:#efecfa; --card:#ffffff; --card2:#f6f4fc; --card3:#ece8f8; --line:rgba(30,20,70,.10); --line2:rgba(30,20,70,.22);
   --text:#1e1440; --muted:#7b719c; --accent:#5b3fd6; --accent-soft:rgba(91,63,214,.10); --accent-ink:#ffffff;
   --good:#1fa971; --good-soft:rgba(31,169,113,.12); --bad:#d2544f; --bad-soft:rgba(210,84,79,.12);
-  --lit:#e9a13b; --lit-soft:rgba(233,161,59,.16); --verm:#d94f3d; --sage:#7a9a6a; --sage-soft:rgba(122,154,106,.18); --mist:#cdc9dd;
-  --shadow:0 1px 2px rgba(30,20,70,.05),0 8px 24px rgba(30,20,70,.06);
+  --lit:#e9a13b; --lit-soft:rgba(233,161,59,.16); --lit-ink:#7a4d05; --verm:#d94f3d; --sage:#7a9a6a; --mist:#cdc9dd;
+  --shadow:0 1px 2px rgba(30,20,70,.05),0 8px 24px rgba(30,20,70,.06); --shadow-lg:0 12px 40px rgba(30,20,70,.14);
   --display:'Fraunces',Georgia,serif; --body:'Hanken Grotesk','Segoe UI',sans-serif; --mono:'Space Mono',ui-monospace,monospace;
   --r-sm:10px; --r-md:14px; --r-lg:18px; --pill:999px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ground:#14102a; --card:#1d1740; --card2:#241d4d; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.22);
+    --ground:#14102a; --card:#1d1740; --card2:#241d4d; --card3:#2c2459; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.22);
     --text:#efecfa; --muted:#a199c4; --accent:#9b86f0; --accent-soft:rgba(155,134,240,.16); --accent-ink:#14102a;
     --good:#3fc98f; --good-soft:rgba(63,201,143,.16); --bad:#e8736e; --bad-soft:rgba(232,115,110,.16);
-    --lit:#f0b354; --lit-soft:rgba(240,179,84,.18); --verm:#ef6a58; --sage:#93b384; --sage-soft:rgba(147,179,132,.2); --mist:#4a4370;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+    --lit:#f0b354; --lit-soft:rgba(240,179,84,.18); --lit-ink:#f0b354; --verm:#ef6a58; --sage:#93b384; --mist:#4a4370;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --shadow-lg:0 12px 40px rgba(0,0,0,.5);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --ground:#14102a; --card:#1d1740; --card2:#241d4d; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.22);
+  --ground:#14102a; --card:#1d1740; --card2:#241d4d; --card3:#2c2459; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.22);
   --text:#efecfa; --muted:#a199c4; --accent:#9b86f0; --accent-soft:rgba(155,134,240,.16); --accent-ink:#14102a;
   --good:#3fc98f; --good-soft:rgba(63,201,143,.16); --bad:#e8736e; --bad-soft:rgba(232,115,110,.16);
-  --lit:#f0b354; --lit-soft:rgba(240,179,84,.18); --verm:#ef6a58; --sage:#93b384; --sage-soft:rgba(147,179,132,.2); --mist:#4a4370;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  --lit:#f0b354; --lit-soft:rgba(240,179,84,.18); --lit-ink:#f0b354; --verm:#ef6a58; --sage:#93b384; --mist:#4a4370;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); --shadow-lg:0 12px 40px rgba(0,0,0,.5);
   color-scheme:dark;
 }
 
@@ -39,969 +39,925 @@ body{margin:0;background:var(--ground);color:var(--text);font:15px/1.5 var(--bod
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:26px;line-height:1.2}
-h2{font-size:20px;line-height:1.25}
-h3{font-size:16px;line-height:1.3}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.15}
+h2{font-size:21px;line-height:1.25}
+h3{font-size:16.5px;line-height:1.3}
 p{margin:0}
-.mono{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+img{max-width:100%}
 .muted{color:var(--muted)}
 .small{font-size:13px}
-.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.money{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px}
-.money.big{font-size:22px;font-weight:700}
+.mono{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.money{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12.5px;white-space:nowrap}
+.eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hide{display:none!important}
 
 /* ---- shell ---- */
-.app{height:100%;display:grid;grid-template-rows:auto 1fr;}
-.top{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-.wordmark{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.app{min-height:100%;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.wordmark{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .wordmark span{color:var(--accent)}
-.top .jobname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:14px}
-.body{display:grid;grid-template-columns:232px minmax(0,1fr) 296px;min-height:0}
-.rail{border-right:1px solid var(--line);padding:16px 12px;overflow:auto;background:var(--card2)}
-.main{overflow:auto;padding:22px 24px 60px}
-.side{border-left:1px solid var(--line);padding:16px 14px;overflow:auto;background:var(--card2);display:flex;flex-direction:column;gap:14px}
-.wrap{max-width:980px}
+.bar .proj{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:14px}
+.bar .proj b{color:var(--text);font-weight:600}
+.steps{display:flex;gap:4px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;position:sticky;top:calc(env(safe-area-inset-top,0px) + 53px);z-index:19}
+.steps::-webkit-scrollbar{display:none}
+.step{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:var(--pill);border:1px solid transparent;background:transparent;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.step .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--mono);border:2px solid var(--line2);color:var(--muted)}
+.step.done{color:var(--text)} .step.done .n{background:var(--good);border-color:var(--good);color:#fff}
+.step.live{color:var(--accent);background:var(--accent-soft);border-color:transparent} .step.live .n{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.step[disabled]{cursor:default}
+.step .arrow{color:var(--line2);font-size:12px;padding:0 2px}
+.stage{flex:1;padding:26px 20px 120px}
+.wrap{max-width:1120px;margin:0 auto}
+.wrap.narrow{max-width:760px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 -8px 24px rgba(30,20,70,.06)}
+.dock .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dock .why{flex:1;min-width:200px;font-size:13.5px;color:var(--muted)}
+.dock .why b{color:var(--text)}
 
-/* ---- chips & pills ---- */
-.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:var(--pill);font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+/* ---- heads ---- */
+.head{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.head .sub{color:var(--muted);max-width:66ch;font-size:15.5px}
+.head .cost{display:inline-flex;gap:8px;align-items:center}
+
+/* ---- chips, tags, buttons ---- */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--pill);font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--card);white-space:nowrap;line-height:1.3}
 .chip.ok{color:var(--good);border-color:transparent;background:var(--good-soft)}
 .chip.no{color:var(--bad);border-color:transparent;background:var(--bad-soft)}
-.chip.warn{color:#8a5a0a;border-color:transparent;background:var(--lit-soft)}
-:root[data-theme="dark"] .chip.warn{color:var(--lit)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.warn{color:var(--lit)}}
+.chip.warn{color:var(--lit-ink);border-color:transparent;background:var(--lit-soft)}
 .chip.acc{color:var(--accent);border-color:transparent;background:var(--accent-soft)}
+.chip.free{color:var(--muted);border-color:transparent;background:var(--card3)}
 .dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
-
-/* ---- buttons ---- */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--card);font-weight:600;font-size:14px;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--card);font-weight:600;font-size:14.5px;line-height:1;min-height:42px}
 .btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding:12px 22px;font-size:15px}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--accent)}
-.btn.sm{padding:6px 10px;font-size:13px}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:7px 12px;font-size:13px;min-height:32px}
+.btn.xs{padding:4px 9px;font-size:12px;min-height:26px;border-radius:7px}
+.btn.danger{color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
 .btn kbd{font:11px var(--mono);opacity:.7;border:1px solid currentColor;border-radius:4px;padding:0 4px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-.actions .spacer{flex:1}
 
 /* ---- forms ---- */
 .field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:13px;font-weight:600}
-.field .hint{font-size:12.5px;color:var(--muted)}
-input[type=text],input[type=password],input[type=number],select,textarea{padding:9px 11px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card);width:100%;min-width:0}
+.field>label,.field>.lab{font-size:14px;font-weight:700}
+.field .hint{font-size:13px;color:var(--muted)}
+input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card);width:100%;min-width:0;font-size:15px}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
-textarea{resize:vertical;min-height:64px;line-height:1.45}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
-.seg button{padding:8px 12px;border:0;background:transparent;font-weight:600;font-size:13.5px;border-right:1px solid var(--line)}
+textarea{resize:vertical;min-height:70px;line-height:1.45}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r-sm);overflow:hidden;background:var(--card);flex-wrap:wrap}
+.seg button{padding:9px 14px;border:0;background:transparent;font-weight:600;font-size:14px;border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
-.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);cursor:pointer}
-.check.on{border-color:var(--accent);background:var(--accent-soft)}
-.check input{margin-top:3px}
+.seg.sm button{padding:6px 10px;font-size:13px}
 
-/* ---- cards ---- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+/* ---- cards / tiles ---- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
 .card.lift{box-shadow:var(--shadow);border-color:transparent}
-.card.pick{cursor:pointer;transition:border-color .12s}
-.card.pick:hover{border-color:var(--accent)}
-.card.pick.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .stack{display:flex;flex-direction:column;gap:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.head{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
-.head .sub{color:var(--muted);max-width:62ch}
-.note{padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{position:relative;text-align:left;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--card);padding:14px;display:flex;flex-direction:column;gap:8px;transition:border-color .12s,box-shadow .12s;cursor:pointer;min-width:0}
+.tile:hover{border-color:var(--accent)}
+.tile.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tile .t{font-weight:700;font-size:15.5px}
+.tile .d{font-size:13px;color:var(--muted);line-height:1.4}
+.tile .tick{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:none;place-items:center;font-size:13px;font-weight:700}
+.tile.on .tick{display:grid}
+.tile .strip{display:flex;gap:4px;height:44px;overflow:hidden;border-radius:8px}
+.tile .strip img{height:44px;width:auto;border-radius:6px;object-fit:cover;background:var(--card3)}
+.tile .strip .ph{flex:1;background:var(--card3);border-radius:6px}
+.note{padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14px;line-height:1.5}
 .note.warn{border-color:var(--lit);background:var(--lit-soft)}
 .note.bad{border-color:var(--bad);background:var(--bad-soft)}
-table{border-collapse:collapse;width:100%}
-th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line2)}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-.tscroll{overflow-x:auto}
+.note.good{border-color:var(--good);background:var(--good-soft)}
+.note b{font-weight:700}
+.section{margin-top:26px}
+.section>h2{margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.plan{position:sticky;top:calc(env(safe-area-inset-top,0px) + 120px);max-height:calc(100vh - 220px);overflow:auto}
+.plan .big{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.02em}
+.plan ol{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.plan ol li b{color:var(--text)}
+.rules{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.rules div::before{content:"✓ ";color:var(--good);font-weight:700}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets .btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.budgetin{display:flex;align-items:center;gap:8px;font-family:var(--mono)}
+.budgetin span{font-size:24px;font-weight:700}
+.budgetin input{width:130px;font-size:24px;font-weight:700;font-family:var(--mono);padding:6px 10px}
 
-/* ---- ladder (rail) ---- */
-.ladder{display:flex;flex-direction:column;gap:2px}
-.gate{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;padding:8px 8px;border-radius:var(--r-sm);text-align:left;border:0;background:transparent;width:100%}
-.gate .n{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:700 10px var(--mono);color:var(--muted);margin-top:2px}
-.gate .t{font-weight:600;font-size:13.5px;line-height:1.25}
-.gate .d{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:2px}
-.gate .c{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap}
-.gate.done .n{background:var(--good);border-color:var(--good);color:#fff}
-.gate.live{background:var(--card);box-shadow:var(--shadow)}
-.gate.live .n{border-color:var(--accent);color:var(--accent)}
-.gate.wait{opacity:.6}
-.gate.skip{display:none}
-.railhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 8px 8px}
-.rail .path{font-size:12px;color:var(--muted)}
+/* ---- how it works ---- */
+.how{display:flex;flex-direction:column;gap:0;counter-reset:s}
+.how .s{display:grid;grid-template-columns:44px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.how .s:last-child{border-bottom:0}
+.how .s .n{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 14px var(--mono)}
+.how .s .t{font-weight:700;font-size:16px}
+.how .s .d{color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+.how .s .who{font-size:12px;color:var(--muted);margin-top:4px}
+.how .s .c{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:8px}
 
-/* ---- ledger (side) ---- */
-.meter{display:flex;flex-direction:column;gap:6px}
-.meter .bar{height:10px;border-radius:var(--pill);background:var(--line);overflow:hidden;position:relative}
-.meter .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:var(--pill)}
-.meter .bar i.fc{background:var(--lit);opacity:.55}
-.meter.over .bar i.fc{background:var(--bad);opacity:.7}
-.meter .nums{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
-.meter.over .nums b{color:var(--bad)}
-.env{display:flex;height:8px;border-radius:var(--pill);overflow:hidden;gap:1px}
-.env i{display:block}
-.envkey{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;font-size:12px;align-items:center}
-.envkey i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.ledger{display:flex;flex-direction:column;gap:0;font-size:12.5px}
-.ledger .li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
-.ledger .li .w{line-height:1.3}
-.ledger .li .g{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.ledger .li .m{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
-.ledger .li.free .m{color:var(--muted)}
-.keys-mini{display:flex;flex-direction:column;gap:6px}
+/* ---- library ---- */
+.lib{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:18px;align-items:start}
+.lib .rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 120px);display:flex;flex-direction:column;gap:14px}
+.lib .rail .grp{display:flex;flex-direction:column;gap:2px}
+.lib .rail .grp .eyebrow{margin-bottom:6px}
+.f{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border-radius:8px;font-size:13.5px;font-weight:500;text-align:left;color:var(--text);border:0;background:transparent}
+.f:hover{background:var(--card2)}
+.f.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.f .n{margin-left:auto;font:600 11px var(--mono);color:var(--muted)}
+.f.on .n{color:var(--accent)}
+.f .sw{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+.lib .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.lib .tabs button{padding:9px 14px;border:0;background:transparent;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.lib .tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.libbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.libbar input{flex:1 1 240px}
+.libbar .count{font:600 12.5px var(--mono);color:var(--muted);white-space:nowrap}
+.pics{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.pic{display:flex;flex-direction:column;gap:5px;text-align:left;border:0;background:transparent;padding:0;min-width:0}
+.pic .shot{aspect-ratio:1;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:10px;overflow:hidden;padding:6px;position:relative;transition:border-color .12s,transform .12s}
+.pic:hover .shot{border-color:var(--accent);transform:translateY(-2px)}
+.pic.on .shot{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pic.picked .shot::before{content:"✓";position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;z-index:1}
+.pic .shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pic .shot .k{position:absolute;left:0;top:0;width:4px;height:20px;border-radius:10px 0 4px 0}
+.k-raster{background:var(--sage)} .k-svg{background:var(--accent)} .k-computed{background:var(--verm)}
+.pic .cap{font:500 11px/1.3 var(--mono);color:var(--muted);word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more{display:grid;place-items:center;padding:18px}
+.skel{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+.skel i{aspect-ratio:1;border-radius:10px;background:var(--card3);display:block;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+.tray{position:sticky;top:calc(env(safe-area-inset-top,0px) + 120px);display:flex;flex-direction:column;gap:12px}
+.tray .prev{aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);display:grid;place-items:center;overflow:hidden;padding:10px}
+.tray .prev img{max-width:100%;max-height:100%;object-fit:contain}
+.tray .prev .empty{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+.tray .meta{font:12px/1.5 var(--mono);color:var(--muted);word-break:break-all}
+.picked{display:flex;flex-direction:column;gap:6px}
+.picked .it{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.picked .it img{width:44px;height:44px;object-fit:contain;border-radius:6px;background:var(--card3)}
+.picked .it .nm{font:11.5px/1.3 var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picked .it .role{font-size:12.5px;font-weight:600}
+.sw-row{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{display:flex;flex-direction:column;gap:4px;align-items:center;font:11px var(--mono);color:var(--muted)}
+.swatch i{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);display:block}
+.stories{display:flex;flex-direction:column;gap:4px;max-height:420px;overflow:auto}
+.stories .st{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:left;font-size:14px}
+.stories .st:hover{border-color:var(--accent)}
+.stories .st.on{border-color:var(--accent);background:var(--accent-soft)}
+.stories .st .id{font:11px var(--mono);color:var(--muted)}
 
-/* ---- keys screen ---- */
-.keyrow{display:grid;grid-template-columns:1fr;gap:12px}
-.keyline{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.keyline:last-child{border-bottom:0}
-.keyline .v{font-family:var(--mono);font-size:12.5px}
-.pw{display:flex;gap:8px;align-items:center}
-.pw input{flex:1}
-pre.env{white-space:pre;font:12.5px/1.5 var(--mono);padding:12px 14px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);overflow:auto;margin:0}
-
-/* ---- home ---- */
-.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.paths .card h3{margin-bottom:6px}
-.paths .steps{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px}
-.cal{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
-.cal .h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:4px 6px}
-.cal .lab{font-weight:600;font-size:13px;padding:8px 6px;color:var(--muted)}
-.cal .cell{min-height:52px;border:1px dashed var(--line2);border-radius:var(--r-sm);padding:6px}
-.cal .job{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);font-size:12.5px;line-height:1.3;cursor:pointer;display:flex;flex-direction:column;gap:3px}
-.cal .job:hover{border-color:var(--accent)}
-.cal .job .st{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
-.src{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:13px;align-items:center}
-.src .id{font-family:var(--mono);font-size:11px;color:var(--muted)}
-
-/* ---- brief ---- */
-.budget{display:flex;flex-direction:column;gap:10px}
-.budget .in{display:flex;align-items:center;gap:8px;font-family:var(--mono)}
-.budget .in span{font-size:22px;font-weight:700}
-.budget .in input{width:120px;font-size:22px;font-weight:700;font-family:var(--mono)}
-.presets{display:flex;gap:6px;flex-wrap:wrap}
-.reco{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;align-items:baseline}
-.reco .a{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
-.reco .on{color:var(--accent);font-weight:700}
-.reco .on .a{color:var(--accent)}
-.prof{display:flex;flex-direction:column;gap:6px}
-.prof .p{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);cursor:pointer}
-.prof .p.on{border-color:var(--accent);background:var(--accent-soft)}
-.prof .ar{width:28px;height:28px;border-radius:5px;background:var(--mist);display:grid;place-items:center}
-.prof .ar i{display:block;background:var(--accent);border-radius:2px}
-.prof .p .d{font-size:12px;color:var(--muted)}
-
-/* ---- treatments ---- */
-.treat .thumb{aspect-ratio:16/9;border-radius:var(--r-sm);position:relative;overflow:hidden;margin-bottom:10px;background:var(--mist)}
-.treat .thumb svg{width:100%;height:100%;display:block}
-.treat .titles{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.treat .titles label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
-.treat .titles input{margin-top:3px}
-.treat .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-
-/* ---- beats ---- */
-.beats td.vo{min-width:260px}
-.beats textarea{min-height:44px;padding:6px 8px;font-size:13.5px}
-.beats .cue{font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:2px}
-.beats .cue b{color:var(--accent)}
-.beats select{padding:5px 8px;font-size:13px}
-.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
-.tag.fact{background:var(--accent-soft);color:var(--accent)}
-.tag.mood{background:var(--lit-soft);color:#8a5a0a}
-:root[data-theme="dark"] .tag.mood{color:var(--lit)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.mood{color:var(--lit)}}
-.tag.none{background:var(--line);color:var(--muted)}
-.tot{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;padding:10px 0}
+/* ---- script ---- */
+.lines{display:flex;flex-direction:column;gap:10px}
+.line{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;padding:12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);align-items:start}
+.line .pk{width:86px;height:86px;border-radius:10px;background:var(--card3);display:grid;place-items:center;overflow:hidden;border:1.5px dashed var(--line2);cursor:pointer;position:relative;text-align:center;font-size:11.5px;color:var(--muted);padding:6px;line-height:1.3}
+.line .pk img{width:100%;height:100%;object-fit:cover}
+.line .pk.has{border-style:solid}
+.line .pk .cost{position:absolute;right:4px;bottom:4px;font:10px var(--mono);background:var(--lit);color:#3a1a08;padding:1px 5px;border-radius:4px}
+.line textarea{min-height:56px;font-size:15px}
+.line .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.line .meta .type{font-weight:700;color:var(--text)}
+.line .side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.line .secs{font:700 14px var(--mono)}
+.line .app-vo{padding:10px 12px;background:var(--sage);background:color-mix(in srgb,var(--sage) 18%,transparent);border-radius:8px;font-size:14px}
+.line .app-vo b{font-family:var(--mono);font-size:12.5px}
+.picker{position:absolute;z-index:30;background:var(--card);border:1px solid var(--line2);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:12px;width:min(420px,90vw)}
+.picker .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}
+.picker .opts button{border:1.5px solid var(--line);border-radius:8px;padding:3px;background:var(--card);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.picker .opts button img{max-width:100%;max-height:100%;object-fit:contain}
+.picker .opts button.on{border-color:var(--accent)}
+.picker .alt{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tot{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;padding:12px 0;align-items:center}
+.tot .bar{flex:1 1 160px;height:8px;background:var(--line);border-radius:var(--pill);overflow:hidden;position:relative}
+.tot .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:var(--pill)}
+.tot .bar i.over{background:var(--bad)}
 
 /* ---- timeline ---- */
 .tl{position:relative;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);padding:14px 14px 10px;overflow:hidden}
-.tl .rowl{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;margin-bottom:6px}
+.tl .rowl{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;margin-bottom:6px}
 .tl .rowl .l{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.tl .track{position:relative;height:30px;display:flex;gap:2px}
-.tl .track.blocks{height:24px}
+.tl .track{position:relative;height:34px;display:flex;gap:2px}
+.tl .track.blocks{height:22px}
 .tl .track.heat{height:8px;border-radius:4px;overflow:hidden}
-.tl .blk,.tl .bt{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 7px;font-size:11.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;position:relative}
-.tl .blk{color:#fff;opacity:.92}
+.tl .blk,.tl .bt{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 8px;font-size:11.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;position:relative}
+.tl .blk{color:#fff}
 .tl .bt{border:1px solid var(--line2);background:var(--card2);cursor:grab;justify-content:space-between;gap:6px}
 .tl .bt:active{cursor:grabbing}
 .tl .bt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);background:var(--accent-soft)}
 .tl .bt .id{font-family:var(--mono);font-size:10px;color:var(--muted)}
 .tl .bt .rh{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--verm)}
+.tl .bt img{height:22px;width:22px;object-fit:cover;border-radius:4px;flex:0 0 auto}
 .tl .bt.over{border-style:dashed}
-.tl canvas{width:100%;height:44px;display:block;border-radius:6px;background:var(--card2)}
+.tl canvas{width:100%;height:40px;display:block;border-radius:6px;background:var(--card2)}
 .tl .heat i{display:block;height:100%}
 .tl .ph{position:absolute;top:10px;bottom:6px;width:2px;background:var(--verm);pointer-events:none;z-index:2}
-.tl .ph::after{content:"";position:absolute;top:-4px;left:-4px;border:5px solid transparent;border-top:6px solid var(--verm)}
-.tl .ruler{display:grid;grid-template-columns:64px 1fr;gap:10px;margin-top:4px}
+.tl .ruler{display:grid;grid-template-columns:76px 1fr;gap:10px;margin-top:4px}
 .tl .ruler .r{display:flex;justify-content:space-between;font:10.5px var(--mono);color:var(--muted)}
-.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.transport .tc{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;min-width:110px}
+.b-title{background:var(--mist);color:var(--text)!important} .b-story{background:var(--sage)} .b-lesson{background:var(--lit);color:#3a1a08!important} .b-app{background:var(--accent)} .b-cta{background:var(--verm)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+.transport{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.transport .tc{font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;min-width:120px}
 .kbd{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .kbd kbd{font:11px var(--mono);border:1px solid var(--line2);border-radius:4px;padding:1px 5px;color:var(--text)}
-.editor{margin-top:14px}
-.editor .g{display:grid;grid-template-columns:2fr 1fr;gap:14px}
-.editor .props{display:flex;flex-direction:column;gap:10px}
-.editor .props .field label{font-size:12px}
-.b-story{background:var(--sage)} .b-app{background:var(--accent)} .b-lesson{background:var(--lit)} .b-cta{background:var(--verm)} .b-title{background:var(--mist);color:var(--text)!important}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
-.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+.ed{margin-top:14px}
+.ed .g{display:grid;grid-template-columns:86px minmax(0,1fr) 250px;gap:16px;align-items:start}
+.ed .ctl{display:flex;flex-direction:column;gap:8px}
+.ed .ctl .row{gap:6px}
 
 /* ---- contact sheet ---- */
 .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .asset{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .asset.flag{border-color:var(--bad)}
-.asset .img{aspect-ratio:16/9;background:var(--mist);position:relative}
-.asset .img svg{width:100%;height:100%;display:block}
-.asset .img.v{aspect-ratio:9/16;max-height:200px}
-.asset .img.s{aspect-ratio:1/1}
-.asset .m{padding:8px 10px;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
-.asset .m .nm{font-family:var(--mono);font-size:11.5px}
-.asset .m .why{color:var(--bad);font-size:12px;line-height:1.35}
-.asset .m .row{gap:6px}
+.asset .img{aspect-ratio:16/10;background:var(--card3);position:relative;display:grid;place-items:center;overflow:hidden;padding:8px}
+.asset .img img{max-width:100%;max-height:100%;object-fit:contain}
+.asset .img svg{width:100%;height:100%}
+.asset .m{padding:10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.asset .m .nm{font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-all}
+.asset .m .why{color:var(--bad);font-size:12.5px;line-height:1.35}
 .asset .stamp{position:absolute;right:6px;bottom:6px;font:10px var(--mono);background:rgba(0,0,0,.55);color:#fff;padding:2px 5px;border-radius:4px}
 
-/* ---- review ---- */
-.stage{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;position:relative;background:#1a1438;box-shadow:var(--shadow)}
-.stage svg{width:100%;height:100%;display:block}
-.stage .stamp{position:absolute;left:10px;top:10px;font:11px var(--mono);background:rgba(0,0,0,.6);color:#fff;padding:4px 8px;border-radius:5px}
-.stage .stamp.stale{background:var(--bad)}
-.stage .shot{position:absolute;right:10px;top:10px;font:11px var(--mono);background:rgba(0,0,0,.6);color:#fff;padding:4px 8px;border-radius:5px}
+/* ---- watch ---- */
+.screen{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;position:relative;background:#1e1440;box-shadow:var(--shadow-lg);display:grid;place-items:center}
+.screen.r916{aspect-ratio:9/16;max-height:520px;margin:0 auto}
+.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.screen .card-t{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;font-family:var(--display);font-weight:600;color:#fff;font-size:clamp(18px,3.4vw,40px);line-height:1.2;text-wrap:balance}
+.screen .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:clamp(13px,1.6vw,17px);line-height:1.4}
+.screen .stamp{position:absolute;left:10px;top:10px;font:11px var(--mono);background:rgba(0,0,0,.6);color:#fff;padding:4px 8px;border-radius:5px}
+.screen .stamp.stale{background:var(--bad)}
+.screen .shot{position:absolute;right:10px;top:10px;font:11px var(--mono);background:rgba(0,0,0,.6);color:#fff;padding:4px 8px;border-radius:5px}
 .notes{display:flex;flex-direction:column;gap:8px}
-.notes .n{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:13.5px}
-.notes .n .sh{font-family:var(--mono);font-size:11.5px;color:var(--accent);padding-top:2px}
-.notes .n.done{opacity:.55;text-decoration:line-through}
+.notes .n{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:14px}
+.notes .n .sh{font-family:var(--mono);font-size:11.5px;color:var(--accent);padding-top:3px}
+.notes .n.done{opacity:.5;text-decoration:line-through}
 .shotstrip{display:flex;gap:4px;flex-wrap:wrap}
 .shotstrip i{display:inline-block;padding:3px 7px;border-radius:5px;font:11px var(--mono);background:var(--line);color:var(--muted)}
-.shotstrip i.chg{background:var(--lit-soft);color:#8a5a0a}
-:root[data-theme="dark"] .shotstrip i.chg{color:var(--lit)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shotstrip i.chg{color:var(--lit)}}
+.shotstrip i.chg{background:var(--lit-soft);color:var(--lit-ink)}
+.shotstrip i.cur{outline:2px solid var(--accent)}
 
-/* ---- ship ---- */
-.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.out{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:8px;cursor:pointer}
+/* ---- deliver ---- */
+.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.out{border:1.5px solid var(--line);border-radius:var(--r-md);padding:14px;background:var(--card);display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left}
 .out.on{border-color:var(--accent);background:var(--accent-soft)}
 .out .fr{border-radius:6px;background:var(--mist);display:grid;place-items:center;font:11px var(--mono);color:var(--text);overflow:hidden}
-.out .fr.r169{aspect-ratio:16/9} .out .fr.r916{aspect-ratio:9/16;max-height:160px;width:90px} .out .fr.r11{aspect-ratio:1/1;width:120px}
-.out .d{font-size:12px;color:var(--muted);line-height:1.35}
+.out .fr.r169{aspect-ratio:16/9} .out .fr.r916{aspect-ratio:9/16;max-height:150px;width:84px} .out .fr.r11{aspect-ratio:1/1;width:110px}
+.out .d{font-size:12.5px;color:var(--muted);line-height:1.4}
+pre.env{white-space:pre-wrap;font:12.5px/1.55 var(--mono);padding:12px 14px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);overflow:auto;margin:0}
+.checklist{display:flex;flex-direction:column;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.checklist input{margin-top:3px}
 
-/* ---- batch ---- */
-.batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+/* ---- keys ---- */
+.keyline{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.keyline:last-child{border-bottom:0}
+.pw{display:flex;gap:8px;align-items:center}
+.pw input{flex:1}
+
+/* ---- spend drawer + ledger ---- */
+.spend{display:flex;align-items:center;gap:10px}
+.meter{width:120px;height:8px;border-radius:var(--pill);background:var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:var(--pill)}
+.meter i.fc{background:var(--lit);opacity:.6} .meter i.sp{background:var(--accent)}
+.meter.over i.fc{background:var(--bad);opacity:.8}
+.drawer{position:fixed;right:16px;top:calc(env(safe-area-inset-top,0px) + 60px);width:min(360px,92vw);background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:16px;z-index:40;max-height:70vh;overflow:auto}
+.ledger{display:flex;flex-direction:column;font-size:13px}
+.ledger .li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ledger .li .g{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.ledger .li .m{font-family:var(--mono);text-align:right}
+.ledger .li.free .m{color:var(--muted)}
+
+/* ---- toast / help ---- */
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--text);color:var(--ground);padding:10px 14px;border-radius:var(--r-sm);font-size:14px;box-shadow:var(--shadow-lg);z-index:50;display:flex;gap:12px;align-items:center;max-width:92vw}
+#toast button{background:transparent;border:0;color:var(--lit);font-weight:700;padding:0}
+.overlay{position:fixed;inset:0;background:rgba(20,16,42,.55);z-index:45;display:grid;place-items:center;padding:20px}
+.modal{background:var(--card);border-radius:var(--r-lg);padding:22px;max-width:720px;width:100%;max-height:88vh;overflow:auto;box-shadow:var(--shadow-lg)}
 
 /* ---- responsive ---- */
-@media (max-width:1080px){.body{grid-template-columns:200px minmax(0,1fr)}.side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:1000px){.lib{grid-template-columns:1fr}.lib .rail{position:static;flex-direction:row;flex-wrap:wrap;gap:8px}.lib .rail .grp{flex-direction:row;flex-wrap:wrap;gap:4px}.lib .rail .grp .eyebrow{width:100%}.f{width:auto}.tray{position:static}.two{grid-template-columns:1fr}.plan{position:static}}
 @media (max-width:760px){
-  .body{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
-  .rail{border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
-  .ladder{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
-  .gate{grid-template-columns:18px 1fr;min-width:150px}
-  .gate .d,.gate .c{display:none}
-  .main{padding:16px 16px 60px}
-  .grid2,.grid3,.paths{grid-template-columns:1fr}
-  .editor .g{grid-template-columns:1fr}
+  .stage{padding:18px 16px 130px}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .line{grid-template-columns:64px 1fr}.line .pk{width:64px;height:64px}.line .side{grid-column:1/-1;flex-direction:row;align-items:center}
+  .ed .g{grid-template-columns:1fr}
   .keyline{grid-template-columns:1fr}
-  .cal{grid-template-columns:90px repeat(4,140px);overflow-x:auto}
-  .top .jobname{display:none}
+  .bar .proj{display:none}
+  .steps{padding:8px 12px}
+  .step{padding:6px 10px 6px 6px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
 <div class="app" id="app">
-  <div class="top">
+  <header class="bar">
     <div class="wordmark">Bizzing <span>Studio</span></div>
-    <div class="jobname" id="jobname"></div>
-    <div id="topchips" class="row" style="gap:6px"></div>
-  </div>
-  <div class="body">
-    <nav class="rail" id="rail" aria-label="Gates"></nav>
-    <main class="main" id="main"></main>
-    <aside class="side" id="side" aria-label="Ledger"></aside>
-  </div>
+    <div class="proj" id="proj"></div>
+    <div id="spend" class="spend"></div>
+    <button class="btn sm" data-act="help">? How it works</button>
+  </header>
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+  <main class="stage" id="stage"></main>
+  <footer class="dock" id="dock"></footer>
 </div>
 
 <script>
 "use strict";
 /* =====================================================================
-   BIZZING STUDIO — a clickable mock of the marketing-video console.
-   Nothing here calls a model. The key never leaves this page: it is held
-   in memory, shown masked, and formatted for .env.local on request.
-   Rates are the repo's own (docs/04, dated Aug 2026) and are marked as such.
+   BIZZING STUDIO — the console, as a clickable mock.
+   New videos only. Eight steps, always visible. Plain language. The
+   library is real: studio/lib/*.json is built from the apps' own art by
+   studio/build-library.cjs (never committed). Nothing here calls a model;
+   the key lives in this page's memory and goes nowhere.
    ===================================================================== */
 
-// ---- rates (docs/04-the-studio.md, Aug 2026; the real adapters self-report) ----
-var RATE = { img_fast:0.02, img_pro:0.134, veo_fast:0.15, veo_std:0.75, kling:0.10, tts_min:0.03, words:0.01 };
-var CONTINGENCY = 0.24;
+// ---- what things cost (docs/04, Aug 2026; the real adapters self-report) ----
+const RATE = { draw:0.02, redo:1.2, narrator:0.03, words:0.05, motion:0.15, thumb:0.02 };
+const CONT = 0.20;
 
-var ARCH = {
-  stills:     { name:"Narrated stills",       assetRate:RATE.img_fast, motion:0,             takes:1.2, rank:0 },
-  composited: { name:"Composited cut-out",    assetRate:0.04,          motion:0,             takes:1.3, rank:1 },
-  storybook:  { name:"Interpolated storybook",assetRate:RATE.img_pro,  motion:0,             takes:1.4, rank:2 },
-  hybrid:     { name:"Hybrid",                assetRate:0.05,          motion:RATE.veo_fast, takes:1.8, rank:3 },
-  i2v:        { name:"Keyframe → motion",     assetRate:0.04,          motion:RATE.kling,    takes:2.5, rank:4 },
-  gen:        { name:"Pure generative",       assetRate:0,             motion:RATE.veo_std,  takes:3.0, rank:5 }
-};
-
-var PRODUCTS = {
-  india:   { name:"Bizzing India",   voice:"en-IN-Chirp3-HD-Laomedeia @ 1.02", badge:"🪔 Katha" },
-  bee:     { name:"Bizzing Bee",     voice:"(app narrator)",                    badge:"" },
-  finance: { name:"Bizzing Finance", voice:"(app narrator)",                    badge:"" }
-};
-
-// the eight films, from studio/projects/bizzing-india.json
-var FILMS = [
-  { id:"pt-talkative-tortoise", title:"The Tortoise Who Had to Have the Last Word", secs:86.13,  prim:"carry" },
-  { id:"pt-monkey-crocodile",   title:"The Monkey Who Kept His Heart in a Tree",    secs:119.83, prim:"ride"  },
-  { id:"jt-crocodile-rock",     title:"The Rock That Answered Back",                secs:133.79, prim:"rock"  },
-  { id:"pt-monkey-wedge",       title:"The Monkey and the Wedge",                   secs:108.83, prim:"troop" },
-  { id:"jt-partridge-elders",   title:"Who Was Here First?",                        secs:112.54, prim:"scale" },
-  { id:"jt-monkey-gardener",    title:"The Monkeys Who Watered the Garden",         secs:118.29, prim:"world" },
-  { id:"jt-golden-goose",       title:"The Goose Who Gave Gold",                    secs:117.75, prim:"count" },
-  { id:"fk-ridley-night",       title:"The Night the Sea Comes Ashore",             secs:171.04, prim:"many"  }
+const STEPS = [
+  { id:"start",    n:"Start",    q:"What are we making?",                      d:"Pick the app, the kind of video, where it goes, and a budget.", who:"You", cost:"free" },
+  { id:"idea",     n:"Idea",     q:"What's the one thing this video says?",   d:"Three suggested ideas with titles. Pick one or write your own.", who:"Studio suggests · you pick", cost:"~5¢" },
+  { id:"pictures", n:"Pictures", q:"Pick the pictures.",                      d:"Everything the three apps already own, in one place. Anything not here gets drawn.", who:"You", cost:"free" },
+  { id:"script",   n:"Script",   q:"Here's the script. Change anything.",     d:"One line per picture. Story lines come from the app and aren't rewritten.", who:"Studio drafts · you edit", cost:"~5¢" },
+  { id:"listen",   n:"Listen",   q:"Hear it before you see it.",              d:"The narrator is recorded. Reorder, trim, cut. If it's boring now, pictures won't fix it.", who:"You", cost:"narration" },
+  { id:"check",    n:"Check",    q:"Every picture, on one page.",             d:"Anything new is drawn now and shown here before a single frame renders.", who:"Studio flags · you approve", cost:"drawings" },
+  { id:"watch",    n:"Watch",    q:"Watch the cut.",                          d:"Add a note at any moment. Only what changed gets re-rendered.", who:"You", cost:"free" },
+  { id:"deliver",  n:"Deliver",  q:"Get the files.",                          d:"One video, every format. A person does the uploading — this tool never will.", who:"You", cost:"free" }
 ];
 
-// tortoise cue list, seg names exactly as films/pt-talkative-tortoise/scenes.json.
-// Per-seg lengths here are illustrative; the tool measures them from the clip.
-var TORTOISE_SEGS = [
-  ["hook",7.2,"lake-full"],["0",8.1,"lake-full"],["1",9.4,"lake-dry"],["2",8.8,"lake-dry"],["3",9.1,"lake-dry"],
-  ["4",8.6,"sky-gold"],["5",9.9,"village-air"],["6",8.3,"sky-gold"],["7",8.5,"sky-gold"],["moral",8.23,"lake-night"]
-];
-
-var PROFILES = {
-  episode:{ name:"Episode",  where:"YouTube",          ar:"16:9", d:"Title card, end card, the badge. Made for Kids on, comments off." },
-  short:  { name:"Short",    where:"YouTube Shorts",   ar:"9:16", d:"Hook in 3s. Safe-zone crop. Captions burned in." },
-  reel:   { name:"Reel",     where:"Instagram",        ar:"9:16", d:"Parent-facing. CTA to the app. Captions burned in." },
-  inapp:  { name:"In-app",   where:"the app",          ar:"1:1",  d:"No title card, no CTA, no link. ≤ 6 MB for the offline PWA." }
+const APPS = {
+  india:   { repo:"bizzingindia.com", name:"Bizzing India",   d:"Stories, history, faiths, geography and Hindi for kids 4–12.", narrator:"the app's Indian narrator", color:"#5b3fd6", warm:"#e9a13b" },
+  bee:     { repo:"Bizzing-Bee",      name:"Bizzing Bee",     d:"Spelling for kids 8–15 — words, bees, the saga.",              narrator:"the app's narrator",        color:"#6C4FE0", warm:"#F0B429" },
+  finance: { repo:"bizzingfinance",   name:"Bizzing Finance", d:"How money works, for kids 8+ — Bizzington.",                   narrator:"the app's narrator",        color:"#0E6B78", warm:"#F0B429" }
 };
-
-var GATES = {
-  brief:  { n:"Brief",                 d:"Budget first. Product, platform, audience, runtime." },
-  treat:  { n:"Packaging & treatment", d:"Three routes, each with a title and a thumbnail. Pick or merge." },
-  beats:  { n:"Beat sheet",            d:"Every line, typed and priced. This is the script." },
-  cut:    { n:"Radio cut & animatic",  d:"Hear it before you see it. This is the pacing." },
-  sheet:  { n:"Contact sheet",         d:"Every asset on one page, judged in one call." },
-  batch:  { n:"Contact sheet × N",     d:"One page for the whole batch." },
-  review: { n:"Review cut",            d:"720p, stamped. Notes re-render only what moved." },
-  ship:   { n:"Version out & ship",    d:"Cutdowns from one library. Publishing stays human." }
+const KINDS = {
+  promo:     { name:"Promo",        d:"Sells the app to a parent. Short, one promise, a call to action.", aud:"Parents" },
+  story:     { name:"Story-led",    d:"A story or lesson from the app, told the way the app tells it. The app appears once, at the end.", aud:"Parents and kids together" },
+  explainer: { name:"Explainer",    d:"\"Why we don't run ads.\" One rule, said plainly. Builds trust.", aud:"Parents" },
+  inapp:     { name:"In-app clip",  d:"Lives inside the app. No link, no call to action, the app's own voice only.", aud:"Kids, in the app" }
 };
-var PATHS = { new:["brief","treat","beats","cut","sheet","review","ship"], version:["brief","beats","cut","review","ship"], batch:["brief","batch","ship"] };
+const WHERE = {
+  youtube:{ name:"YouTube",         ar:"16:9", len:[60,480], d:"Made for Kids on, comments off." },
+  shorts: { name:"YouTube Shorts",  ar:"9:16", len:[15,60],  d:"Hook in 3 seconds. Captions burned in." },
+  reels:  { name:"Instagram Reels", ar:"9:16", len:[15,90],  d:"Parent-facing. Link in bio." },
+  inapp:  { name:"In the app",      ar:"1:1",  len:[20,180], d:"No title card, no link. Small file for offline." }
+};
+const LIB_LABEL = { "bizzingindia.com":"Bizzing India", "Bizzing-Bee":"Bizzing Bee", "bizzingfinance":"Bizzing Finance", "bizzing-bee-books":"Bee Books", "Bizzing-Videos":"Video cast & plates" };
+const KIND_LABEL = { raster:"Paintings & photos", svg:"Vector art", computed:"Drawn by code" };
 
-// ---- canned proposals (what the model would return) ----
-var TREATMENTS = [
-  { k:"rulebook", name:"The rulebook", pitch:"Eight things the app refuses to do, said plainly to a parent. No story clips — just the rules and one screen of the parent page.",
-    titles:["Your kid's app has no ads. Here's why that took work.","8 rules we wrote before we wrote a line of code","What a children's app owes a parent"],
-    thumb:{bg:"#5b3fd6", fg:"#e9a13b", shape:"list"}, secs:60, beats:8, cost:"cheapest", risk:"Dry. Lives or dies on the hook." },
-  { k:"tortoise", name:"Meet the tortoise", pitch:"Open on the film's own hook, in the app's own narrator. One rule surfaces from the story. The app appears once, at the end.",
-    titles:["The tortoise who could not stop talking","A Panchatantra story, told the way it's told","Why our tortoise sounds like your grandmother's"],
-    thumb:{bg:"#e9a13b", fg:"#7a9a6a", shape:"tortoise"}, secs:90, beats:10, cost:"reuses film 1", risk:"Story-first means the app is 5 seconds in 90. That is the point." },
-  { k:"family", name:"Ask your family", pitch:"Diaspora nostalgia, parent voice. \"The stories you grew up with\" — and the one line that says why the narrator is Indian.",
-    titles:["The stories you grew up with, for the kid you're raising","We recorded 646 clips again. Because of one name.","An Indian narrator was the point"],
-    thumb:{bg:"#d94f3d", fg:"#efecfa", shape:"family"}, secs:45, beats:7, cost:"cheap", risk:"Warmest. Closest to an ad. Watch the tone." }
-];
-
-function tortoiseBeats(){
-  var pick = { hook:"hook", story:["3","4","5"] };
-  var b = [];
-  b.push(beat("hook","title","fact","hook", null, 7.2, "app", "exists"));
-  pick.story.forEach(function(s){
-    var seg = TORTOISE_SEGS.filter(function(x){return x[0]===s})[0];
-    b.push(beat(s,"story","fact", s==="4"?"rehook":"open", null, seg[1], "app","exists", seg[2]));
-  });
-  b.push(beat("app","app","fact","payoff","Every Bizzing India story, in the app — the same tortoise, the same voice.",5.0,"tts","capture"));
-  b.push(beat("cta","cta","fact","close","Bizzing India. Link below.",3.0,"tts","exists"));
-  return b;
-}
-function explainerBeats(){
-  return [
-    beat("hook","title","fact","hook","Your kid's app has no ads. Here's why that took work.",4.4,"tts","new"),
-    beat("r1","lesson","fact","open","Every Bizzing app takes no ads and tracks no child. Not as a setting — as a rule in the code.",6.8,"tts","new"),
-    beat("app","app","fact","payoff","This is the parent page. It is the only place money is ever mentioned.",5.2,"tts","capture"),
-    beat("story","story","mood","rehook","The stories are the point. The Tortoise Who Had to Have the Last Word — told the way it's told, with an Indian narrator.",8.9,"tts","exists","lake-full"),
-    beat("r2","lesson","fact","open","Every story wears a badge: Katha, a story as it's told. Itihaas, what evidence shows. Aaj, how it lives today.",8.6,"tts","new"),
-    beat("r3","lesson","mood","rehook","And the one thing we refused to draw…",2.6,"tts","new"),
-    beat("r4","lesson","fact","payoff","Nothing sacred to anyone is ever the villain. The Forgetting is a grey mist — on purpose.",6.4,"tts","new"),
-    beat("cta","cta","fact","close","Bizzing India. For the stories you grew up with. Link below.",4.2,"tts","exists")
-  ];
-}
-function beat(id,type,load,role,vo,secs,src,asset,plate){
-  return { id:id, type:type, load:load, role:role, vo:vo, secs:secs, src:src, asset:asset, plate:plate||null, trimH:0, trimT:0 };
-}
+// ---- suggested ideas (what the model would propose) ----
+const IDEAS = {
+  promo: {
+    india:[
+      { line:"Your kid's app has no ads. Here's why that took work.", titles:["Your kid's app has no ads. Here's why.","8 rules we wrote before a line of code","What a children's app owes a parent"] },
+      { line:"The stories you grew up with, for the kid you're raising.", titles:["The stories you grew up with","An Indian narrator was the point","646 clips, re-recorded because of one name"] },
+      { line:"Every story wears a badge — so a child always knows what kind of true it is.", titles:["A story, or history? The app tells you.","Katha · Itihaas · Aaj","Three kinds of true"] } ],
+    bee:[
+      { line:"The bee that never gives your kid the answer.", titles:["The app that never leaks the answer","Spelling, without the shortcut","Why our bee makes you type it"] },
+      { line:"768 tags, five bands, one list built for your kid.", titles:["A word list that fits your kid","Not the dictionary. Their dictionary.","The List Builder, explained"] },
+      { line:"A spelling saga with 30 chapters, and no ads in any of them.", titles:["Bizzy & the Great Unspelling","30 chapters, zero ads","A saga you spell your way through"] } ],
+    finance:[
+      { line:"A town where your kid runs the bank, and the money is never real.", titles:["Welcome to Bizzington","No real money. That's the point.","The bank your kid runs"] },
+      { line:"One currency, one wallet — so every choice costs something.", titles:["Why there's no magic money here","One wallet, every lesson","The trade-off is the lesson"] },
+      { line:"Credit is a tool with a price. We teach the price.", titles:["Credit, honestly","The cost of borrowing, at 9","Debt without the shame"] } ]
+  },
+  story: {
+    india:[ { line:"One story from the app, told the way it's told — then the app, once.", titles:["The Tortoise Who Had to Have the Last Word","A Panchatantra story, told the way it's told","One story, the way your grandmother told it"] },
+            { line:"A story about the sea coming ashore, and the badge that says what kind of story it is.", titles:["The Night the Sea Comes Ashore","A story with a badge","Katha: a story as it's told"] },
+            { line:"The monkey, the crocodile, and a friend who gets talked into it.", titles:["The Monkey Who Kept His Heart in a Tree","A friend, talked into it","No teeth on the crocodile — on purpose"] } ],
+    bee:[ { line:"One chapter of the saga, read aloud, then the word it hides.", titles:["Chapter one, read aloud","The Great Unspelling begins","One chapter, one word"] },
+          { line:"A single word, its story, and the bee that asks you to spell it.", titles:["Where 'honeypot' comes from","One word, one story","Spell it after the story"] },
+          { line:"A strip from the saga, panel by panel.", titles:["The meadow strip","Panel by panel","Three panels, one word"] } ],
+    finance:[ { line:"Pay day in Bizzington: one wallet, three jars, a choice.", titles:["Pay day in Bizzington","Three jars, one wallet","The first choice"] },
+              { line:"The bank lends. Here's what it costs, in coins.", titles:["What the bank charges","Interest, in coins","Borrowing at the Bizzington bank"] },
+              { line:"The Exchange opens. Fictional companies, real behaviour.", titles:["The Exchange opens","Fake names, real markets","Why no company is real"] } ]
+  },
+  explainer: {
+    india:[ { line:"Why we don't run ads.", titles:["Why we don't run ads","No ads, no tracking, no exceptions","The rule in the code"] },
+            { line:"Why the map is whole.", titles:["Why the map is whole","One map, every locale","No border ever moves as a reward"] },
+            { line:"Why nothing sacred is ever the villain.", titles:["Why the villain is a mist","Nothing sacred is the antagonist","The Forgetting, explained"] } ],
+    bee:[ { line:"Why the app never shows the answer on screen.", titles:["Why we never leak the answer","The no-hint rule","Spelling means typing it"] },
+          { line:"Why every game works on a keyboard and a touchscreen.", titles:["Keyboard and touch, always","Why both controls, always","No game left out"] },
+          { line:"Why coins here buy nothing real.", titles:["Coins that buy nothing real","No real money, ever","Why the shop is pretend"] } ],
+    finance:[ { line:"Why no real money ever enters this app.", titles:["No real money. Ever.","A closed simulator, on purpose","Why there's no card to link"] },
+              { line:"Why the boring, diversified player wins the season.", titles:["Why boring wins","Score the decision, not the return","No gambling in the game"] },
+              { line:"Why we never assume your family's money.", titles:["Nobody is behind","No assumed allowance","Every amount is yours to set"] } ]
+  },
+  inapp: {
+    india:[ { line:"A story from the app, for inside the app — no link, no ask.", titles:["The story, in the app","Told in the app's voice","No card, no link"] },
+            { line:"How to read the badge on every story.", titles:["What the badge means","Three kinds of true","Katha · Itihaas · Aaj"] },
+            { line:"A short tour of the map.", titles:["The living map","Where the stories live","A tour of the map"] } ],
+    bee:[ { line:"How the List Builder works, in a minute.", titles:["The List Builder in a minute","Your list, your bands","How to build a list"] },
+          { line:"A chapter opener, read aloud.", titles:["Chapter opener","Read aloud","The saga begins"] },
+          { line:"What the bee does when you get it wrong.", titles:["Getting it wrong","The bee's second chance","Try again, no hint"] } ],
+    finance:[ { line:"Your first pay day, explained.", titles:["Your first pay day","Where the coins go","Pay day"] },
+              { line:"How the jars work.", titles:["The three jars","Save, spend, give","How the jars work"] },
+              { line:"How to read the Exchange board.", titles:["Reading the Exchange","The board, explained","Fictional companies, real lessons"] } ]
+  }
+};
 
 // ---- state ----
-var state = {
-  screen:"keys",
-  keys:{ gemkey:"", gdrive:"" }, keyShown:false, keyChecked:null,
-  job:null,
-  jobs:[
-    { id:"ep9",   name:"Ep 9 · The Goose Who Gave Gold",  plat:"youtube", week:0, at:"review", path:"new" },
-    { id:"tsh",   name:"Tortoise · Story Short",          plat:"shorts",  week:0, at:"cut",    path:"version" },
-    { id:"ads",   name:"Why we don't run ads",            plat:"reels",   week:0, at:"beats",  path:"new" },
-    { id:"bank",  name:"Bizzington · the bank",           plat:"inapp",   week:1, at:"brief",  path:"new" },
-    { id:"b8",    name:"8 Story Shorts (batch)",          plat:"shorts",  week:1, at:"batch",  path:"batch" },
-    { id:"badge", name:"Why every story wears a badge",   plat:"reels",   week:2, at:"brief",  path:"new" }
-  ],
-  ledger:[], spent:0,
-  sel:null, playing:false, t:0, _raf:null, _last:0,
-  notes:[], changed:{}, renderedAt:null, noteDraft:"", noteShot:"",
-  sheet:null, treat:null, titlePick:{}, outs:{episode:false,short:true,reel:true,inapp:false},
-  batchSel:{}, batchDone:false, released:false, drag:null
+const state = {
+  step:"keys", keys:{ gemkey:"", gdrive:"" }, keyShown:false, keyChecked:null, sawHow:false,
+  lib:{ index:null, rows:{}, loading:{}, err:null },
+  ui:{ app:"bizzingindia.com", kind:"all", folder:"all", q:"", page:0, sel:null, tab:"pictures", sq:"" },
+  job:null, ledger:[], spent:0,
+  sel:null, playing:false, t:0, _raf:null, _last:0, picker:null, drawer:false, help:false, drag:null, undo:null
 };
 
+function newJob(){
+  return { app:"india", kind:"promo", where:{ youtube:false, shorts:true, reels:true, inapp:false }, budget:25, runtime:45, name:"",
+    idea:null, ideaText:"", title:"", story:null, tray:[], lines:[], approved:{}, notes:[], changed:{}, renderedAt:null, sheet:null,
+    outs:{}, done:{} };
+}
+
 // ---- helpers ----
-var $ = function(id){ return document.getElementById(id); };
-var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
-var money = function(n){ return "$"+(Math.round(n*100)/100).toFixed(2); };
-var mmss = function(t){ t=Math.max(0,t); var m=Math.floor(t/60), s=t-m*60; return m+":"+(s<10?"0":"")+s.toFixed(1); };
-var now = function(){ var d=new Date(); return d.toTimeString().slice(0,8); };
-function setPath(o,p,v){ var ks=p.split("."); for(var i=0;i<ks.length-1;i++){ o=o[ks[i]]; } o[ks[ks.length-1]]=v; }
-function getPath(o,p){ return p.split(".").reduce(function(a,k){ return a==null?a:a[k]; },o); }
-function beatDur(b){ return Math.max(0.5, b.secs - b.trimH - b.trimT); }
-function totalSecs(j){ return j.beats.reduce(function(a,b){ return a+beatDur(b); },0); }
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$"+(Math.round(n*100)/100).toFixed(2);
+const mmss = t => { t=Math.max(0,t); const m=Math.floor(t/60), s=t-m*60; return m+":"+(s<10?"0":"")+s.toFixed(1); };
+const now = () => new Date().toTimeString().slice(0,8);
+const fmt = n => (n||0).toLocaleString();
+const keyOk = k => { k=(k||"").trim(); return k.length>=35 && /^(AIza|AQ\.)[0-9A-Za-z_\-]+$/.test(k); };
+const app = () => APPS[state.job.app];
+const repoOf = () => app().repo;
+const lineDur = l => Math.max(0.6, l.secs - (l.trimH||0) - (l.trimT||0));
+const totalSecs = j => (j.lines||[]).reduce((a,l)=>a+lineDur(l),0);
+const wordsToSecs = t => Math.max(1.5, (t||"").split(/\s+/).filter(Boolean).length/2.6);
+const targetLen = j => j.runtime;
+const primaryWhere = j => Object.keys(WHERE).find(k=>j.where[k]);
+const stepIdx = id => STEPS.findIndex(s=>s.id===id);
 
-function keyLooksRight(k){ k=(k||"").trim(); return k.length>=35 && /^(AIza|AQ\.)[0-9A-Za-z_\-]+$/.test(k); }
-function maskKey(k){ if(!k) return "—"; return k.slice(0,6)+"…"+k.slice(-4); }
+// ---- draft: saved in this browser so a refresh doesn't lose work. Never the key. ----
+function saveDraft(){ try{ localStorage.setItem("bizzing-studio-draft", JSON.stringify({ step:state.step, job:state.job, ledger:state.ledger, spent:state.spent, ui:{app:state.ui.app} })); }catch(e){} }
+function loadDraft(){ try{ const d=JSON.parse(localStorage.getItem("bizzing-studio-draft")||"null"); return d && d.job ? d : null; }catch(e){ return null; } }
+function clearDraft(){ try{ localStorage.removeItem("bizzing-studio-draft"); }catch(e){} }
 
-// ---- cost model ----
-function beatCost(b, j){
-  var a = ARCH[j.arch]; var c = 0;
-  if (b.src==="tts" && b.vo) c += (beatDur(b)/60)*RATE.tts_min;
-  if (b.asset==="new"){
-    if (b.load==="mood" && a.motion) c += beatDur(b)*a.motion*a.takes;
-    else c += a.assetRate*a.takes;
-  }
-  return c;
+// ---- the library ----
+async function loadIndex(){
+  if (state.lib.index || state.lib.loading.index) return;
+  state.lib.loading.index = true;
+  try { const r = await fetch("lib/index.json"); if(!r.ok) throw new Error(r.status); state.lib.index = await r.json(); }
+  catch(e){ state.lib.err = "The picture library hasn't been built for this copy. Run `node studio/build-library.cjs` and reload."; }
+  state.lib.loading.index = false; render();
 }
-function parts(j){
-  var words = j.path==="new" ? (3*RATE.words + RATE.words) : (j.path==="version"? RATE.words : 0);
-  var thumbs = j.path==="new" ? 3*RATE.img_fast : (j.path==="batch" ? (countBatch()*RATE.img_fast) : RATE.img_fast);
-  var voice=0, stills=0, motion=0;
-  (j.beats||[]).forEach(function(b){
-    var a=ARCH[j.arch];
-    if (b.src==="tts" && b.vo) voice += (beatDur(b)/60)*RATE.tts_min;
-    if (b.asset==="new"){ if (b.load==="mood" && a.motion) motion += beatDur(b)*a.motion*a.takes; else stills += a.assetRate*a.takes; }
+async function loadRepo(id){
+  if (state.lib.rows[id] || state.lib.loading[id]) return;
+  state.lib.loading[id] = true; render();
+  try { const r = await fetch("lib/"+id+".json"); if(!r.ok) throw new Error(r.status); state.lib.rows[id] = await r.json(); }
+  catch(e){ state.lib.rows[id] = []; }
+  state.lib.loading[id] = false; render();
+}
+function libRows(){
+  const rows = state.lib.rows[state.ui.app] || [];
+  const q = state.ui.q.trim().toLowerCase();
+  return rows.filter(r => (state.ui.kind==="all"||r.k===state.ui.kind) && (state.ui.folder==="all"||r.f===state.ui.folder) && (!q || (r.p+" "+r.n).toLowerCase().includes(q)));
+}
+function sampleThumb(appId){ const ix=state.lib.index; if(!ix) return ""; const r=ix.repos.find(x=>x.id===(APPS[appId]?APPS[appId].repo:appId)); return r && r.samples[0] ? r.samples[0].t : ""; }
+function inTray(id){ return state.job.tray.findIndex(t=>t.id===id); }
+
+// ---- the plan (what the budget buys) ----
+function tier(b){ return b<10 ? 0 : b<100 ? 1 : b<300 ? 2 : 3; }
+const TIER = [
+  { name:"Lean",     draws:2,  motion:0,  text:"Pictures from the library and the narrator. At most 2 new drawings." },
+  { name:"Standard", draws:20, motion:0,  text:"Pictures from the library, up to 20 new drawings, the narrator. No generated motion." },
+  { name:"Plus",     draws:40, motion:12, text:"…plus up to 12 seconds of generated motion for scenery only — never for anything that has to be exact." },
+  { name:"Premium",  draws:80, motion:60, text:"…plus up to 60 seconds of generated motion for scenery." }
+];
+function plan(j){
+  const t = TIER[tier(j.budget)];
+  const lines = j.lines.length ? j.lines : null;
+  const expected = Math.max(4, Math.round(j.runtime/6));
+  const draws = lines ? lines.filter(l=>l.pic==="new").length : Math.max(0, Math.min(t.draws, expected - j.tray.length - 2));
+  const narr = lines ? lines.filter(l=>l.voice==="narrator").reduce((a,l)=>a+lineDur(l),0) : (j.kind==="story" ? j.runtime*0.3 : j.runtime);
+  const loose = lines ? lines.filter(l=>!l.exact && l.pic!=="app").reduce((a,l)=>a+lineDur(l),0) : j.runtime*0.4;
+  const motion = Math.min(t.motion, loose);
+  const parts = { words:RATE.words*2, thumbs:3*RATE.thumb, draws:draws*RATE.draw*RATE.redo, narrator:(narr/60)*RATE.narrator, motion:motion*RATE.motion };
+  const sub = Object.values(parts).reduce((a,b)=>a+b,0);
+  return { tier:t, draws, narr, motion, parts, cont:sub*CONT, total:sub*(1+CONT) };
+}
+function gateCost(step){ const j=state.job, p=plan(j); return { start:0, idea:p.parts.words/2+p.parts.thumbs, pictures:0, script:p.parts.words/2, listen:p.parts.narrator, check:p.parts.draws+p.parts.motion, watch:0, deliver:0 }[step]||0; }
+function log(step, what, cost){ state.ledger.unshift({ t:now(), step, what, cost:cost||0 }); state.spent += (cost||0); }
+function toast(msg, undo){ const t=$("toast"); if(t) t.remove(); const el=document.createElement("div"); el.id="toast"; el.innerHTML=esc(msg)+(undo?'<button data-act="undo">Undo</button>':''); document.body.appendChild(el); state.undo=undo||null; clearTimeout(toast._t); toast._t=setTimeout(()=>{ el.remove(); state.undo=null; }, undo?6000:2600); }
+
+// ---- lines: the studio's draft, built from the idea and the pictures ----
+function draftLines(j){
+  const A = app(), idea = j.ideaText || (j.idea!=null ? IDEAS[j.kind][j.app][j.idea].line : "");
+  const pics = j.tray.map((t,i)=>i);
+  let k=0; const pick = () => (k<pics.length ? pics[k++] : "new");
+  const L = (type, text, opts) => Object.assign({ id:"l"+(draftLines.n=(draftLines.n||0)+1), type, text, pic:null, secs:wordsToSecs(text), voice:"narrator", exact:type!=="story", role:"open", trimH:0, trimT:0 }, opts||{});
+  const out = [];
+  if (j.kind==="story" && j.app==="india"){
+    const st = j.story ? j.story.title : "the story";
+    out.push(L("title", idea||st, { pic:pick(), role:"hook", voice:"app", cue:"hook", exact:true }));
+    for (let i=0;i<3;i++) out.push(L("story", "", { pic:pick(), role:i===1?"rehook":"open", voice:"app", cue:String(i), exact:false, secs:9 }));
+    out.push(L("app", `Every ${A.name} story, in the app — the same voice, the same pictures.`, { pic:"app", role:"payoff", exact:true }));
+    out.push(L("cta", `${A.name}. Link below.`, { pic:pick(), role:"close", exact:true }));
+    return out;
+  }
+  if (j.kind==="inapp"){
+    out.push(L("title", idea, { pic:pick(), role:"hook", exact:true }));
+    for (let i=0;i<4;i++) out.push(L("lesson", ["Here's the first thing to know.","And this is what it looks like.","Try it once. Nothing here is real money, real marks or real stakes.","That's it — you're ready."][i], { pic:pick(), role:i===2?"rehook":"open", exact:i!==1 }));
+    out.push(L("lesson", "Tap to go back when you're done.", { pic:"app", role:"close", exact:true }));
+    return out;
+  }
+  if (j.kind==="explainer"){
+    out.push(L("title", idea, { pic:pick(), role:"hook", exact:true }));
+    out.push(L("lesson", `Every ${A.name} screen keeps this rule. Not as a setting — as a rule in the code.`, { pic:pick(), role:"open", exact:false }));
+    out.push(L("app", "This is the screen where you'd expect the exception. There isn't one.", { pic:"app", role:"payoff", exact:true }));
+    out.push(L("lesson", "And the part nobody asks about…", { pic:pick(), role:"rehook", exact:false }));
+    out.push(L("lesson", "It costs us something to keep. We keep it anyway.", { pic:pick(), role:"payoff", exact:false }));
+    out.push(L("cta", `${A.name}. Link below.`, { pic:pick(), role:"close", exact:true }));
+    return out;
+  }
+  // promo
+  out.push(L("title", idea, { pic:pick(), role:"hook", exact:true }));
+  out.push(L("story", "This is what your kid sees.", { pic:pick(), role:"open", exact:false }));
+  out.push(L("story", "And this.", { pic:pick(), role:"open", exact:false, secs:3 }));
+  out.push(L("app", `Here's the app. ${A.name}, on a phone or a laptop, no ads anywhere.`, { pic:"app", role:"payoff", exact:true }));
+  out.push(L("lesson", "One promise: nothing here tracks a child, and nothing here is for sale to one.", { pic:pick(), role:"rehook", exact:false }));
+  out.push(L("cta", `${A.name}. Link below.`, { pic:pick(), role:"close", exact:true }));
+  return out;
+}
+function sectionsOf(j){ const b=[]; j.lines.forEach(l=>{ const L=b[b.length-1]; if(L&&L.type===l.type) L.secs+=lineDur(l); else b.push({type:l.type,secs:lineDur(l)}); }); return b; }
+function heat(j){ const out=[], n=40, tot=totalSecs(j)||1, step=tot/n; const marks=[]; let acc=0; j.lines.forEach(l=>{ if(["hook","rehook","payoff"].includes(l.role)) marks.push(acc); acc+=lineDur(l); }); for(let k=0;k<n;k++){ const t=k*step; let last=-1e9; marks.forEach(m=>{ if(m<=t) last=m; }); out.push(Math.min(1,(t-last)/40)); } return out; }
+function picOf(l){ if (l.pic==null) return null; if (l.pic==="new") return {kind:"new"}; if (l.pic==="app") return {kind:"app"}; const t=state.job.tray[l.pic]; return t ? {kind:"lib", t:t.t, p:t.p} : {kind:"new"}; }
+function buildSheet(j){
+  const s=[]; const seen=new Set();
+  j.lines.forEach((l,i)=>{ const p=picOf(l); if(!p) return; const key=p.kind==="lib"?p.p:(p.kind+i); if(seen.has(key)) return; seen.add(key);
+    if (p.kind==="lib") s.push({ id:p.p.split("/").pop(), kind:"From the library", free:true, t:p.t, ok:true, note:"already yours — $0" });
+    else if (p.kind==="app") s.push({ id:"app-screen-"+(i+1), kind:"App screen", free:true, ok:true, note:"a real screen capture — $0", art:"ui" });
+    else s.push({ id:"drawing-"+(i+1), kind:"New drawing", free:false, ok:true, note:"drawn in the app's style · "+money(RATE.draw*RATE.redo), art:"draw", line:l.text });
   });
-  var sub = words+thumbs+voice+stills+motion;
-  return { words:words, thumbs:thumbs, voice:voice, stills:stills, motion:motion, cont:sub*CONTINGENCY, total:sub*(1+CONTINGENCY) };
-}
-function forecast(j){ return parts(j).total; }
-function countBatch(){ var n=0; for(var k in state.batchSel) if(state.batchSel[k]) n++; return n||FILMS.length; }
-function gateCost(g, j){
-  var p = parts(j);
-  switch(g){
-    case "brief": return 0;
-    case "treat": return 3*RATE.words + p.thumbs;
-    case "beats": return RATE.words;
-    case "cut":   return p.voice;
-    case "sheet": return p.stills + p.motion;
-    case "batch": return p.thumbs + p.voice;
-    case "review": return 0;
-    case "ship":  return 0;
-  } return 0;
-}
-// what each archetype would cost for this brief (new path) — drives the budget ladder
-function archLadder(j){
-  return Object.keys(ARCH).filter(function(k){return k!=="composited"}).map(function(k){
-    var jj = Object.assign({}, j, {arch:k}); return { k:k, name:ARCH[k].name, cost:forecast(jj), rank:ARCH[k].rank };
-  }).sort(function(a,b){return a.rank-b.rank});
-}
-function recommendArch(j){
-  if (j.path!=="new") return "composited";
-  var lad = archLadder(j), best="stills";
-  lad.forEach(function(r){ if (r.cost<=j.budget) best=r.k; });
-  return best;
+  // two things the studio would catch on a real sheet
+  const nd = s.filter(x=>!x.free);
+  if (nd[0]) { nd[0].ok=false; nd[0].why="It came back with words drawn into the picture. Titles are always added afterwards in the app's own typeface, so this gets drawn again without text."; }
+  if (nd[1] && j.app==="india") { nd[1].ok=false; nd[1].why="A face appeared in the mist. Nothing sacred to anyone is ever the villain here — the Forgetting is a grey mist on purpose. Drawn again."; }
+  return s;
 }
 
-// ---- job lifecycle ----
-function newJob(path){
-  var j = {
-    path:path, product:"india", kind: path==="version"?"engagement":"promo",
-    platforms: path==="version"?{short:true,reel:true,inapp:false,episode:false}:{reel:true,short:true,inapp:false,episode:false},
-    audience: path==="version"?"both":"parent", budget: path==="new"?25:5, runtime: path==="new"?60:40,
-    source:"pt-talkative-tortoise", narrator: path==="version"?"app":"tts", arch:"composited",
-    template:"storyShort", beats:[], name: path==="new"?"Why we don't run ads":(path==="version"?"Tortoise · Story Short":"8 Story Shorts"),
-    approved:{}
-  };
-  j.arch = recommendArch(j);
-  state.job=j; state.sel=null; state.notes=[]; state.changed={}; state.renderedAt=null; state.sheet=null; state.treat=null; state.titlePick={}; state.batchDone=false; state.released=false;
-  state.screen="brief";
+// ---- navigation ----
+function can(stepId){
+  const j=state.job; if(!j) return {ok:false, why:""};
+  switch(stepId){
+    case "start":    return Object.values(j.where).some(Boolean) ? {ok:true, why:`Next: pick the idea.`} : {ok:false, why:"Choose at least one place this video will go."};
+    case "idea":     return (j.idea!=null || j.ideaText.trim()) ? {ok:true, why:"Next: pick the pictures."} : {ok:false, why:"Pick one of the three ideas, or write your own."};
+    case "pictures": return j.tray.length ? {ok:true, why:`${j.tray.length} picture${j.tray.length>1?"s":""} picked. Anything else the script needs will be drawn.`} : {ok:false, why:"Pick at least one picture — click any tile, then “Use this picture”."};
+    case "script":   { const t=totalSecs(j), tg=targetLen(j); return j.lines.length ? (t>tg*1.5 ? {ok:false, why:`Too long: ${mmss(t)} against ${tg}s. Cut lines — never stretch them.`} : {ok:true, why:`${j.lines.length} lines · ${mmss(t)}. Next: hear it.`}) : {ok:false, why:"Add at least one line."}; }
+    case "listen":   return {ok:true, why:"Happy with the pacing? Next: check every picture."};
+    case "check":    { const f=(j.sheet||[]).filter(a=>!a.ok).length; return f ? {ok:false, why:`${f} picture${f>1?"s":""} flagged. Draw again or keep anyway.`} : {ok:true, why:"All pictures approved. Next: watch the cut."}; }
+    case "watch":    { const c=Object.keys(j.changed).filter(k=>j.changed[k]).length; return c ? {ok:false, why:"The cut on screen is older than your notes. Re-render first."} : {ok:true, why:"Next: get the files."}; }
+    case "deliver":  return Object.keys(j.outs).some(k=>j.outs[k]) ? {ok:true, why:"Finish and start another."} : {ok:false, why:"Choose at least one format."};
+  } return {ok:true, why:""};
 }
-function ensureBeats(j){
-  if (j.beats.length) return;
-  j.beats = j.path==="version" ? tortoiseBeats() : explainerBeats();
-  if (j.path==="version"){ j.beats.forEach(function(b){ if(b.src==="tts") b.src = j.narrator==="app"?"tts":"tts"; }); }
-}
-function ensureSheet(j){
-  if (state.sheet) return;
-  state.sheet = [
-    { id:"thumb-a", kind:"thumb", ar:"v", ok:true,  cost:RATE.img_fast, art:{bg:"#5b3fd6",fg:"#e9a13b",shape:"list"} },
-    { id:"thumb-b", kind:"thumb", ar:"v", ok:false, cost:RATE.img_fast, art:{bg:"#e9a13b",fg:"#5b3fd6",shape:"text"},
-      why:"Generated lettering in the image. Titles are composited in the app's own type. Redraw without text." },
-    { id:"thumb-c", kind:"thumb", ar:"v", ok:true,  cost:RATE.img_fast, art:{bg:"#d94f3d",fg:"#efecfa",shape:"family"} },
-    { id:"parent-page", kind:"capture", ar:"h", ok:true, cost:0, art:{bg:"#efecfa",fg:"#5b3fd6",shape:"ui"}, note:"screen capture — $0" },
-    { id:"lake-full", kind:"plate", ar:"h", ok:true, cost:0, art:{bg:"#e9a13b",fg:"#7a9a6a",shape:"lake"}, note:"exists · film 1 — $0" },
-    { id:"badge-card", kind:"composite", ar:"h", ok:true, cost:0, art:{bg:"#1e1440",fg:"#e9a13b",shape:"badge"}, note:"set in Fraunces by cards.js — $0" },
-    { id:"mist-plate", kind:"plate", ar:"h", ok:false, cost:RATE.img_fast*1.2, art:{bg:"#cdc9dd",fg:"#7b719c",shape:"face"},
-      why:"A face in the mist. Vismriti is impersonal, deliberately — nothing sacred to anyone is the antagonist. Redraw." },
-    { id:"end-card", kind:"composite", ar:"h", ok:true, cost:0, art:{bg:"#5b3fd6",fg:"#efecfa",shape:"end"}, note:"composited — $0" }
-  ];
-}
-
-function log(gate, what, cost){
-  state.ledger.unshift({ t:now(), gate:gate, what:what, cost:cost||0 });
-  state.spent += (cost||0);
-}
-function curIdx(){ var j=state.job; if(!j) return -1; return PATHS[j.path].indexOf(state.screen); }
-function advance(){
-  var j=state.job; if(!j) return;
-  var seq=PATHS[j.path], i=seq.indexOf(state.screen); if(i<0) return;
-  var g=seq[i];
-  if (!j.approved[g]){
-    var c=gateCost(g,j);
-    if (forecast(j)>j.budget && c>0){ log(g,"Refused: forecast "+money(forecast(j))+" is over the cap "+money(j.budget),0); render(); return; }
-    j.approved[g]=true;
-    log(g, GATES[g].n+" approved", c);
-    if (g==="review"){ state.notes.forEach(function(n){n.done=true}); }
+function go(stepId){ const j=state.job; stopPlay(); state.picker=null; state.step=stepId; prime(); render(); saveDraft(); window.scrollTo({top:0}); }
+function next(){
+  const j=state.job, i=stepIdx(state.step); if(i<0) return;
+  const c=can(state.step); if(!c.ok){ toast(c.why); return; }
+  const id=state.step, cost=gateCost(id);
+  if (!j.done[id]){
+    if (plan(j).total > j.budget && cost>0){ toast("That would go over your budget of "+money(j.budget)+". Cut something, or raise the budget on Start."); return; }
+    j.done[id]=true; log(id, STEPS[i].n+" approved", cost);
+    if (id==="watch") j.notes.forEach(n=>n.done=true);
   }
-  if (i<seq.length-1){ state.screen=seq[i+1]; prime(); }
-  render();
+  if (id==="deliver"){ finish(); return; }
+  go(STEPS[i+1].id);
 }
-function goto(g){ var j=state.job; if(!j) return; var seq=PATHS[j.path]; var i=seq.indexOf(g); var cur=seq.indexOf(state.screen); if(i<=cur || j.approved[seq[i-1]]){ state.screen=g; prime(); render(); } }
+function back(){ const i=stepIdx(state.step); if(i>0) go(STEPS[i-1].id); }
 function prime(){
-  var j=state.job; if(!j) return;
-  if (state.screen==="beats"||state.screen==="cut"||state.screen==="review") ensureBeats(j);
-  if (state.screen==="sheet") ensureSheet(j);
-  if (state.screen==="review" && !state.renderedAt){ state.renderedAt=now(); log("review","Rendered "+j.beats.length+" shots · "+mmss(totalSecs(j))+" · local, $0",0); }
-  if (state.screen==="cut" && state.sel==null) state.sel = j.beats[0] && j.beats[0].id;
+  const j=state.job; if(!j) return;
+  if (state.step==="pictures"){ loadIndex(); state.ui.app = repoOf(); loadRepo(state.ui.app); }
+  if (["script","listen","check","watch","deliver"].includes(state.step) && !j.lines.length) j.lines = draftLines(j);
+  if (state.step==="check" && !j.sheet) j.sheet = buildSheet(j);
+  if (state.step==="watch" && !j.renderedAt){ j.renderedAt=now(); log("watch","Rendered "+j.lines.length+" shots · "+mmss(totalSecs(j))+" · local, $0",0); }
+  if ((state.step==="listen"||state.step==="watch") && state.sel==null) state.sel = j.lines[0] && j.lines[0].id;
+  if (state.step==="deliver" && !Object.keys(j.outs).length) Object.keys(j.where).forEach(k=>{ if(j.where[k]) j.outs[k]=true; });
+  if (!j.name && j.idea!=null) j.name = IDEAS[j.kind][j.app][j.idea].titles[j.titlePick||0];
+}
+function finish(){
+  const j=state.job; log("deliver","Wrote released.json · "+Object.keys(j.outs).filter(k=>j.outs[k]).join(", "),0);
+  try{ const done=JSON.parse(localStorage.getItem("bizzing-studio-done")||"[]"); done.unshift({ name:j.name, app:j.app, when:new Date().toISOString(), spent:+state.spent.toFixed(2) }); localStorage.setItem("bizzing-studio-done", JSON.stringify(done.slice(0,30))); }catch(e){}
+  clearDraft(); toast("Done — “"+j.name+"” is finished. Starting a fresh one.");
+  state.job=newJob(); state.ledger=[]; state.spent=0; state.sel=null; go("start");
 }
 
 // ---- render ----
 function render(){
-  $("rail").innerHTML = renderRail();
-  $("side").innerHTML = renderSide();
-  var j=state.job;
-  $("jobname").textContent = j ? (PRODUCTS[j.product].name+" · "+j.name+" · "+(j.path==="new"?"new":j.path)) : "";
-  $("topchips").innerHTML = '<span class="chip '+(keyLooksRight(state.keys.gemkey)?"ok":"no")+'"><i class="dot"></i>GEMKEY '+(keyLooksRight(state.keys.gemkey)?"set":"missing")+'</span>'
-    + (j ? '<span class="chip acc">'+esc(ARCH[j.arch].name)+'</span>' : '');
-  var m=$("main");
-  var R = { keys:renderKeys, home:renderHome, brief:renderBrief, treat:renderTreat, beats:renderBeats, cut:renderCut, sheet:renderSheet, batch:renderBatch, review:renderReview, ship:renderShip };
-  m.innerHTML = '<div class="wrap">'+R[state.screen]()+'</div>';
-  if (state.screen==="cut") drawWave();
-  var f=m.querySelector("[data-autofocus]"); if(f) f.focus();
+  const j=state.job;
+  $("proj").innerHTML = j ? `<b>${esc(j.name||"New video")}</b> · ${esc(app().name)} · ${esc(KINDS[j.kind].name)}` : "";
+  $("spend").innerHTML = j ? spendPill() : `<span class="chip ${keyOk(state.keys.gemkey)?"ok":"no"}"><i class="dot"></i>${keyOk(state.keys.gemkey)?"Key set":"No key"}</span>`;
+  $("steps").innerHTML = renderSteps();
+  const R = { keys, how, start, idea, pictures, script, listen, check, watch, deliver };
+  $("stage").innerHTML = `<div class="wrap${["keys","how","idea"].includes(state.step)?" narrow":""}">${R[state.step]()}</div>` + (state.drawer?drawer():"") + (state.help?helpModal():"") + (state.picker!=null?"":"");
+  $("dock").innerHTML = dock();
+  if (state.step==="listen") drawWave();
+  const f=document.querySelector("[data-autofocus]"); if(f && document.activeElement!==f && !state.picker) f.focus({preventScroll:true});
 }
-
-function renderRail(){
-  var j=state.job;
-  var path = j?j.path:"new";
-  var seq = PATHS[path];
-  var cur = j?seq.indexOf(state.screen):-1;
-  var html = '<div class="railhead"><span class="eyebrow">Gates</span><span class="path">'+(j?(path==="new"?"new video · 7":path==="version"?"version · 5":"batch · 3"):"no job")+'</span></div><div class="ladder">';
-  seq.forEach(function(g,i){
-    var st = !j ? "wait" : (j.approved[g] ? "done" : (i===cur ? "live" : "wait"));
-    var c = j ? gateCost(g,j) : 0;
-    html += '<button class="gate '+st+'" data-act="goto" data-g="'+g+'" '+(!j?"disabled":"")+'>'
-      + '<span class="n">'+(st==="done"?"✓":(i+1))+'</span>'
-      + '<span><span class="t">'+esc(GATES[g].n)+'</span><span class="d" style="display:block">'+esc(GATES[g].d)+'</span></span>'
-      + '<span class="c">'+(j?(c>0?money(c):"$0"):"")+'</span></button>';
-  });
-  html += '</div>';
-  if (j) html += '<div style="margin:14px 8px 0" class="small muted">'+(path==="version"?"Assets and voice come from the film. Nothing is drawn.":path==="batch"?"One brief, one sheet, one approval.":"Everything before gate 5 costs cents.")+'</div>';
-  html += '<div style="margin:14px 8px 0"><button class="btn sm ghost" data-act="home">← All jobs</button></div>';
-  return html;
+function spendPill(){ const j=state.job, p=plan(j), over=p.total>j.budget; return `<button class="btn sm" data-act="drawer" title="Spend so far, and what's still to come"><span class="meter ${over?"over":""}"><i class="fc" style="width:${Math.min(100,100*p.total/j.budget)}%"></i><i class="sp" style="width:${Math.min(100,100*state.spent/j.budget)}%"></i></span><span class="money">${money(state.spent)} of ${money(j.budget)}</span>${over?'<span class="chip no">over</span>':''}</button>`; }
+function renderSteps(){
+  if (state.step==="keys"||state.step==="how"||!state.job) return `<div class="small muted" style="padding:4px 0">${state.step==="keys"?"Step 0 · Key":"The eight steps"}</div>`;
+  const cur=stepIdx(state.step);
+  return STEPS.map((s,i)=>{ const st=state.job.done[s.id]&&i!==cur?"done":(i===cur?"live":""); const reach = i<=cur || state.job.done[STEPS[i-1]?STEPS[i-1].id:""]; return `<button class="step ${st}" data-act="go" data-s="${s.id}" ${reach?"":"disabled"}><span class="n">${st==="done"?"✓":i+1}</span>${s.n}</button>${i<STEPS.length-1?'<span class="arrow">›</span>':''}`; }).join("");
 }
-
-function renderSide(){
-  var j=state.job;
-  var html='';
-  if (j){
-    var f=forecast(j), cap=j.budget, over=f>cap, p=parts(j);
-    var pct=function(x){ return Math.min(100, 100*x/cap); };
-    html += '<div class="meter '+(over?"over":"")+'"><div class="eyebrow">Budget</div>'
-      + '<div class="bar"><i class="fc" style="width:'+pct(f)+'%"></i><i style="width:'+pct(state.spent)+'%"></i></div>'
-      + '<div class="nums"><span>spent '+money(state.spent)+'</span><b>forecast '+money(f)+'</b><span>cap '+money(cap)+'</span></div>'
-      + (over?'<div class="note bad small">Forecast is over the cap. The next paid gate will refuse until you cut beats, drop motion, or raise the cap.</div>':'')
-      + '</div>';
-    var tot=p.total||1;
-    var seg=function(v,c){ return v>0?'<i style="width:'+(100*v/tot)+'%;background:'+c+'"></i>':''; };
-    html += '<div><div class="eyebrow" style="margin-bottom:6px">Envelope</div><div class="env">'
-      + seg(p.words,"var(--mist)") + seg(p.thumbs,"var(--sage)") + seg(p.voice,"var(--accent)") + seg(p.stills,"var(--lit)") + seg(p.motion,"var(--verm)") + seg(p.cont,"var(--line2)") + '</div>'
-      + '<div class="envkey" style="margin-top:8px">'
-      + '<i style="background:var(--mist)"></i><span>words</span><span class="money">'+money(p.words)+'</span>'
-      + '<i style="background:var(--sage)"></i><span>thumbnails</span><span class="money">'+money(p.thumbs)+'</span>'
-      + '<i style="background:var(--accent)"></i><span>voice</span><span class="money">'+money(p.voice)+'</span>'
-      + '<i style="background:var(--lit)"></i><span>stills</span><span class="money">'+money(p.stills)+'</span>'
-      + '<i style="background:var(--verm)"></i><span>motion</span><span class="money">'+money(p.motion)+'</span>'
-      + '<i style="background:var(--line2)"></i><span>contingency 24%</span><span class="money">'+money(p.cont)+'</span>'
-      + '</div></div>';
-  } else {
-    html += '<div><div class="eyebrow">Budget</div><p class="small muted" style="margin-top:6px">Open a job to see its forecast against its cap.</p></div>';
-  }
-  html += '<div><div class="eyebrow" style="margin-bottom:4px">Ledger <span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0">· append-only</span></div><div class="ledger">';
-  if (!state.ledger.length) html += '<p class="small muted" style="padding:6px 0">No calls yet. Every entry names the gate that authorised it.</p>';
-  state.ledger.slice(0,14).forEach(function(l){
-    html += '<div class="li '+(l.cost?"" :"free")+'"><div><div class="w">'+esc(l.what)+'</div><div class="g">'+l.t+' · '+esc(GATES[l.gate]?GATES[l.gate].n:l.gate)+'</div></div><div class="m">'+(l.cost?money(l.cost):"—")+'</div></div>';
-  });
-  html += '</div></div>';
-  html += '<div class="keys-mini"><div class="eyebrow">Keys</div>'
-    + '<div class="row" style="gap:6px"><span class="chip '+(keyLooksRight(state.keys.gemkey)?"ok":"no")+'">GEMKEY</span><span class="chip '+(state.keys.gdrive?"ok":"")+'">GDRIVE '+(state.keys.gdrive?"":"optional")+'</span><span class="chip">YouTube · never</span></div>'
-    + '<button class="btn sm ghost" data-act="screen" data-s="keys" style="align-self:flex-start;padding-left:0">Change keys</button></div>';
-  return html;
+function dock(){
+  if (state.step==="keys") return `<div class="in"><span class="why">${keyOk(state.keys.gemkey)?"Key looks right. Nothing is sent anywhere from this page.":"Paste the Google key to continue. If you don't have one, ask whoever set the studio up."}</span><button class="btn primary" data-act="keysdone" ${keyOk(state.keys.gemkey)?"":"disabled"}>Continue</button></div>`;
+  if (state.step==="how") return `<div class="in"><span class="why">Eight steps. You approve each one before the next costs anything.</span><button class="btn primary" data-act="howdone">Start a video</button></div>`;
+  const c=can(state.step), i=stepIdx(state.step), last=i===STEPS.length-1;
+  return `<div class="in">${i>0?'<button class="btn" data-act="back">← Back</button>':''}<span class="why">${c.ok?esc(c.why):'<b>'+esc(c.why)+'</b>'}</span>${gateCost(state.step)>0?`<span class="chip ${c.ok?"warn":"free"}">this step: ${money(gateCost(state.step))}</span>`:''}<button class="btn primary" data-act="next" ${c.ok?"":"disabled"}>${last?"Finish":"Next: "+STEPS[i+1].n} →</button></div>`;
 }
+function drawer(){ const j=state.job, p=plan(j); return `<div class="drawer"><div class="row" style="justify-content:space-between"><b>Spend</b><button class="btn xs" data-act="drawer">Close</button></div>
+  <div class="row" style="margin:10px 0 4px"><span class="money" style="font-size:22px;font-weight:700">${money(state.spent)}</span><span class="muted small">spent · budget ${money(j.budget)} · expected ${money(p.total)}</span></div>
+  <div class="small muted" style="margin-bottom:8px">Expected: ideas ${money(p.parts.words+p.parts.thumbs)} · drawings ${money(p.parts.draws)} · narrator ${money(p.parts.narrator)} · motion ${money(p.parts.motion)} · allowance for redoing things ${money(p.cont)}</div>
+  <div class="eyebrow" style="margin:10px 0 4px">Every call so far</div><div class="ledger">${state.ledger.length?state.ledger.map(l=>`<div class="li ${l.cost?"":"free"}"><div><div>${esc(l.what)}</div><div class="g">${l.t} · ${esc(STEPS.find(s=>s.id===l.step)?.n||l.step)}</div></div><div class="m">${l.cost?money(l.cost):"—"}</div></div>`).join(""):'<p class="small muted">Nothing yet.</p>'}</div></div>`; }
+function helpModal(){ return `<div class="overlay" data-act="help"><div class="modal" onclick="event.stopPropagation()"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>How a video gets made here</h2><button class="btn xs" data-act="help">Close</button></div>${howList()}<div class="note" style="margin-top:14px"><b>Words you'll see.</b> A <b>line</b> is one sentence the narrator says, with one picture. A <b>section</b> is a run of lines doing the same job. <b>Draw</b> means the studio makes a new picture in the app's style. <b>Render</b> means turning the pictures and the voice into a video file on this machine — it costs nothing. <b>The cut</b> is the video as it stands right now.</div></div></div>`; }
+function howList(){ return `<div class="how">${STEPS.map((s,i)=>`<div class="s"><span class="n">${i+1}</span><div><div class="t">${s.n} — ${esc(s.q)}</div><div class="d">${esc(s.d)}</div><div class="who">${esc(s.who)}</div></div><span class="c">${s.cost}</span></div>`).join("")}</div>`; }
 
 // ---- screens ----
-function renderKeys(){
-  var k=state.keys.gemkey, ok=keyLooksRight(k);
-  return '<div class="head"><span class="eyebrow">Before anything</span><h1>Keys</h1><p class="sub">One Google key covers the whole stack — the agent, the images, the narration and any motion. It is held in this page\'s memory only, shown masked, and never sent anywhere from here. The daemon reads it from the environment.</p></div>'
-  + '<div class="card stack">'
-  + '<div class="keyline"><div><b>GEMKEY</b><div class="small muted">required</div></div>'
-  + '<div class="pw"><input id="gemkey" type="'+(state.keyShown?"text":"password")+'" data-bind="keys.gemkey" value="'+esc(k)+'" placeholder="AIza… or AQ.…" autocomplete="off" spellcheck="false" data-autofocus>'
-  + '<button class="btn sm" data-act="togglekey">'+(state.keyShown?"Hide":"Show")+'</button><button class="btn sm" data-act="checkkey">Check</button></div>'
-  + '<div>'+(state.keyChecked===null?'<span class="chip">not checked</span>':(ok?'<span class="chip ok"><i class="dot"></i>looks like a Google API key</span>':'<span class="chip no"><i class="dot"></i>doesn\'t look right — Google AI Studio keys start with AIza or AQ.</span>'))+'</div></div>'
-  + '<div class="keyline"><div><b>GDRIVE_FOLDER_ID</b><div class="small muted">optional · masters never go in git</div></div>'
-  + '<input id="gdrive" type="text" data-bind="keys.gdrive" value="'+esc(state.keys.gdrive)+'" placeholder="folder id for the archive" autocomplete="off"><div><span class="chip '+(state.keys.gdrive?"ok":"")+'">'+(state.keys.gdrive?"set":"skip for now")+'</span></div></div>'
-  + '<div class="keyline"><div><b>Not asked</b></div><div class="small muted">OpenAI / ElevenLabs — narration is Gemini TTS or the app\'s own clips. Kling / Runway — motion, if any, is Veo under the same key.</div><div></div></div>'
-  + '<div class="keyline"><div><b>Never asked</b></div><div class="small"><b>YouTube.</b> There is deliberately no upload key. Publishing is a human action.</div><div><span class="chip">by design</span></div></div>'
-  + '</div>'
-  + '<div class="grid2" style="margin-top:16px"><div class="card"><div class="eyebrow" style="margin-bottom:8px">What this page writes for you</div><pre class="env" id="envOut">'+esc(envFile())+'</pre><div class="row" style="margin-top:10px"><button class="btn sm" data-act="copyenv">Copy .env.local</button><span class="small muted" id="copied"></span></div></div>'
-  + '<div class="card"><div class="eyebrow" style="margin-bottom:8px">Or pass it on the command line</div><pre class="env">GEMKEY=… node pipeline/studio.js --job ads\n\n# the daemon watches studio/jobs/&lt;slug&gt;/brief.json\n# and runs the state machine; the console only edits\n# that file.</pre><p class="small muted" style="margin-top:10px">Same key, same ledger, no browser.</p></div></div>'
-  + '<div class="actions"><span class="small muted">'+(ok?"Ready.":"Enter a key to continue — every gate after this one needs it.")+'</span><span class="spacer"></span><button class="btn primary" data-act="screen" data-s="home" '+(ok?"":"disabled")+'>Continue <kbd>⌘↵</kbd></button></div>';
+function keys(){
+  const k=state.keys.gemkey, ok=keyOk(k), draft=loadDraft();
+  return `<div class="head"><span class="eyebrow">Before anything</span><h1>Paste the Google key</h1><p class="sub">One key covers everything the studio does — writing, pictures, the narrator, and any motion. It stays in this page's memory, is shown masked, and is never sent anywhere from here.</p></div>
+  ${draft?`<div class="note good" style="margin-bottom:16px"><b>You have a video in progress:</b> “${esc(draft.job.name||"untitled")}”, at step ${stepIdx(draft.step)+1} · ${esc(STEPS[stepIdx(draft.step)]?.n||"")}. You'll pick it up after the key.</div>`:""}
+  <div class="card stack">
+    <div class="keyline"><div><b>Google key</b><div class="small muted">required · from Google AI Studio</div></div><div><div class="pw"><input id="gemkey" type="${state.keyShown?"text":"password"}" data-bind="keys.gemkey" value="${esc(k)}" placeholder="AIza… or AQ.…" autocomplete="off" spellcheck="false" data-autofocus><button class="btn sm" data-act="togglekey">${state.keyShown?"Hide":"Show"}</button><button class="btn sm" data-act="checkkey">Check</button></div><div style="margin-top:8px">${state.keyChecked===null?'<span class="chip free">not checked yet</span>':(ok?'<span class="chip ok"><i class="dot"></i>looks like a Google key</span>':'<span class="chip no"><i class="dot"></i>doesn\'t look right — Google keys start with AIza or AQ.</span>')}</div></div></div>
+    <div class="keyline"><div><b>Google Drive folder</b><div class="small muted">optional · where finished videos are kept</div></div><input id="gdrive" type="text" data-bind="keys.gdrive" value="${esc(state.keys.gdrive)}" placeholder="folder id — skip for now if you don't have it"></div>
+    <div class="keyline"><div><b>YouTube / Instagram</b></div><div class="small"><span class="chip free">never asked</span> This tool does not upload. A person does that, on purpose.</div></div>
+  </div>`;
 }
-function envFile(){ return "# studio/.env.local — gitignored\nGEMKEY="+(state.keys.gemkey?maskKey(state.keys.gemkey):"")+"\n"+(state.keys.gdrive?"GDRIVE_FOLDER_ID="+state.keys.gdrive+"\n":"# GDRIVE_FOLDER_ID=\n")+"# no YouTube key, by design"; }
+function how(){ return `<div class="head"><span class="eyebrow">Read once</span><h1>How a video gets made here</h1><p class="sub">Eight steps. The first four cost cents. Nothing expensive happens until you've approved the words, the pictures and the pacing — and you can hear the whole video before a single picture is drawn.</p></div><div class="card">${howList()}</div><div class="note" style="margin-top:16px"><b>Two rules that never change.</b> A story is always told with the app's own pictures and narrator — a child who watches, then opens the app, meets the same tortoise. And nothing that has to be exact is ever left to a picture generator; it's built from the app's real art.</div>`; }
 
-function renderHome(){
-  var weeks=["This week","Next","Wk 3","Wk 4"];
-  var plats={youtube:"YouTube",shorts:"Shorts",reels:"Reels",inapp:"In-app"};
-  var html = '<div class="head"><span class="eyebrow">Bizzing India · calendar</span><h1>What are we making?</h1><p class="sub">Most of what a channel needs is a version of something that exists. Start there; make something new when the calendar has a hole nothing fills.</p></div>';
-  html += '<div class="paths">'
-    + '<div class="card pick" data-act="new" data-p="version"><span class="eyebrow">Fastest</span><h3>Version a film</h3><p class="small">A Short, a Reel or an in-app clip from one of the eight films. Nothing drawn, nothing recorded.</p><div class="steps">brief → beats → cut → review → ship · 3 touches</div></div>'
-    + '<div class="card pick" data-act="new" data-p="new"><span class="eyebrow">New</span><h3>Make something new</h3><p class="small">A "Why we don\'t…" explainer, a tour, a parent-facing story. Budget first, then three treatments.</p><div class="steps">7 gates · under a dollar before gate 5</div></div>'
-    + '<div class="card pick" data-act="new" data-p="batch"><span class="eyebrow">Fill a column</span><h3>Batch</h3><p class="small">One template across every film. Eight Story Shorts on one contact sheet, one approval.</p><div class="steps">brief → sheet → ship · 1 touch after the brief</div></div>'
-    + '</div>';
-  html += '<h2 style="margin:26px 0 10px">Calendar</h2><div class="tscroll"><div class="cal"><div></div>';
-  weeks.forEach(function(w){ html+='<div class="h">'+w+'</div>'; });
-  Object.keys(plats).forEach(function(p){
-    html += '<div class="lab">'+plats[p]+'</div>';
-    for (var w=0;w<4;w++){
-      var js=state.jobs.filter(function(x){return x.plat===p&&x.week===w});
-      html += '<div class="cell">'+js.map(function(x){ return '<div class="job" data-act="open" data-id="'+x.id+'"><span>'+esc(x.name)+'</span><span class="st">at · '+esc(GATES[x.at].n.toLowerCase())+'</span></div>'; }).join("")+'</div>';
-    }
-  });
-  html += '</div></div>';
-  html += '<h2 style="margin:26px 0 10px">Sources · eight films, already paid for</h2><div class="srcs">'+FILMS.map(function(f){ return '<div class="src"><div><div>'+esc(f.title)+'</div><div class="id">'+f.id+' · '+f.prim+'</div></div><span class="mono muted">'+mmss(f.secs)+'</span></div>'; }).join("")+'</div>';
-  html += '<p class="small muted" style="margin-top:18px">Mock. Jobs and the calendar are examples; the eight films, their lengths and cue names are the repo\'s.</p>';
-  return html;
+function start(){
+  const j=state.job, ix=state.lib.index, p=plan(j);
+  const counts = id => { const r=ix&&ix.repos.find(x=>x.id===APPS[id].repo); const v=ix&&ix.voice&&ix.voice[APPS[id].repo]; return r ? `${fmt(r.n)} picture${r.n===1?"":"s"}${v?` · ${fmt(v.total)} voice clips`:""}` : "library loading…"; };
+  const strip = id => { const r=ix&&ix.repos.find(x=>x.id===APPS[id].repo); return `<div class="strip">${r?r.samples.map(s=>`<img src="${s.t}" alt="">`).join(""):'<span class="ph"></span><span class="ph"></span><span class="ph"></span>'}</div>`; };
+  const pw = primaryWhere(j);
+  return `<div class="head"><span class="eyebrow">Step 1 of 8 · free</span><h1>What are we making?</h1><p class="sub">Four choices. Everything after this is built from them, and you can come back and change any of them.</p></div>
+  <div class="two"><div class="stack">
+    <div class="section" style="margin-top:0"><h2>1. Which app is it for?</h2><div class="grid3">${Object.keys(APPS).map(k=>`<button class="tile ${j.app===k?"on":""}" data-act="set" data-k="job.app" data-v="${k}"><span class="tick">✓</span>${strip(k)}<span class="t">${APPS[k].name}</span><span class="d">${APPS[k].d}</span><span class="small mono muted">${counts(k)}</span></button>`).join("")}</div></div>
+    <div class="section"><h2>2. What kind of video?</h2><div class="grid4">${Object.keys(KINDS).map(k=>`<button class="tile ${j.kind===k?"on":""}" data-act="set" data-k="job.kind" data-v="${k}"><span class="tick">✓</span><span class="t">${KINDS[k].name}</span><span class="d">${KINDS[k].d}</span><span class="small muted">For: ${KINDS[k].aud}</span></button>`).join("")}</div>${j.kind==="inapp"?'<div class="note warn" style="margin-top:10px">In-app clips use the app\'s own voice and pictures only, and never ask for anything. The “In the app” format is selected for you.</div>':''}</div>
+    <div class="section"><h2>3. Where will it go?</h2><div class="grid4">${Object.keys(WHERE).map(k=>`<button class="tile ${j.where[k]?"on":""}" data-act="where" data-k="${k}"><span class="tick">✓</span><span class="t">${WHERE[k].name}</span><span class="d">${WHERE[k].ar} · ${WHERE[k].len[0]}–${WHERE[k].len[1]}s<br>${WHERE[k].d}</span></button>`).join("")}</div>
+      <div class="row" style="margin-top:12px"><label for="runtime" style="font-weight:700">How long?</label><input id="runtime" type="number" min="10" max="600" step="5" data-bind="job.runtime" value="${j.runtime}" style="width:100px"><span class="muted small">seconds${pw?` · ${WHERE[pw].name} works best at ${WHERE[pw].len[0]}–${WHERE[pw].len[1]}s`:""}. The real length comes from the narration; this is the target.</span></div></div>
+    <div class="section"><h2>4. What's the budget?</h2><div class="card"><div class="row" style="gap:16px"><div class="budgetin"><span>$</span><input id="budget" type="number" min="1" step="1" data-bind="job.budget" value="${j.budget}"></div><div class="presets">${[5,25,100,300].map(v=>`<button class="btn sm ${j.budget===v?"on":""}" data-act="budget" data-v="${v}">$${v}</button>`).join("")}</div></div>
+      <p style="margin-top:12px"><b>${p.tier.name}.</b> ${esc(p.tier.text)}</p><p class="small muted" style="margin-top:6px">The studio refuses to spend past this number. It will tell you what to cut instead.</p></div></div>
+    <div class="section"><div class="field"><label for="jname">Give it a name <span class="muted" style="font-weight:400">(optional)</span></label><input id="jname" type="text" data-bind="job.name" value="${esc(j.name)}" placeholder="e.g. Why we don't run ads"></div></div>
+  </div>
+  <aside class="plan card lift"><span class="eyebrow">Your plan</span><div class="big">${money(p.total)}</div><div class="small muted">expected, including an allowance for redoing things. Budget ${money(j.budget)}.</div>
+    <div class="section" style="margin-top:14px"><span class="eyebrow">What happens next</span><ol>${STEPS.slice(1).map(s=>`<li><b>${s.n}</b> — ${esc(s.d)}</li>`).join("")}</ol></div>
+    <div class="section" style="margin-top:14px"><span class="eyebrow">Rules that apply</span><div class="rules" style="margin-top:6px"><div>Pictures come from ${esc(app().name)}'s own library first</div>${j.kind==="story"||j.kind==="inapp"?`<div>Story lines use ${esc(app().narrator)} — never re-voiced</div>`:`<div>New lines use a Gemini narrator; story lines never are</div>`}<div>Nothing that must be exact is left to a picture generator</div><div>No ads, no “smash that like”, comments off for kids</div><div>A person uploads. This tool never does.</div></div></div>
+  </aside></div>`;
 }
 
-function renderBrief(){
-  var j=state.job; var lad=archLadder(j);
-  var isNew=j.path==="new", isB=j.path==="batch", isV=j.path==="version";
-  var html = '<div class="head"><span class="eyebrow">Gate 1 · $0</span><h1>Brief</h1><p class="sub">The budget comes first because it decides the archetype, and the archetype decides everything the money can buy. Nothing is spent here.</p></div>';
-  html += '<div class="grid2">';
-  // left: budget
-  html += '<div class="card stack"><div class="eyebrow">Budget</div><div class="budget"><div class="in"><span>$</span><input id="budget" type="number" min="1" step="1" data-bind="job.budget" value="'+j.budget+'"></div>'
-    + '<div class="presets">'+[5,25,100,400].map(function(v){ return '<button class="btn sm '+(j.budget===v?"primary":"")+'" data-act="budget" data-v="'+v+'">$'+v+'</button>'; }).join("")+'</div></div>'
-    + (isNew ? '<div><div class="eyebrow" style="margin-bottom:6px">At this budget, for '+j.runtime+'s</div><div class="reco">'+lad.map(function(r){ var on=r.k===j.arch; return '<span class="'+(on?"on":"")+'"><span class="a">'+money(r.cost)+'</span></span><span class="'+(on?"on":"")+'">'+esc(r.name)+(on?" ← recommended":"")+(r.cost>j.budget?' <span class="muted small">over</span>':'')+'</span>'; }).join("")+'</div></div>'
-      : '<div class="note">'+(isV?"A version inherits the film's archetype — <b>composited</b> — and its cast, plates and narration. The only new spend is any new line of voice.":"A batch inherits every film's assets. The spend is thumbnails and the voice for the app moment and CTA.")+'</div>')
-    + '<div class="field"><label for="runtime">Target runtime</label><div class="row"><input id="runtime" type="number" min="10" max="600" data-bind="job.runtime" value="'+j.runtime+'" style="width:110px"><span class="small muted">seconds · the real length is measured from the voice</span></div></div>'
-    + '</div>';
-  // right: what
-  html += '<div class="card stack"><div class="eyebrow">What</div>'
-    + '<div class="field"><label for="jname">Job name</label><input id="jname" type="text" data-bind="job.name" value="'+esc(j.name)+'"></div>'
-    + '<div class="field"><label for="product">Product</label><select id="product" data-bind="job.product">'+Object.keys(PRODUCTS).map(function(k){return '<option value="'+k+'" '+(j.product===k?"selected":"")+'>'+PRODUCTS[k].name+'</option>'}).join("")+'</select></div>'
-    + (isV||isB ? '<div class="field"><label for="source">'+(isB?"Template":"Source film")+'</label>'+(isB?'<select id="tmpl" data-bind="job.template"><option value="storyShort">Story Short · hook → 3 story cues → app moment → CTA</option><option value="wordDay">Word of the day · one cue → app moment</option></select>':'<select id="source" data-bind="job.source">'+FILMS.map(function(f){return '<option value="'+f.id+'" '+(j.source===f.id?"selected":"")+'>'+esc(f.title)+' · '+mmss(f.secs)+'</option>'}).join("")+'</select>')+'</div>' : '')
-    + '<div class="field"><label>Content type</label><div class="seg">'+[["promo","Promo"],["engagement","Engagement"],["inapp","In-app"]].map(function(x){return '<button class="'+(j.kind===x[0]?"on":"")+'" data-act="set" data-k="job.kind" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="hint">'+(j.kind==="promo"?"The app is the subject. Parent-facing. CTA.":j.kind==="engagement"?"The app's subject is the subject. The app is the destination.":"Lives inside the product. No CTA, no link, the app's voice only.")+'</div></div>'
-    + '<div class="field"><label>Audience</label><div class="seg">'+[["parent","Parent"],["child","Child"],["both","Both"]].map(function(x){return '<button class="'+(j.audience===x[0]?"on":"")+'" data-act="set" data-k="job.audience" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="hint">Parents are on Instagram. Kids are on YouTube Kids. The same source serves both with a different profile.</div></div>'
-    + '<div class="field"><label>Narration</label><div class="seg">'+[["app","The app's narrator"],["tts","Gemini TTS"]].map(function(x){return '<button class="'+(j.narrator===x[0]?"on":"")+'" data-act="set" data-k="job.narrator" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="hint">'+(j.narrator==="app"?"Story lines come from the app's clips and are not rewritten. Only new marketing lines are synthesised.":"New lines only. A story is never re-voiced — a child who opens the app meets the same narrator.")+'</div></div>'
-    + '</div>';
-  html += '</div>';
-  // profiles
-  html += '<div class="card" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">Deliverables · one library, many cuts</div><div class="prof">'
-    + Object.keys(PROFILES).map(function(k){ var p=PROFILES[k]; var on=!!j.platforms[k]; return '<div class="p '+(on?"on":"")+'" data-act="plat" data-k="'+k+'"><span class="ar">'+arIcon(p.ar)+'</span><span><b>'+p.name+'</b> <span class="muted small">· '+p.where+' · '+p.ar+'</span><div class="d">'+p.d+'</div></span><span class="chip '+(on?"acc":"")+'">'+(on?"yes":"no")+'</span></div>'; }).join("")
-    + '</div></div>';
-  html += '<div class="actions"><span class="small muted">Approving costs nothing. It writes <span class="mono">brief.json</span>.</span><span class="spacer"></span><button class="btn primary" data-act="advance">Approve brief <kbd>⌘↵</kbd></button></div>';
-  return html;
-}
-function arIcon(ar){ var w=ar==="16:9"?20:ar==="9:16"?11:16, h=ar==="16:9"?11:ar==="9:16"?20:16; return '<i style="width:'+w+'px;height:'+h+'px"></i>'; }
-
-function renderTreat(){
-  var j=state.job;
-  var html = '<div class="head"><span class="eyebrow">Gate 2 · '+money(gateCost("treat",j))+'</span><h1>Packaging &amp; treatment</h1><p class="sub">Title and thumbnail before the script — if nobody would click it, nothing downstream matters. Three routes to the same promise. Pick one, or merge two.</p></div>';
-  html += '<div class="grid3">';
-  TREATMENTS.forEach(function(t,i){
-    var on=state.treat===i;
-    html += '<div class="card pick treat '+(on?"on":"")+'" data-act="treat" data-i="'+i+'">'
-      + '<div class="thumb">'+thumbSvg(t.thumb)+'</div>'
-      + '<span class="eyebrow">'+(i===0?"A":i===1?"B":"C")+' · ~'+t.secs+'s · '+t.beats+' beats</span><h3>'+esc(t.name)+'</h3><p class="small" style="margin-top:6px">'+esc(t.pitch)+'</p>'
-      + '<div class="titles">'+t.titles.map(function(tt,k){ return '<label><input type="radio" name="title'+i+'" data-act="title" data-i="'+i+'" data-k="'+k+'" '+((state.titlePick[i]||0)===k?"checked":"")+'><span>'+esc(tt)+'</span></label>'; }).join("")+'</div>'
-      + '<div class="meta"><span class="chip">'+esc(t.cost)+'</span></div><p class="small muted" style="margin-top:8px">'+esc(t.risk)+'</p>'
-      + '</div>';
-  });
-  html += '</div>';
-  html += '<div class="note" style="margin-top:14px">Thumbnails here are concepts. Real ones are drawn at gate 5 with <b>no lettering in the image</b> — titles are composited in the app\'s own type, and YouTube\'s Test &amp; Compare can run the three against each other.</div>';
-  html += '<div class="actions"><span class="small muted">'+(state.treat==null?"Pick a treatment.":"Route "+["A","B","C"][state.treat]+" · \""+esc(TREATMENTS[state.treat].titles[state.titlePick[state.treat]||0])+"\"")+'</span><span class="spacer"></span><button class="btn" data-act="advance" '+(state.treat==null?"disabled":"")+'>Merge later</button><button class="btn primary" data-act="advance" '+(state.treat==null?"disabled":"")+'>Approve &amp; write beats <kbd>⌘↵</kbd></button></div>';
-  return html;
-}
-function thumbSvg(a){
-  var s='<svg viewBox="0 0 160 90" role="img" aria-label="thumbnail concept"><rect width="160" height="90" fill="'+a.bg+'"/>';
-  if (a.shape==="list"){ for(var i=0;i<5;i++) s+='<rect x="22" y="'+(16+i*12)+'" width="'+(70+((i*37)%50))+'" height="5" rx="2" fill="'+a.fg+'" opacity="'+(1-i*.12)+'"/>'; }
-  else if (a.shape==="tortoise"){ s+='<ellipse cx="80" cy="60" rx="34" ry="18" fill="'+a.fg+'"/><circle cx="118" cy="52" r="9" fill="'+a.fg+'"/><rect x="0" y="74" width="160" height="16" fill="'+a.fg+'" opacity=".5"/>'; }
-  else if (a.shape==="family"){ s+='<circle cx="60" cy="40" r="12" fill="'+a.fg+'"/><circle cx="100" cy="42" r="12" fill="'+a.fg+'"/><circle cx="80" cy="60" r="8" fill="'+a.fg+'"/><rect x="40" y="70" width="80" height="20" rx="10" fill="'+a.fg+'" opacity=".6"/>'; }
-  else if (a.shape==="text"){ s+='<text x="80" y="52" font-size="22" text-anchor="middle" fill="'+a.fg+'" font-family="serif" font-weight="700">NO ADS!!</text>'; }
-  else if (a.shape==="ui"){ s+='<rect x="18" y="12" width="124" height="66" rx="6" fill="#fff" stroke="'+a.fg+'"/><rect x="26" y="20" width="60" height="6" rx="2" fill="'+a.fg+'"/><rect x="26" y="32" width="108" height="4" rx="2" fill="'+a.fg+'" opacity=".4"/><rect x="26" y="40" width="90" height="4" rx="2" fill="'+a.fg+'" opacity=".4"/><rect x="26" y="58" width="40" height="12" rx="6" fill="'+a.fg+'"/>'; }
-  else if (a.shape==="lake"){ s+='<rect x="0" y="52" width="160" height="38" fill="#7a9a6a"/><ellipse cx="80" cy="64" rx="60" ry="10" fill="#5b3fd6" opacity=".55"/><circle cx="118" cy="24" r="10" fill="#fff" opacity=".7"/>'; }
-  else if (a.shape==="badge"){ s+='<text x="80" y="54" font-size="18" text-anchor="middle" fill="'+a.fg+'" font-family="Fraunces, serif">🪔 Katha</text>'; }
-  else if (a.shape==="face"){ s+='<ellipse cx="80" cy="50" rx="50" ry="26" fill="'+a.fg+'" opacity=".5"/><circle cx="70" cy="46" r="3" fill="#1e1440"/><circle cx="90" cy="46" r="3" fill="#1e1440"/><path d="M70 58 q10 6 20 0" stroke="#1e1440" fill="none"/>'; }
-  else if (a.shape==="end"){ s+='<text x="80" y="48" font-size="12" text-anchor="middle" fill="'+a.fg+'" font-family="Fraunces, serif">Bizzing India</text><rect x="60" y="58" width="40" height="3" fill="'+a.fg+'" opacity=".6"/>'; }
-  return s+'</svg>';
+function idea(){
+  const j=state.job, ideas=IDEAS[j.kind][j.app], th=sampleThumb(j.app);
+  return `<div class="head"><span class="eyebrow">Step 2 of 8 · ${money(gateCost("idea"))}</span><h1>What's the one thing this video says?</h1><p class="sub">A video that can't be said in one sentence can't be watched in one sitting. Three suggestions for a ${KINDS[j.kind].name.toLowerCase()} about ${esc(app().name)}. Pick one, or write your own.</p></div>
+  <div class="stack">${ideas.map((it,i)=>`<button class="tile ${j.idea===i&&!j.ideaText?"on":""}" data-act="idea" data-i="${i}"><span class="tick">✓</span><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div style="width:96px;height:64px;border-radius:8px;overflow:hidden;background:var(--card3);flex:0 0 auto">${th?`<img src="${th}" alt="" style="width:100%;height:100%;object-fit:cover">`:""}</div><div style="min-width:0"><span class="t">“${esc(it.line)}”</span><div class="d" style="margin-top:6px">Title options:</div><div class="row" style="gap:6px;margin-top:6px">${it.titles.map((t,k)=>`<span class="chip ${j.idea===i&&(j.titlePick||0)===k?"acc":""}" data-act="title" data-i="${i}" data-k="${k}">${esc(t)}</span>`).join("")}</div></div></div></button>`).join("")}
+  <div class="card"><div class="field"><label for="ideaText">Or write your own</label><textarea id="ideaText" data-bind="job.ideaText" placeholder="One sentence. What a parent should remember after watching.">${esc(j.ideaText)}</textarea><div class="hint">If you write here, it replaces the picked idea.</div></div></div></div>`;
 }
 
-function renderBeats(){
-  var j=state.job; var tot=totalSecs(j);
-  var html = '<div class="head"><span class="eyebrow">Gate 3 · '+money(gateCost("beats",j))+'</span><h1>Beat sheet</h1><p class="sub">This is the script. Every line is typed by what it does, tagged by what its picture has to carry, and priced. A <b>fact</b> beat never goes near a generative model; only a <b>mood</b> beat can.</p></div>';
-  if (j.path==="version") html += '<div class="note" style="margin-bottom:14px">Story lines are the app\'s own clips — named by cue (<span class="mono">seg</span>), never rewritten here. Editing the script means choosing <i>which</i> cues, and writing the two marketing lines around them.</div>';
-  html += '<div class="tscroll"><table class="beats"><thead><tr><th>#</th><th>Line</th><th>Type</th><th>Carries</th><th>Role</th><th style="text-align:right">Secs</th><th style="text-align:right">Cost</th><th></th></tr></thead><tbody>';
-  j.beats.forEach(function(b,i){
-    var isApp=b.src==="app";
-    html += '<tr><td class="mono muted">'+(i+1)+'</td>'
-      + '<td class="vo">'+(isApp
-          ? '<div class="cue"><span><b>▶ '+esc(b.id)+'.mp3</b> · from the app'+(b.plate?' · '+esc(b.plate):'')+'</span><span class="muted">text lives in the app; pick a different cue to change it</span><select data-act="cue" data-i="'+i+'" style="margin-top:4px;width:auto">'+TORTOISE_SEGS.map(function(s){return '<option value="'+s[0]+'" '+(s[0]===b.id?"selected":"")+'>'+s[0]+' · '+s[1].toFixed(1)+'s · '+s[2]+'</option>'}).join("")+'</select></div>'
-          : '<textarea data-act="vo" data-i="'+i+'" aria-label="line '+(i+1)+'">'+esc(b.vo)+'</textarea>')+'</td>'
-      + '<td><select data-act="btype" data-i="'+i+'">'+["title","story","lesson","app","cta"].map(function(t){return '<option value="'+t+'" '+(b.type===t?"selected":"")+'>'+t+'</option>'}).join("")+'</select></td>'
-      + '<td><button class="tag '+b.load+'" data-act="load" data-i="'+i+'" style="border:0;cursor:pointer" title="toggle">'+b.load+'</button></td>'
-      + '<td><select data-act="role" data-i="'+i+'">'+["hook","open","rehook","payoff","close"].map(function(r){return '<option value="'+r+'" '+(b.role===r?"selected":"")+'>'+r+'</option>'}).join("")+'</select></td>'
-      + '<td class="mono" style="text-align:right">'+beatDur(b).toFixed(1)+'</td>'
-      + '<td class="money" style="text-align:right">'+(beatCost(b,j)>0?money(beatCost(b,j)):"—")+'</td>'
-      + '<td><div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm ghost" data-act="mv" data-i="'+i+'" data-d="-1" aria-label="move up">↑</button><button class="btn sm ghost" data-act="mv" data-i="'+i+'" data-d="1" aria-label="move down">↓</button><button class="btn sm ghost" data-act="del" data-i="'+i+'" aria-label="remove">×</button></div></td></tr>';
-  });
-  html += '</tbody></table></div>';
-  html += '<div class="tot"><span>'+j.beats.length+' beats</span><span>'+mmss(tot)+' · target '+j.runtime+'s</span><span>fact '+j.beats.filter(function(b){return b.load==="fact"}).length+' · mood '+j.beats.filter(function(b){return b.load==="mood"}).length+'</span><span>picture '+money(parts(j).stills+parts(j).motion)+' · voice '+money(parts(j).voice)+'</span></div>';
-  html += '<div class="row"><button class="btn sm" data-act="add">+ Add a line</button><span class="small muted">A new TTS line costs its seconds of voice and, if it needs a new picture, one still.</span></div>';
-  html += '<div class="actions"><span class="small muted">'+(Math.abs(tot-j.runtime)>j.runtime*.25?'<span class="chip warn">'+(tot>j.runtime?"long":"short")+' by '+Math.abs(tot-j.runtime).toFixed(0)+'s</span> The audio is the clock — cut beats, never stretch them.':'Within range of the target.')+'</span><span class="spacer"></span><button class="btn primary" data-act="advance">Approve &amp; record <kbd>⌘↵</kbd></button></div>';
-  return html;
-}
-
-function renderCut(){
-  var j=state.job; var tot=totalSecs(j); var sel=j.beats.filter(function(b){return b.id===state.sel})[0];
-  var html = '<div class="head"><span class="eyebrow">Gate 4 · '+money(gateCost("cut",j))+'</span><h1>Radio cut &amp; animatic</h1><p class="sub">The narration is recorded, so this is the real runtime. Listen with no pictures: if it holds, it holds. Drag to reorder, click to edit, and the picture re-times itself from the voice — nothing is ever stretched.</p></div>';
-  // timeline
-  var blocks=[]; j.beats.forEach(function(b){ var L=blocks[blocks.length-1]; if(L&&L.type===b.type){L.secs+=beatDur(b);} else blocks.push({type:b.type,secs:beatDur(b)}); });
-  html += '<div class="tl" id="tl">'
-    + '<div class="rowl"><span class="l">Blocks</span><div class="track blocks">'+blocks.map(function(bk){ return '<div class="blk b-'+bk.type+'" style="flex:'+bk.secs+' 1 0" title="'+bk.type+' · '+bk.secs.toFixed(1)+'s">'+bk.type+'</div>'; }).join("")+'</div></div>'
-    + '<div class="rowl"><span class="l">Beats</span><div class="track beats" id="beattrack">'+j.beats.map(function(b,i){ return '<div class="bt '+(b.id===state.sel?"sel":"")+'" draggable="true" data-act="sel" data-i="'+i+'" data-di="'+i+'" style="flex:'+beatDur(b)+' 1 0" title="'+esc(b.src==="app"?b.id+".mp3":b.vo)+'">'+(b.role==="hook"||b.role==="rehook"?'<span class="rh"></span>':'')+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(b.src==="app"?"▶ "+b.id:b.vo)+'</span><span class="id">'+beatDur(b).toFixed(1)+'</span></div>'; }).join("")+'</div></div>'
-    + '<div class="rowl"><span class="l">Cues</span><canvas id="wave" width="900" height="44" aria-label="narration waveform"></canvas></div>'
-    + '<div class="rowl"><span class="l">Drop risk</span><div class="track heat">'+heat(j).map(function(r){ return '<i style="flex:1;background:'+(r<.35?"var(--good)":r<.7?"var(--lit)":"var(--bad)")+';opacity:'+(0.25+r*.6)+'"></i>'; }).join("")+'</div></div>'
-    + '<div class="ruler"><span></span><div class="r"><span>0:00</span><span>'+mmss(tot/2)+'</span><span>'+mmss(tot)+'</span></div></div>'
-    + '<div class="ph" id="ph" style="left:calc(88px + (100% - 102px) * '+(Math.min(1,state.t/Math.max(1,tot)))+')"></div>'
-    + '</div>';
-  html += '<div class="legend"><span><i class="b-story"></i>story</span><span><i class="b-lesson"></i>lesson</span><span><i class="b-app"></i>app</span><span><i class="b-cta"></i>CTA</span><span><i class="b-title"></i>title</span><span><i style="background:var(--verm);width:3px"></i> hook / re-hook</span><span>heat: seconds since the last hook, re-hook or payoff</span></div>';
-  html += '<div class="transport"><button class="btn sm" data-act="play">'+(state.playing?"❚❚ Pause":"▶ Play")+'</button><span class="tc">'+mmss(state.t)+' / '+mmss(tot)+'</span><div class="kbd"><span><kbd>space</kbd> play</span><span><kbd>J</kbd> −5s</span><span><kbd>K</kbd> pause</span><span><kbd>L</kbd> +5s</span><span><kbd>←</kbd><kbd>→</kbd> select</span><span><kbd>I</kbd><kbd>O</kbd> trim head / tail</span><span><kbd>⌫</kbd> remove</span></div></div>';
-  // editor
-  if (sel){
-    var i=j.beats.indexOf(sel); var isApp=sel.src==="app";
-    html += '<div class="card editor"><div class="row" style="justify-content:space-between"><span class="eyebrow">Beat '+(i+1)+' · '+esc(sel.id)+'</span><span class="row" style="gap:6px"><button class="btn sm" data-act="mv" data-i="'+i+'" data-d="-1">◀ earlier</button><button class="btn sm" data-act="mv" data-i="'+i+'" data-d="1">later ▶</button><button class="btn sm" data-act="del" data-i="'+i+'">Remove</button></span></div>'
-      + '<div class="g" style="margin-top:10px"><div class="field"><label for="edvo">Line</label>'
-      + (isApp ? '<div class="note">▶ <b>'+esc(sel.id)+'.mp3</b> · the app\'s narration · '+sel.secs.toFixed(1)+'s'+(sel.plate?' · plate <span class="mono">'+esc(sel.plate)+'</span>':'')+'<div class="small muted" style="margin-top:4px">Not re-recordable here — a child who opens the app meets this exact voice. Trim it with I / O, or pick another cue on the beat sheet.</div></div>'
-               : '<textarea id="edvo" data-act="vo" data-i="'+i+'">'+esc(sel.vo)+'</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-act="rerec" data-i="'+i+'">Re-record this cue · '+money((beatDur(sel)/60)*RATE.tts_min)+'</button><span class="small muted">one cue, seconds — not the track</span></div>')
-      + '</div><div class="props">'
-      + '<div class="field"><label>Type</label><div class="seg">'+["title","story","lesson","app","cta"].map(function(t){return '<button class="'+(sel.type===t?"on":"")+'" data-act="btype" data-i="'+i+'" data-v="'+t+'">'+t+'</button>'}).join("")+'</div></div>'
-      + '<div class="field"><label>Carries</label><div class="seg"><button class="'+(sel.load==="fact"?"on":"")+'" data-act="setload" data-i="'+i+'" data-v="fact">fact</button><button class="'+(sel.load==="mood"?"on":"")+'" data-act="setload" data-i="'+i+'" data-v="mood">mood</button></div><div class="hint">'+(sel.load==="fact"?"Rigged. Never generated.":"May be generated if the archetype buys motion. "+(ARCH[j.arch].motion?"This one costs "+money(beatDur(sel)*ARCH[j.arch].motion*ARCH[j.arch].takes)+" of Veo.":"This archetype buys no motion, so it is a still."))+'</div></div>'
-      + '<div class="field"><label>Role</label><div class="seg">'+["hook","open","rehook","payoff","close"].map(function(r){return '<button class="'+(sel.role===r?"on":"")+'" data-act="role" data-i="'+i+'" data-v="'+r+'">'+r+'</button>'}).join("")+'</div></div>'
-      + '<div class="row small muted">trim head '+sel.trimH.toFixed(1)+'s · tail '+sel.trimT.toFixed(1)+'s · plays '+beatDur(sel).toFixed(1)+'s</div>'
-      + '</div></div></div>';
+function pictures(){
+  const j=state.job, ix=state.lib.index, ui=state.ui;
+  if (state.lib.err) return `<div class="head"><span class="eyebrow">Step 3 of 8 · free</span><h1>Pick the pictures.</h1></div><div class="note bad">${esc(state.lib.err)}</div><div class="note" style="margin-top:12px">You can still continue — every picture the script needs will be drawn new, at ${money(RATE.draw)} each. Click <b>Next</b> to go on without the library.</div>`;
+  if (!ix) return `<div class="head"><span class="eyebrow">Step 3 of 8 · free</span><h1>Pick the pictures.</h1><p class="sub">Loading the library…</p></div><div class="skel">${'<i></i>'.repeat(18)}</div>`;
+  const repo = ix.repos.find(r=>r.id===ui.app) || ix.repos[0];
+  const rows = libRows(), PAGE=96, shown=rows.slice(0,(ui.page+1)*PAGE), loading=state.lib.loading[ui.app];
+  const selRow = ui.sel!=null ? (state.lib.rows[ui.app]||[]).find(r=>r.id===ui.sel) : null;
+  const tab = ui.tab;
+  const rail = `<div class="rail">
+    <div class="grp"><span class="eyebrow">App</span>${ix.repos.map(r=>`<button class="f ${ui.app===r.id?"on":""}" data-act="libapp" data-v="${r.id}">${esc(r.label)}<span class="n">${fmt(r.n)}</span></button>`).join("")}</div>
+    ${tab==="pictures"?`<div class="grp"><span class="eyebrow">Kind</span><button class="f ${ui.kind==="all"?"on":""}" data-act="libkind" data-v="all">Everything<span class="n">${fmt(repo.n)}</span></button>${Object.keys(KIND_LABEL).map(k=>`<button class="f ${ui.kind===k?"on":""}" data-act="libkind" data-v="${k}"><i class="sw k-${k}"></i>${KIND_LABEL[k]}<span class="n">${fmt(repo.kinds[k])}</span></button>`).join("")}</div>
+    <div class="grp"><span class="eyebrow">Folder</span><button class="f ${ui.folder==="all"?"on":""}" data-act="libfolder" data-v="all">All folders</button>${repo.folders.slice(0,14).map(f=>`<button class="f ${ui.folder===f.f?"on":""}" data-act="libfolder" data-v="${esc(f.f)}" title="${esc(f.f)}">${esc(f.f.split("/").slice(-2).join(" / "))}<span class="n">${fmt(f.n)}</span></button>`).join("")}</div>`:""}
+  </div>`;
+  let centre = `<div class="tabs"><button class="${tab==="pictures"?"on":""}" data-act="libtab" data-v="pictures">Pictures</button><button class="${tab==="voice"?"on":""}" data-act="libtab" data-v="voice">Voice</button><button class="${tab==="look"?"on":""}" data-act="libtab" data-v="look">Look</button>${ui.app==="bizzingindia.com"?`<button class="${tab==="stories"?"on":""}" data-act="libtab" data-v="stories">Stories <span class="mono muted">${fmt(ix.stories.length)}</span></button>`:""}${ui.app==="Bizzing-Videos"?`<button class="${tab==="cast"?"on":""}" data-act="libtab" data-v="cast">Cast</button>`:""}</div>`;
+  if (tab==="pictures"){
+    centre += `<div class="libbar"><input id="libq" type="search" data-bind="ui.q" value="${esc(ui.q)}" placeholder="Search ${esc(repo.label)} — try tortoise, map, honeypot, bank"><span class="count">${fmt(rows.length)} of ${fmt(repo.n)}</span>${ui.q||ui.kind!=="all"||ui.folder!=="all"?'<button class="btn xs" data-act="libreset">Clear filters</button>':''}</div>`;
+    centre += loading ? `<div class="skel">${'<i></i>'.repeat(24)}</div>` : (rows.length ? `<div class="pics">${shown.map(r=>`<button class="pic ${ui.sel===r.id?"on":""} ${inTray(r.id)>=0?"picked":""}" data-act="libsel" data-p="${esc(r.id)}" title="${esc(r.n||r.p)}"><span class="shot"><i class="k k-${r.k}"></i>${r.t?`<img src="${r.t}" alt="" loading="lazy">`:'<span class="small muted">no preview</span>'}</span><span class="cap">${esc(r.n||r.p.split("/").slice(-2).join("/"))}</span></button>`).join("")}</div>${shown.length<rows.length?`<div class="more"><button class="btn" data-act="libmore">Show more · ${fmt(rows.length-shown.length)} left</button></div>`:""}` : `<p class="muted" style="padding:20px 0">Nothing matches. Try clearing a filter.</p>`);
+    centre += `<div class="legend"><span><i class="k-raster"></i>painting or photo</span><span><i class="k-svg"></i>vector file</span><span><i class="k-computed"></i>drawn by the app's code — these only exist when the app runs</span></div>`;
+  } else if (tab==="voice"){
+    const v=ix.voice[ui.app];
+    centre += v ? `<div class="card stack"><h3>${fmt(v.total)} narration clips in ${esc(repo.label)}</h3><p class="muted small">In <span class="mono">${esc(v.at)}</span>. Clips are not browsed one by one — the studio finds the right ones from the story, word or lesson you pick. What matters is that they exist, so a story is never re-voiced.</p><div class="row">${v.folders.slice(0,12).map(f=>`<span class="chip">${esc(f.f)} <span class="mono muted">${fmt(f.n)}</span></span>`).join("")}</div>${ui.app==="bizzingindia.com"?'<div class="note">English story narration is <b>en-IN-Chirp3-HD-Laomedeia</b> at 1.02; Hindi is <b>hi-IN-Neural2-A</b> at 0.88. An Indian narrator is the point — the old one read the names as a foreigner would.</div>':""}</div>` : `<p class="muted">No voice library for ${esc(repo.label)}.</p>`;
+  } else if (tab==="look"){
+    const lk=ix.look[ui.app];
+    centre += lk ? `<div class="card stack"><h3>${esc(repo.label)}'s look — applied to every frame, automatically</h3><p class="muted small">Read from <span class="mono">${esc(lk.at)}</span>. Titles and captions are set in these typefaces after the pictures are made; nothing is ever lettered inside a generated picture.</p><div class="sw-row">${lk.colors.map(c=>`<span class="swatch"><i style="background:${c.hex}"></i>${esc(c.name)}<br>${c.hex}</span>`).join("")}</div><div class="row"><span class="chip">Display · ${esc(lk.display)}</span><span class="chip">Text · ${esc(lk.body)}</span><span class="chip">Numbers · ${esc(lk.mono)}</span></div></div>` : `<p class="muted">No tokens for ${esc(repo.label)}.</p>`;
+  } else if (tab==="stories"){
+    const q=ui.sq.trim().toLowerCase(); const st=ix.stories.filter(s=>!q||(s.title+" "+s.id).toLowerCase().includes(q));
+    centre += `<div class="libbar"><input id="sq" type="search" data-bind="ui.sq" value="${esc(ui.sq)}" placeholder="Search ${fmt(ix.stories.length)} stories"><span class="count">${fmt(st.length)}</span></div><div class="note" style="margin-bottom:10px">Picking a story brings its own narration and paintings with it. ${j.story?`<b>Picked: ${esc(j.story.title)}</b>`:"Nothing picked yet."}</div><div class="stories">${st.slice(0,80).map(s=>`<button class="st ${j.story&&j.story.id===s.id?"on":""}" data-act="story" data-id="${esc(s.id)}"><span>${esc(s.title)}<br><span class="id">${esc(s.id)}${s.badge?" · "+esc(s.badge):""}</span></span><span class="chip ${j.story&&j.story.id===s.id?"acc":"free"}">${j.story&&j.story.id===s.id?"picked":"pick"}</span></button>`).join("")}</div>`;
+  } else if (tab==="cast"){
+    centre += `<div class="note" style="margin-bottom:10px">The shared cast. Drawn once, used in every film — so the tortoise in a video is the tortoise in the app.</div><div class="pics">${ix.cast.map(c=>`<button class="pic" data-act="libq" data-v="cast/${esc(c.id)}"><span class="shot">${c.t?`<img src="${c.t}" alt="">`:""}</span><span class="cap">${esc(c.id)} · ${c.cells} cells</span></button>`).join("")}</div>`;
   }
-  html += '<div class="actions"><span class="small muted">Approving records every TTS cue once and writes the animatic. The picture is stills from the contact sheet on this exact timeline.</span><span class="spacer"></span><button class="btn primary" data-act="advance">Approve cut <kbd>⌘↵</kbd></button></div>';
-  return html;
+  const tray = `<div class="tray">
+    <div class="card"><span class="eyebrow">Selected</span><div class="prev" style="margin-top:8px">${selRow?(selRow.t?`<img src="${selRow.t}" alt="">`:'<span class="empty">no preview</span>'):'<span class="empty">Click any picture to see it here.</span>'}</div>
+      ${selRow?`<div class="meta" style="margin-top:8px">${esc(selRow.n||"")}<br>${esc(selRow.p)}<br>${KIND_LABEL[selRow.k]}${selRow.w?` · ${selRow.w}×${selRow.h}`:""}${selRow.W?" · frame assumed":""}</div><button class="btn primary" style="width:100%;margin-top:10px" data-act="use" data-p="${esc(selRow.id)}">${inTray(selRow.id)>=0?"✓ Picked — remove":"Use this picture"}</button>`:""}</div>
+    <div class="card"><div class="row" style="justify-content:space-between"><span class="eyebrow">Your pictures</span><span class="chip ${j.tray.length?"acc":"free"}">${j.tray.length}</span></div>
+      <div class="picked" style="margin-top:8px">${j.tray.length?j.tray.map((t,i)=>`<div class="it"><img src="${t.t}" alt=""><div><div class="role">${i===0?"Opening picture":"Scene "+i}</div><div class="nm">${esc(t.n||t.p.split("/").pop())}</div></div><button class="btn xs" data-act="untray" data-i="${i}" aria-label="remove">×</button></div>`).join(""):'<p class="small muted">Nothing yet. The studio will write one line per picture, in this order.</p>'}</div></div>
+  </div>`;
+  return `<div class="head"><span class="eyebrow">Step 3 of 8 · free</span><h1>Pick the pictures.</h1><p class="sub">Everything the three apps already own — ${fmt(ix.repos.reduce((a,r)=>a+r.n,0))} pictures — in one place, including the ones that only exist when the app's code runs. Pick what this video should show. Anything it still needs gets drawn, in the app's style, for ${money(RATE.draw)} each.</p></div><div class="lib">${rail}<div>${centre}</div>${tray}</div>`;
 }
-function heat(j){
-  var out=[], since=0, n=40, tot=totalSecs(j), step=tot/n, t=0, bi=0, acc=0;
-  var marks=[]; j.beats.forEach(function(b){ if(b.role==="hook"||b.role==="rehook"||b.role==="payoff") marks.push(acc); acc+=beatDur(b); });
-  for (var k=0;k<n;k++){ t=k*step; var last=-1e9; marks.forEach(function(m){ if(m<=t) last=m; }); since=t-last; out.push(Math.min(1, since/45)); }
-  return out;
+
+function script(){
+  const j=state.job, tot=totalSecs(j), tg=targetLen(j), over=tot>tg*1.25;
+  return `<div class="head"><span class="eyebrow">Step 4 of 8 · ${money(gateCost("script"))}</span><h1>Here's the script. Change anything.</h1><p class="sub">One line, one picture. Click a picture to swap it for one of yours, a screen from the app, or a new drawing. Type over any line. ${j.kind==="story"&&j.app==="india"?"Story lines come from the app's own narration and aren't rewritten — choose which cue instead.":""}</p></div>
+  <div class="tot"><span>${j.lines.length} lines</span><span>${mmss(tot)} of ${tg}s</span><div class="bar"><i class="${over?"over":""}" style="width:${Math.min(100,100*tot/tg)}%"></i></div><span class="${over?"chip no":"chip ok"}">${over?"too long — cut, don't stretch":tot<tg*.6?"short — that's fine":"about right"}</span></div>
+  <div class="lines">${j.lines.map((l,i)=>lineRow(l,i)).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="addline">+ Add a line</button><span class="small muted">A new line adds its seconds of narrator and, if it has no picture yet, one drawing.</span></div>
+  ${state.picker!=null?pickerHtml():""}`;
+}
+function lineRow(l,i){
+  const p=picOf(l), j=state.job;
+  const pk = p==null ? `<div class="pk" data-act="pick" data-i="${i}">No picture yet<br>click to choose</div>`
+    : p.kind==="lib" ? `<div class="pk has" data-act="pick" data-i="${i}"><img src="${p.t}" alt=""></div>`
+    : p.kind==="app" ? `<div class="pk has" data-act="pick" data-i="${i}" style="background:var(--accent-soft);color:var(--accent);font-weight:700">App screen<br><span class="small" style="font-weight:400">captured, $0</span></div>`
+    : `<div class="pk has" data-act="pick" data-i="${i}" style="border-color:var(--lit)">New drawing<span class="cost">${money(RATE.draw*RATE.redo)}</span></div>`;
+  const TYPE = { title:"Opening", story:"Scene", lesson:"Point", app:"The app", cta:"Ending" };
+  const body = l.voice==="app" ? `<div class="app-vo">▶ <b>${esc(l.cue)}.mp3</b> · from the app${j.story?` · ${esc(j.story.title)}`:""}<div class="small muted" style="margin-top:4px">The app's own narration. Not rewritten here — a child who opens the app meets this exact voice. Change the cue: <select data-act="cue" data-i="${i}" style="width:auto;padding:3px 6px;font-size:13px">${["hook","0","1","2","3","4","5","6","7","moral"].map(c=>`<option ${l.cue===c?"selected":""}>${c}</option>`).join("")}</select></div></div>`
+    : `<textarea data-act="text" data-i="${i}" aria-label="line ${i+1}" placeholder="What the narrator says here">${esc(l.text)}</textarea>`;
+  return `<div class="line">${pk}<div>${body}<div class="meta"><span class="type">${TYPE[l.type]||l.type}</span><span>·</span><label class="row" style="gap:5px;cursor:pointer"><input type="checkbox" data-act="exact" data-i="${i}" ${l.exact?"checked":""}> picture must be exact</label><span class="muted" title="Exact pictures are built from real art and never generated. Loose ones may be drawn or, on a bigger budget, animated.">?</span></div></div><div class="side"><span class="secs">${lineDur(l).toFixed(1)}s</span><span class="money muted">${lineCost(l)>0?money(lineCost(l)):"free"}</span><div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn xs" data-act="mv" data-i="${i}" data-d="-1" aria-label="move up">↑</button><button class="btn xs" data-act="mv" data-i="${i}" data-d="1" aria-label="move down">↓</button><button class="btn xs danger" data-act="del" data-i="${i}">Remove</button></div></div></div>`;
+}
+function lineCost(l){ let c=0; if(l.voice==="narrator"&&l.text) c+=(lineDur(l)/60)*RATE.narrator; if(l.pic==="new") c+=RATE.draw*RATE.redo; return c; }
+function pickerHtml(){
+  const i=state.picker, j=state.job, l=j.lines[i]; if(!l) return "";
+  return `<div class="overlay" data-act="pickclose"><div class="modal" onclick="event.stopPropagation()" style="max-width:560px"><div class="row" style="justify-content:space-between"><h3>Picture for line ${i+1}</h3><button class="btn xs" data-act="pickclose">Close</button></div>
+    <p class="small muted" style="margin-top:6px">Your pictures from step 3. Or choose one of the two other kinds.</p>
+    <div class="picker" style="position:static;box-shadow:none;border:0;padding:0;width:auto"><div class="opts">${j.tray.map((t,k)=>`<button class="${l.pic===k?"on":""}" data-act="pickset" data-i="${i}" data-v="${k}" title="${esc(t.p)}"><img src="${t.t}" alt=""></button>`).join("")||'<span class="small muted">No pictures picked yet — go back to step 3.</span>'}</div>
+    <div class="alt"><button class="btn sm ${l.pic==="app"?"primary":""}" data-act="pickset" data-i="${i}" data-v="app">A screen from the app · $0</button><button class="btn sm ${l.pic==="new"?"primary":""}" data-act="pickset" data-i="${i}" data-v="new">Draw something new · ${money(RATE.draw*RATE.redo)}</button><button class="btn sm ghost" data-act="go" data-s="pictures">Pick more from the library</button></div></div></div></div>`;
+}
+
+function listen(){
+  const j=state.job, tot=totalSecs(j), sel=j.lines.find(l=>l.id===state.sel);
+  const blocks=sectionsOf(j);
+  const TYPE = { title:"opening", story:"scene", lesson:"point", app:"the app", cta:"ending" };
+  return `<div class="head"><span class="eyebrow">Step 5 of 8 · ${money(gateCost("listen"))}</span><h1>Hear it before you see it.</h1><p class="sub">The narrator has recorded every line, so this is the real length. Press play and listen with no pictures. If it holds your attention now, it will with pictures; if it doesn't, pictures won't save it. Drag lines to reorder, click one to edit.</p></div>
+  <div class="tl" id="tl">
+    <div class="rowl"><span class="l">Sections</span><div class="track blocks">${blocks.map(b=>`<div class="blk b-${b.type}" style="flex:${b.secs} 1 0" title="${TYPE[b.type]} · ${b.secs.toFixed(1)}s">${TYPE[b.type]}</div>`).join("")}</div></div>
+    <div class="rowl"><span class="l">Lines</span><div class="track" id="beattrack">${j.lines.map((l,i)=>{ const p=picOf(l); return `<div class="bt ${l.id===state.sel?"sel":""}" draggable="true" data-act="sel" data-i="${i}" data-di="${i}" style="flex:${lineDur(l)} 1 0" title="${esc(l.voice==="app"?l.cue+".mp3":l.text)}">${["hook","rehook"].includes(l.role)?'<span class="rh"></span>':''}${p&&p.kind==="lib"?`<img src="${p.t}" alt="">`:""}<span style="overflow:hidden;text-overflow:ellipsis">${esc(l.voice==="app"?"▶ "+l.cue:l.text||"(empty)")}</span><span class="id">${lineDur(l).toFixed(1)}</span></div>`; }).join("")}</div></div>
+    <div class="rowl"><span class="l">Voice</span><canvas id="wave" width="900" height="40" aria-label="narration"></canvas></div>
+    <div class="rowl"><span class="l">Attention</span><div class="track heat">${heat(j).map(r=>`<i style="flex:1;background:${r<.35?"var(--good)":r<.7?"var(--lit)":"var(--bad)"};opacity:${0.25+r*.6}"></i>`).join("")}</div></div>
+    <div class="ruler"><span></span><div class="r"><span>0:00</span><span>${mmss(tot/2)}</span><span>${mmss(tot)}</span></div></div>
+    <div class="ph" id="ph" style="left:calc(100px + (100% - 114px) * ${Math.min(1,state.t/Math.max(1,tot))})"></div>
+  </div>
+  <div class="legend"><span><i class="b-title"></i>opening</span><span><i class="b-story"></i>scene</span><span><i class="b-lesson"></i>point</span><span><i class="b-app"></i>the app</span><span><i class="b-cta"></i>ending</span><span><i style="background:var(--verm);width:3px"></i> a hook</span><span>Attention: green means something new just happened; red means it's been a while.</span></div>
+  <div class="transport"><button class="btn" data-act="play">${state.playing?"❚❚ Pause":"▶ Play"}</button><span class="tc">${mmss(state.t)} / ${mmss(tot)}</span><div class="kbd"><span><kbd>space</kbd> play</span><span><kbd>←</kbd><kbd>→</kbd> pick a line</span><span><kbd>J</kbd> −5s</span><span><kbd>L</kbd> +5s</span></div></div>
+  ${sel?editor(sel):""}`;
+}
+function editor(l){
+  const j=state.job, i=j.lines.indexOf(l), p=picOf(l);
+  return `<div class="card ed"><div class="row" style="justify-content:space-between"><span class="eyebrow">Line ${i+1} of ${j.lines.length}</span><span class="row" style="gap:6px"><button class="btn sm" data-act="mv" data-i="${i}" data-d="-1">◀ Earlier</button><button class="btn sm" data-act="mv" data-i="${i}" data-d="1">Later ▶</button><button class="btn sm danger" data-act="del" data-i="${i}">Remove</button></span></div>
+    <div class="g" style="margin-top:10px"><div class="pk has" style="width:86px;height:86px;cursor:default;border-style:solid">${p&&p.kind==="lib"?`<img src="${p.t}" alt="">`:p&&p.kind==="app"?"App screen":p?"New drawing":"—"}</div>
+      <div class="field"><label>What the narrator says</label>${l.voice==="app"?`<div class="app-vo">▶ <b>${esc(l.cue)}.mp3</b> · the app's narration · ${l.secs.toFixed(1)}s<div class="small muted" style="margin-top:4px">Not re-recordable — trim it, or pick another cue on the Script step.</div></div>`:`<textarea id="edvo" data-act="text" data-i="${i}">${esc(l.text)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-act="rerec" data-i="${i}">Record this line again · ${money((lineDur(l)/60)*RATE.narrator)}</button><span class="small muted">just this line — seconds</span></div>`}</div>
+      <div class="ctl"><span class="eyebrow">Trim</span><div class="row"><button class="btn sm" data-act="trim" data-i="${i}" data-w="h">−0.5s start</button><button class="btn sm" data-act="trim" data-i="${i}" data-w="t">−0.5s end</button><button class="btn xs ghost" data-act="untrim" data-i="${i}">reset</button></div><span class="small muted">plays ${lineDur(l).toFixed(1)}s of ${l.secs.toFixed(1)}s</span>
+        <span class="eyebrow" style="margin-top:6px">Job of this line</span><div class="seg sm">${[["hook","hook"],["open","tell"],["rehook","re-hook"],["payoff","payoff"],["close","close"]].map(r=>`<button class="${l.role===r[0]?"on":""}" data-act="role" data-i="${i}" data-v="${r[0]}">${r[1]}</button>`).join("")}</div><span class="small muted">Hooks and payoffs are where attention resets. Put one every 30–40 seconds.</span></div></div></div>`;
 }
 function drawWave(){
-  var c=$("wave"); if(!c) return; var j=state.job; var ctx=c.getContext("2d");
-  var W=c.width, H=c.height, tot=totalSecs(j); ctx.clearRect(0,0,W,H);
-  var css=getComputedStyle(document.documentElement);
-  var acc=0;
-  j.beats.forEach(function(b){
-    var x0=W*acc/tot, x1=W*(acc+beatDur(b))/tot; acc+=beatDur(b);
-    var seed=0; for(var i=0;i<b.id.length;i++) seed=(seed*31+b.id.charCodeAt(i))&0xffff;
-    ctx.fillStyle = b.src==="app" ? css.getPropertyValue("--sage").trim() : css.getPropertyValue("--accent").trim();
-    var pad=2; for (var x=x0+pad; x<x1-pad; x+=3){ seed=(seed*1103515245+12345)&0x7fffffff; var a=(seed%1000)/1000; var env=Math.sin(Math.PI*(x-x0)/(x1-x0)); var h=(4+a*30)*Math.max(.25,env); ctx.fillRect(x,H/2-h/2,2,h); }
-  });
+  const c=$("wave"); if(!c) return; const j=state.job, ctx=c.getContext("2d"), W=c.width, H=c.height, tot=totalSecs(j)||1; ctx.clearRect(0,0,W,H);
+  const css=getComputedStyle(document.documentElement); let acc=0;
+  j.lines.forEach(l=>{ const x0=W*acc/tot, x1=W*(acc+lineDur(l))/tot; acc+=lineDur(l); let seed=0; for(let i=0;i<l.id.length;i++) seed=(seed*31+l.id.charCodeAt(i))&0xffff; ctx.fillStyle = l.voice==="app" ? css.getPropertyValue("--sage").trim() : css.getPropertyValue("--accent").trim(); for(let x=x0+2;x<x1-2;x+=3){ seed=(seed*1103515245+12345)&0x7fffffff; const a=(seed%1000)/1000, env=Math.sin(Math.PI*(x-x0)/(x1-x0)), h=(4+a*28)*Math.max(.25,env); ctx.fillRect(x,H/2-h/2,2,h); } });
 }
 
-function renderSheet(){
-  var j=state.job; ensureSheet(j); var flagged=state.sheet.filter(function(a){return !a.ok}).length;
-  var html = '<div class="head"><span class="eyebrow">Gate 5 · '+money(gateCost("sheet",j))+'</span><h1>Contact sheet</h1><p class="sub">Every asset for the film on one page, before a single frame renders — judged in one vision call, then by you. The agent flags what it cannot defend; you overrule it in either direction.</p></div>';
-  html += '<div class="row" style="margin-bottom:12px"><span class="chip '+(flagged?"no":"ok")+'"><i class="dot"></i>'+flagged+' flagged of '+state.sheet.length+'</span><span class="chip">'+state.sheet.filter(function(a){return a.cost===0}).length+' cost nothing</span><span class="small muted">Existing plates, screen captures and composited cards are free. Only new drawings are paid for.</span></div>';
-  html += '<div class="sheet">'+state.sheet.map(function(a,i){
-    return '<div class="asset '+(a.ok?"":"flag")+'"><div class="img '+(a.ar==="v"?"v":"")+'">'+thumbSvg(a.art)+'<span class="stamp">'+a.kind+'</span></div><div class="m"><span class="nm">'+a.id+'</span>'
-      + (a.ok ? '<span class="small muted">'+esc(a.note||("new drawing · "+money(a.cost)))+'</span>' : '<span class="why">'+esc(a.why)+'</span>')
-      + '<div class="row">'+(a.ok?'<button class="btn sm ghost" data-act="flagit" data-i="'+i+'">Flag</button>':'<button class="btn sm" data-act="redraw" data-i="'+i+'">Redraw · '+money(RATE.img_fast*1.2)+'</button><button class="btn sm ghost" data-act="okit" data-i="'+i+'">Overrule · keep</button>')+'</div></div></div>';
-  }).join("")+'</div>';
-  html += '<div class="actions"><span class="small muted">'+(flagged?'<span class="chip no">'+flagged+' flagged</span> Redraw or overrule each one first.':"Every asset is approved.")+'</span><span class="spacer"></span><button class="btn primary" data-act="advance" '+(flagged?"disabled":"")+'>Approve sheet &amp; render <kbd>⌘↵</kbd></button></div>';
-  return html;
+function check(){
+  const j=state.job, s=j.sheet, flagged=s.filter(a=>!a.ok).length, paid=s.filter(a=>!a.free).length;
+  return `<div class="head"><span class="eyebrow">Step 6 of 8 · ${money(gateCost("check"))}</span><h1>Every picture, on one page.</h1><p class="sub">${s.length} pictures. ${s.length-paid} are already yours and cost nothing; ${paid} ${paid===1?"is":"are"} new and drawn in ${esc(app().name)}'s style. The studio looked at all of them once and flagged what it couldn't defend. You have the final say.</p></div>
+  <div class="row" style="margin-bottom:14px"><span class="chip ${flagged?"no":"ok"}"><i class="dot"></i>${flagged?flagged+" flagged":"nothing flagged"}</span><span class="chip free">${s.length-paid} free</span><span class="chip warn">${paid} drawn · ${money(paid*RATE.draw*RATE.redo)}</span></div>
+  <div class="sheet">${s.map((a,i)=>`<div class="asset ${a.ok?"":"flag"}"><div class="img">${a.t?`<img src="${a.t}" alt="">`:a.art==="ui"?uiSvg():drawSvg(a.ok)}<span class="stamp">${esc(a.kind)}</span></div><div class="m"><span class="nm">${esc(a.id)}</span>${a.line?`<span class="small muted">for: “${esc(a.line.slice(0,70))}${a.line.length>70?"…":""}”</span>`:""}${a.ok?`<span class="small muted">${esc(a.note)}</span>`:`<span class="why">${esc(a.why)}</span>`}<div class="row" style="gap:6px">${a.ok?(a.free?"":`<button class="btn xs ghost" data-act="flagit" data-i="${i}">Something's wrong</button>`):`<button class="btn sm primary" data-act="redraw" data-i="${i}">Draw again · ${money(RATE.draw*RATE.redo)}</button><button class="btn sm" data-act="okit" data-i="${i}">Keep anyway</button>`}</div></div></div>`).join("")}</div>`;
 }
+function uiSvg(){ return `<svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#efecfa"/><rect x="18" y="12" width="124" height="76" rx="6" fill="#fff" stroke="#5b3fd6"/><rect x="26" y="20" width="60" height="6" rx="2" fill="#5b3fd6"/><rect x="26" y="34" width="108" height="4" rx="2" fill="#5b3fd6" opacity=".4"/><rect x="26" y="44" width="90" height="4" rx="2" fill="#5b3fd6" opacity=".4"/><rect x="26" y="64" width="40" height="12" rx="6" fill="#5b3fd6"/></svg>`; }
+function drawSvg(ok){ const A=app(); return `<svg viewBox="0 0 160 100"><rect width="160" height="100" fill="${A.warm}"/><rect y="66" width="160" height="34" fill="#7a9a6a"/>${ok?`<circle cx="120" cy="26" r="12" fill="#fff" opacity=".8"/><ellipse cx="70" cy="70" rx="30" ry="12" fill="${A.color}" opacity=".5"/>`:`<text x="80" y="52" font-size="18" text-anchor="middle" fill="${A.color}" font-family="serif" font-weight="700">TEXT!</text>`}</svg>`; }
 
-function renderBatch(){
-  var j=state.job;
-  var html = '<div class="head"><span class="eyebrow">Gate 2 · '+money(gateCost("batch",j))+'</span><h1>Contact sheet × '+countBatch()+'</h1><p class="sub">One template — hook, three story cues, an app moment, a CTA — across every film. Eight Shorts, one page, one approval. Nothing is drawn; each one reuses its film\'s plates, cast and narration.</p></div>';
-  html += '<div class="batch">'+FILMS.map(function(f){ var on=state.batchSel[f.id]!==false; return '<div class="asset '+(on?"":"")+'" style="opacity:'+(on?1:.45)+'"><div class="img v" style="max-height:220px">'+thumbSvg({bg:["#5b3fd6","#e9a13b","#d94f3d","#7a9a6a"][f.title.length%4],fg:"#efecfa",shape:f.prim==="carry"?"tortoise":"lake"})+'<span class="stamp">9:16 · ~40s</span></div><div class="m"><span class="nm">'+f.id+'</span><span class="small">'+esc(f.title)+'</span><label class="row small" style="gap:6px"><input type="checkbox" data-act="bsel" data-id="'+f.id+'" '+(on?"checked":"")+'> include</label></div></div>'; }).join("")+'</div>';
-  html += '<div class="actions"><span class="small muted">'+countBatch()+' Shorts · '+money(gateCost("batch",j))+' in thumbnails and two lines of voice each.</span><span class="spacer"></span><button class="btn primary" data-act="advance">Approve all &amp; render <kbd>⌘↵</kbd></button></div>';
-  return html;
+function watch(){
+  const j=state.job, tot=totalSecs(j), cur=lineAt(j,state.t), l=j.lines[cur], p=l?picOf(l):null, chg=Object.keys(j.changed).filter(k=>j.changed[k]), stale=chg.length>0, pw=primaryWhere(j), A=app();
+  const frame = !l ? "" : (p&&p.kind==="lib") ? `<img src="${p.t}" alt="">` : (p&&p.kind==="app") ? `<div style="width:70%;aspect-ratio:16/10">${uiSvg()}</div>` : `<div style="position:absolute;inset:0;background:${l.type==="cta"||l.type==="title"?A.color:A.warm}"></div>`;
+  const overlay = l && (l.type==="title"||l.type==="cta") ? `<div class="card-t" style="background:${A.color}cc">${esc(l.type==="cta"?A.name:(l.text||j.name))}</div>` : (l ? `<div class="cap">${esc(l.voice==="app"?"▶ the app's narration · "+l.cue:l.text)}</div>` : "");
+  return `<div class="head"><span class="eyebrow">Step 7 of 8 · free</span><h1>Watch the cut.</h1><p class="sub">Rendered on this machine at ${j.renderedAt} — no cost. See something wrong? Pause on it and add a note; only the shots you note get re-rendered. The stamp turns red the moment the cut is older than your notes.</p></div>
+  <div class="two"><div><div class="screen ${pw&&WHERE[pw].ar==="9:16"?"r916":""}">${frame}${overlay}<span class="stamp ${stale?"stale":""}">${stale?"OUT OF DATE · "+chg.length+" changed since ":"rendered "}${j.renderedAt}</span><span class="shot">shot ${String(cur).padStart(2,"0")} · ${mmss(state.t)}</span></div>
+    <div class="transport"><button class="btn" data-act="play">${state.playing?"❚❚ Pause":"▶ Play"}</button><span class="tc">${mmss(state.t)} / ${mmss(tot)}</span><button class="btn" data-act="notehere">＋ Add a note here</button></div>
+    <div class="shotstrip" style="margin-top:10px">${j.lines.map((x,i)=>`<i class="${j.changed[x.id]?"chg":""} ${i===cur?"cur":""}" data-act="seek" data-i="${i}" style="cursor:pointer">${String(i).padStart(2,"0")}</i>`).join("")}</div></div>
+  <div class="card stack"><span class="eyebrow">Notes</span>${state.noteOpen?`<div class="field"><textarea id="noteText" data-bind="noteDraft" placeholder="e.g. hold this picture a second longer" data-autofocus>${esc(state.noteDraft||"")}</textarea><div class="row"><button class="btn sm primary" data-act="addnote">Save note on shot ${String(cur).padStart(2,"0")}</button><button class="btn sm ghost" data-act="notecancel">Cancel</button></div></div>`:""}
+    <div class="notes">${j.notes.length?j.notes.map(n=>`<div class="n ${n.done?"done":""}"><span class="sh">${esc(n.shot)}</span><span>${esc(n.text)}</span><span class="mono muted small">${n.t}</span></div>`).join(""):'<p class="small muted">No notes. If it looks right, go on to Deliver.</p>'}</div>
+    ${stale?`<button class="btn primary" data-act="rerender">Re-render ${chg.length} shot${chg.length>1?"s":""} · free · seconds</button>`:""}</div></div>`;
 }
+function lineAt(j,t){ let acc=0; for(let i=0;i<j.lines.length;i++){ acc+=lineDur(j.lines[i]); if(t<acc) return i; } return Math.max(0,j.lines.length-1); }
 
-function renderReview(){
-  var j=state.job; var tot=totalSecs(j); var chg=Object.keys(state.changed).filter(function(k){return state.changed[k]}); var stale=chg.length>0;
-  var html = '<div class="head"><span class="eyebrow">Gate 6 · $0 · rendered locally</span><h1>Review cut</h1><p class="sub">720p, watermark-free, stamped with its render time. A note names a shot; re-rendering does only the shots that moved. A cut older than the last note is never shown as current.</p></div>';
-  html += '<div class="grid2" style="grid-template-columns:3fr 2fr">';
-  html += '<div><div class="stage">'+stageSvg(j)+'<span class="stamp '+(stale?"stale":"")+'">'+(stale?"STALE · "+chg.length+" shot"+(chg.length>1?"s":"")+" changed since ":"rendered ")+state.renderedAt+'</span><span class="shot">shot '+shotAt(j,state.t)+' · '+mmss(state.t)+'</span></div>'
-    + '<div class="transport"><button class="btn sm" data-act="play">'+(state.playing?"❚❚ Pause":"▶ Play")+'</button><span class="tc">'+mmss(state.t)+' / '+mmss(tot)+'</span><span class="small muted">J K L · space</span></div>'
-    + '<div class="shotstrip" style="margin-top:10px">'+j.beats.map(function(b,i){ return '<i class="'+(state.changed[b.id]?"chg":"")+'">'+String(i).padStart(2,"0")+' '+esc(b.id)+'</i>'; }).join("")+'</div>'
-    + '</div>';
-  html += '<div class="card stack"><div class="eyebrow">Notes</div>'
-    + '<div class="field"><div class="row"><select id="noteShot" data-bind="noteShot" style="width:auto">'+j.beats.map(function(b,i){ return '<option value="'+b.id+'" '+(state.noteShot===b.id?"selected":"")+'>shot '+String(i).padStart(2,"0")+' · '+b.id+'</option>'; }).join("")+'</select></div><textarea id="noteText" data-bind="noteDraft" placeholder="e.g. the app moment is two seconds too long; cut on the tap">'+esc(state.noteDraft)+'</textarea><div class="row"><button class="btn sm" data-act="addnote">Add note</button><span class="small muted">marks that shot as changed</span></div></div>'
-    + '<div class="notes">'+(state.notes.length?state.notes.map(function(n,i){ return '<div class="n '+(n.done?"done":"")+'"><span class="sh">'+esc(n.shot)+'</span><span>'+esc(n.text)+'</span><span class="mono muted small">'+n.t+'</span></div>'; }).join(""):'<p class="small muted">No notes. If it\'s right, approve it.</p>')+'</div>'
-    + (stale?'<button class="btn" data-act="rerender">Re-render '+chg.length+' shot'+(chg.length>1?"s":"")+' · $0 · seconds</button>':'')
-    + '</div>';
-  html += '</div>';
-  html += '<div class="actions"><span class="small muted">'+(stale?'<span class="chip warn">stale</span> Re-render before approving — the cut on screen predates your notes.':'Current. Picture and sound gated against each other.')+'</span><span class="spacer"></span><button class="btn primary" data-act="advance" '+(stale?"disabled":"")+'>Approve cut <kbd>⌘↵</kbd></button></div>';
-  return html;
-}
-function shotAt(j,t){ var acc=0; for (var i=0;i<j.beats.length;i++){ acc+=beatDur(j.beats[i]); if (t<acc) return String(i).padStart(2,"0"); } return String(j.beats.length-1).padStart(2,"0"); }
-function stageSvg(j){
-  var b=j.beats[+shotAt(j,state.t)]||j.beats[0];
-  var sky = b.plate==="lake-night" ? "#5b3fd6" : (b.type==="app"?"#efecfa":(b.type==="cta"||b.type==="title")?"#5b3fd6":"#e9a13b");
-  var s='<svg viewBox="0 0 320 180" role="img" aria-label="preview frame"><rect width="320" height="180" fill="'+sky+'"/>';
-  if (b.type==="story"||b.type==="title"&&b.src==="app"){ s+='<rect y="120" width="320" height="60" fill="#7a9a6a"/><ellipse cx="160" cy="132" rx="120" ry="16" fill="#5b3fd6" opacity=".5"/><ellipse cx="160" cy="118" rx="40" ry="20" fill="#7a9a6a" stroke="#1e1440" stroke-width="2"/><circle cx="205" cy="108" r="10" fill="#7a9a6a" stroke="#1e1440" stroke-width="2"/><path d="M70 70 q40 -18 80 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M170 70 q40 -18 80 0" stroke="#fff" stroke-width="3" fill="none"/>'; }
-  else if (b.type==="app"){ s+='<rect x="40" y="20" width="240" height="140" rx="10" fill="#fff" stroke="#5b3fd6"/><rect x="56" y="36" width="110" height="10" rx="3" fill="#5b3fd6"/><rect x="56" y="58" width="208" height="6" rx="3" fill="#5b3fd6" opacity=".35"/><rect x="56" y="72" width="180" height="6" rx="3" fill="#5b3fd6" opacity=".35"/><rect x="56" y="86" width="196" height="6" rx="3" fill="#5b3fd6" opacity=".35"/><rect x="56" y="118" width="80" height="22" rx="11" fill="#5b3fd6"/>'; }
-  else if (b.type==="cta"){ s+='<text x="160" y="92" font-size="20" text-anchor="middle" fill="#efecfa" font-family="Fraunces, serif" font-weight="600">Bizzing India</text><rect x="120" y="104" width="80" height="3" fill="#e9a13b"/>'; }
-  else { s+='<text x="160" y="96" font-size="15" text-anchor="middle" fill="#1e1440" font-family="Fraunces, serif" font-weight="600">'+esc((b.vo||"").slice(0,42))+'</text>'; }
-  return s+'</svg>';
-}
-
-function renderShip(){
-  var j=state.job; var outs=Object.keys(PROFILES).filter(function(k){return j.platforms[k]});
-  var html = '<div class="head"><span class="eyebrow">Gate 7 · $0</span><h1>Version out &amp; ship</h1><p class="sub">One library, every cut. Each deliverable is a profile over the same shots — re-cutting costs nothing. Then it goes to Drive, <span class="mono">released.json</span> records which cut is live, and a person uploads it.</p></div>';
-  html += '<div class="outs">'+outs.map(function(k){ var p=PROFILES[k]; var on=!!state.outs[k]; return '<div class="out '+(on?"on":"")+'" data-act="out" data-k="'+k+'"><div class="row" style="justify-content:space-between"><b>'+p.name+'</b><span class="chip '+(on?"acc":"")+'">'+(on?"approved":"approve")+'</span></div><div class="fr '+(p.ar==="16:9"?"r169":p.ar==="9:16"?"r916":"r11")+'">'+p.ar+'</div><div class="d">'+p.where+' · '+p.d+'</div></div>'; }).join("")+'</div>';
-  var okd=outs.filter(function(k){return state.outs[k]});
-  html += '<div class="grid2" style="margin-top:16px"><div class="card"><div class="eyebrow" style="margin-bottom:8px">released.json</div><pre class="env">'+esc(JSON.stringify({ job:j.name, product:j.product, source:j.path==="version"?j.source:null, cuts:okd.map(function(k){return {profile:k, ar:PROFILES[k].ar, secs:+totalSecs(j).toFixed(2)}}), spent:+state.spent.toFixed(2), rendered:state.renderedAt, disclosure:"Composited from generated stills; narration "+(j.narrator==="app"?"from the app":"synthesised")+". No generated motion." },null,1))+'</pre></div>'
-    + '<div class="card stack"><div class="eyebrow">Ship</div>'
-    + '<button class="btn" data-act="drive" '+(state.keys.gdrive&&okd.length&&!state.released?"":"disabled")+'>'+(state.released?"✓ Copied to Drive":"Copy masters to Drive")+'</button>'
-    + (!state.keys.gdrive?'<p class="small muted">Needs GDRIVE_FOLDER_ID — set it on the Keys screen. Masters never go in git.</p>':'')
-    + '<div class="note warn"><b>Publishing is a human action.</b> There is no YouTube or Instagram key in this tool and there will not be one. Descriptions carry the AI disclosure above; child-facing cuts go up Made for Kids, comments off.</div>'
-    + '<div class="small muted">Total spent on this job: <b class="money">'+money(state.spent)+'</b> against a cap of '+money(j.budget)+'.</div>'
-    + '</div></div>';
-  html += '<div class="actions"><span class="small muted">'+okd.length+' of '+outs.length+' cuts approved.</span><span class="spacer"></span><button class="btn primary" data-act="finish" '+(okd.length?"":"disabled")+'>Write released.json &amp; close job</button></div>';
-  return html;
+function deliver(){
+  const j=state.job, outs=Object.keys(WHERE).filter(k=>j.where[k]), okd=outs.filter(k=>j.outs[k]), A=app();
+  const desc = `${j.name}\n\n${j.ideaText||(j.idea!=null?IDEAS[j.kind][j.app][j.idea].line:"")}\n\n${A.name} — ${A.d}\n\nMade with ${j.kind==="story"||j.kind==="inapp"?"the app's own narration and pictures, composited":"generated still pictures and a synthesised narrator, composited"} locally. No generated video.`;
+  return `<div class="head"><span class="eyebrow">Step 8 of 8 · free</span><h1>Get the files.</h1><p class="sub">One video, every format you chose on Start — each is the same shots cut to a different shape, so extra formats cost nothing. Then a person uploads. This tool has no YouTube or Instagram key and never will.</p></div>
+  <div class="outs">${outs.map(k=>{ const w=WHERE[k]; return `<button class="out ${j.outs[k]?"on":""}" data-act="out" data-k="${k}"><div class="row" style="justify-content:space-between"><b>${w.name}</b><span class="chip ${j.outs[k]?"acc":"free"}">${j.outs[k]?"yes":"no"}</span></div><div class="fr ${w.ar==="16:9"?"r169":w.ar==="9:16"?"r916":"r11"}">${w.ar}</div><div class="d">${w.d}${k==="inapp"?" No title card, no link.":""}</div></button>`; }).join("")}</div>
+  <div class="grid2" style="margin-top:18px"><div class="card stack"><span class="eyebrow">Files</span><button class="btn" data-act="drive" ${state.keys.gdrive&&okd.length?"":"disabled"}>${j.drive?"✓ Saved to Drive":"Save to Google Drive"}</button>${!state.keys.gdrive?'<p class="small muted">Add a Drive folder on the key screen to save there. Finished videos never go into the code repository.</p>':''}<div class="small muted">Spent on this video: <b class="money">${money(state.spent)}</b> of ${money(j.budget)}.</div></div>
+  <div class="card stack"><span class="eyebrow">What a person does next</span><div class="checklist"><label><input type="checkbox"> Upload to ${outs.map(k=>WHERE[k].name).join(" and ")}</label><label><input type="checkbox"> Paste the description below (it includes the AI disclosure)</label>${j.kind!=="explainer"&&j.kind!=="promo"?'<label><input type="checkbox"> Set <b>Made for Kids</b> on and turn comments off</label>':'<label><input type="checkbox"> Turn comments off</label>'}<label><input type="checkbox"> Add to the right playlist</label></div>
+    <pre class="env" id="desc">${esc(desc)}</pre><button class="btn sm" data-act="copydesc">Copy description</button></div></div>`;
 }
 
 // ---- events ----
-document.addEventListener("click", function(e){
-  var t=e.target.closest("[data-act]"); if(!t) return;
-  var act=t.dataset.act, j=state.job, i=+t.dataset.i;
+document.addEventListener("click", e => {
+  const t=e.target.closest("[data-act]"); if(!t) return;
+  const act=t.dataset.act, j=state.job, i=+t.dataset.i;
   switch(act){
-    case "screen": if (t.dataset.s==="home" && !keyLooksRight(state.keys.gemkey)) return; state.screen=t.dataset.s; if(state.screen==="home"){ stopPlay(); } break;
-    case "home": stopPlay(); state.screen="home"; break;
+    case "help": state.help=!state.help; break;
+    case "drawer": state.drawer=!state.drawer; break;
     case "togglekey": state.keyShown=!state.keyShown; break;
-    case "checkkey": state.keyChecked=keyLooksRight(state.keys.gemkey); break;
-    case "copyenv": navigator.clipboard && navigator.clipboard.writeText(envFile().replace(maskKey(state.keys.gemkey),state.keys.gemkey)).then(function(){ var c=$("copied"); if(c) c.textContent="Copied — paste into studio/.env.local"; }); return;
-    case "new": newJob(t.dataset.p); break;
-    case "open": var jb=state.jobs.filter(function(x){return x.id===t.dataset.id})[0]; newJob(jb.path); state.job.name=jb.name; var seq=PATHS[jb.path]; for (var k=0;k<seq.indexOf(jb.at);k++){ state.job.approved[seq[k]]=true; } state.screen=jb.at; prime(); if (jb.at==="review"){ ensureBeats(state.job); state.renderedAt=state.renderedAt||now(); } break;
-    case "goto": goto(t.dataset.g); return;
-    case "advance": advance(); return;
-    case "budget": j.budget=+t.dataset.v; j.arch=recommendArch(j); break;
-    case "set": setPath(state,t.dataset.k,t.dataset.v); if(t.dataset.k==="job.narrator"&&j.beats.length){ } j.arch=recommendArch(j); break;
-    case "plat": j.platforms[t.dataset.k]=!j.platforms[t.dataset.k]; break;
-    case "treat": state.treat=i; if (!(i in state.titlePick)) state.titlePick[i]=0; if (i===1){ j.name="Meet the tortoise"; j.narrator="app"; } else if (i===2){ j.name="Ask your family"; } else { j.name="Why we don't run ads"; } break;
-    case "title": state.titlePick[i]=+t.dataset.k; state.treat=i; return;
-    case "load": j.beats[i].load = j.beats[i].load==="fact"?"mood":"fact"; break;
-    case "setload": j.beats[i].load=t.dataset.v; break;
-    case "btype": if (t.tagName==="SELECT") return; j.beats[i].type=t.dataset.v; break;
-    case "role": if (t.tagName==="SELECT") return; j.beats[i].role=t.dataset.v; break;
-    case "mv": var d=+t.dataset.d, n=i+d; if (n<0||n>=j.beats.length) return; var tmp=j.beats[i]; j.beats[i]=j.beats[n]; j.beats[n]=tmp; markChanged(j.beats[i].id); markChanged(j.beats[n].id); break;
-    case "del": var rm=j.beats.splice(i,1)[0]; if (state.sel===rm.id) state.sel=j.beats[0]&&j.beats[0].id; log(state.screen,"Removed beat "+rm.id,0); break;
-    case "add": j.beats.push(beat("new"+(j.beats.length+1),"lesson","fact","open","",3.0,"tts","new")); state.sel="new"+j.beats.length; break;
-    case "sel": state.sel=j.beats[i].id; break;
-    case "rerec": var c=(beatDur(j.beats[i])/60)*RATE.tts_min; j.beats[i].secs=Math.max(1.5, (j.beats[i].vo.split(/\s+/).filter(Boolean).length/2.6)); j.beats[i].trimH=0; j.beats[i].trimT=0; log("cut","Re-recorded cue "+j.beats[i].id+" · "+j.beats[i].secs.toFixed(1)+"s",c); markChanged(j.beats[i].id); break;
+    case "checkkey": state.keyChecked=keyOk(state.keys.gemkey); break;
+    case "keysdone": { if(!keyOk(state.keys.gemkey)) return; const d=loadDraft(); if(d){ state.job=d.job; state.ledger=d.ledger||[]; state.spent=d.spent||0; state.step=d.step; prime(); toast("Picked up where you left off."); } else { state.job=newJob(); state.step=state.sawHow?"start":"how"; } loadIndex(); break; }
+    case "howdone": state.sawHow=true; go("start"); return;
+    case "go": if(t.disabled) return; go(t.dataset.s); return;
+    case "next": next(); return;
+    case "back": back(); return;
+    case "set": { const k=t.dataset.k, v=t.dataset.v; const path=k.split("."); let o=state; for(let n=0;n<path.length-1;n++) o=o[path[n]]; o[path[path.length-1]]=v;
+      if (k==="job.kind"){ if(v==="inapp"){ j.where={youtube:false,shorts:false,reels:false,inapp:true}; j.runtime=60; } else if(!Object.values(j.where).some(Boolean)||j.where.inapp){ j.where={youtube:false,shorts:true,reels:true,inapp:false}; j.runtime=45; } j.idea=null; j.ideaText=""; j.lines=[]; j.sheet=null; }
+      if (k==="job.app"){ j.idea=null; j.lines=[]; j.sheet=null; j.tray=[]; j.story=null; } break; }
+    case "where": { const k=t.dataset.k; j.where[k]=!j.where[k]; const pw=primaryWhere(j); if(pw){ const [lo,hi]=WHERE[pw].len; if(j.runtime<lo||j.runtime>hi) j.runtime=Math.round((lo+hi)/2/5)*5; } break; }
+    case "budget": j.budget=+t.dataset.v; break;
+    case "idea": j.idea=i; j.ideaText=""; j.titlePick=j.titlePick||0; j.title=IDEAS[j.kind][j.app][i].titles[j.titlePick]; j.name=j.title; j.lines=[]; break;
+    case "title": j.idea=i; j.ideaText=""; j.titlePick=+t.dataset.k; j.title=IDEAS[j.kind][j.app][i].titles[j.titlePick]; j.name=j.title; break;
+    case "libapp": state.ui.app=t.dataset.v; state.ui.folder="all"; state.ui.page=0; state.ui.sel=null; if(!["pictures","voice","look"].includes(state.ui.tab)) state.ui.tab="pictures"; loadRepo(state.ui.app); break;
+    case "libkind": state.ui.kind=t.dataset.v; state.ui.page=0; break;
+    case "libfolder": state.ui.folder=t.dataset.v; state.ui.page=0; break;
+    case "libtab": state.ui.tab=t.dataset.v; break;
+    case "libreset": state.ui.q=""; state.ui.kind="all"; state.ui.folder="all"; state.ui.page=0; break;
+    case "libmore": state.ui.page++; break;
+    case "libsel": state.ui.sel=t.dataset.p; break;
+    case "libq": state.ui.app="Bizzing-Videos"; state.ui.tab="pictures"; state.ui.q=t.dataset.v; state.ui.page=0; loadRepo("Bizzing-Videos"); break;
+    case "use": { const p=t.dataset.p, k=inTray(p); if(k>=0){ j.tray.splice(k,1); toast("Removed from your pictures."); } else { const r=(state.lib.rows[state.ui.app]||[]).find(x=>x.id===p); if(r){ j.tray.push({ id:r.id, p:r.p, t:r.t, n:r.n, repo:state.ui.app }); j.lines=[]; j.sheet=null; toast("Added. "+j.tray.length+" picture"+(j.tray.length>1?"s":"")+" picked."); } } break; }
+    case "untray": { const rm=j.tray.splice(i,1)[0]; j.lines=[]; j.sheet=null; toast("Removed "+rm.p.split("/").pop()+".", ()=>{ j.tray.splice(i,0,rm); render(); }); break; }
+    case "story": { const s=state.lib.index.stories.find(x=>x.id===t.dataset.id); j.story = (j.story&&j.story.id===s.id) ? null : s; j.lines=[]; if(j.story){ j.name=j.story.title; toast("Story picked: "+s.title); } break; }
+    case "addline": j.lines.push({ id:"l"+Date.now(), type:"lesson", text:"", pic:null, secs:2, voice:"narrator", exact:false, role:"open", trimH:0, trimT:0 }); j.sheet=null; break;
+    case "del": { const rm=j.lines.splice(i,1)[0]; j.sheet=null; if(state.sel===rm.id) state.sel=j.lines[0]&&j.lines[0].id; toast("Removed line "+(i+1)+".", ()=>{ j.lines.splice(i,0,rm); render(); }); break; }
+    case "mv": { const d=+t.dataset.d, n=i+d; if(n<0||n>=j.lines.length) return; const tmp=j.lines[i]; j.lines[i]=j.lines[n]; j.lines[n]=tmp; markChanged(j.lines[i].id); markChanged(j.lines[n].id); break; }
+    case "pick": state.picker=i; break;
+    case "pickclose": state.picker=null; break;
+    case "pickset": { const v=t.dataset.v; j.lines[i].pic = (v==="app"||v==="new") ? v : +v; j.sheet=null; markChanged(j.lines[i].id); state.picker=null; break; }
+    case "sel": state.sel=j.lines[i].id; break;
+    case "seek": { let acc=0; for(let n=0;n<i;n++) acc+=lineDur(j.lines[n]); state.t=acc+0.01; stopPlay(); break; }
+    case "rerec": { const c=(lineDur(j.lines[i])/60)*RATE.narrator; j.lines[i].secs=wordsToSecs(j.lines[i].text); j.lines[i].trimH=0; j.lines[i].trimT=0; log("listen","Recorded line "+(i+1)+" again · "+j.lines[i].secs.toFixed(1)+"s",c); markChanged(j.lines[i].id); toast("Recorded again — "+j.lines[i].secs.toFixed(1)+"s."); break; }
+    case "trim": { const l=j.lines[i]; if(lineDur(l)<=1) return; if(t.dataset.w==="h") l.trimH+=0.5; else l.trimT+=0.5; markChanged(l.id); break; }
+    case "untrim": j.lines[i].trimH=0; j.lines[i].trimT=0; break;
+    case "role": j.lines[i].role=t.dataset.v; break;
     case "play": togglePlay(); return;
-    case "flagit": state.sheet[i].ok=false; state.sheet[i].why="Flagged by you."; break;
-    case "okit": state.sheet[i].ok=true; state.sheet[i].note="kept — overruled"; log("sheet","Overruled flag on "+state.sheet[i].id,0); break;
-    case "redraw": state.sheet[i].ok=true; state.sheet[i].note="redrawn · "+money(RATE.img_fast*1.2); state.sheet[i].art=Object.assign({},state.sheet[i].art,{shape:state.sheet[i].id==="thumb-b"?"list":"lake"}); log("sheet","Redrew "+state.sheet[i].id,RATE.img_fast*1.2); break;
-    case "bsel": state.batchSel[t.dataset.id]=t.checked; break;
-    case "addnote": if(!state.noteDraft.trim()) return; var sh=state.noteShot||j.beats[0].id; state.notes.unshift({shot:sh,text:state.noteDraft.trim(),t:now()}); markChanged(sh); state.noteDraft=""; break;
-    case "rerender": var n2=Object.keys(state.changed).filter(function(k){return state.changed[k]}).length; state.changed={}; state.renderedAt=now(); state.notes.forEach(function(x){x.done=true}); log("review","Re-rendered "+n2+" shot"+(n2>1?"s":"")+" · local, $0",0); break;
-    case "out": state.outs[t.dataset.k]=!state.outs[t.dataset.k]; break;
-    case "drive": state.released=true; log("ship","Copied masters to Drive",0); break;
-    case "finish": log("ship","Wrote released.json · "+Object.keys(state.outs).filter(function(k){return state.outs[k]&&j.platforms[k]}).join(", "),0); j.approved.ship=true; var jb2=state.jobs.filter(function(x){return x.name===j.name})[0]; if(jb2) jb2.at="ship"; stopPlay(); state.screen="home"; state.job=null; break;
-    case "cue": return;
-    case "vo": return;
+    case "flagit": j.sheet[i].ok=false; j.sheet[i].why="You flagged this. Draw it again, or keep it."; break;
+    case "okit": j.sheet[i].ok=true; j.sheet[i].note="kept — your call"; log("check","Kept "+j.sheet[i].id+" despite the flag",0); break;
+    case "redraw": j.sheet[i].ok=true; j.sheet[i].note="drawn again · "+money(RATE.draw*RATE.redo); log("check","Drew "+j.sheet[i].id+" again",RATE.draw*RATE.redo); toast("Drawn again."); break;
+    case "notehere": state.noteOpen=true; stopPlay(); break;
+    case "notecancel": state.noteOpen=false; state.noteDraft=""; break;
+    case "addnote": { if(!(state.noteDraft||"").trim()) return; const cur=lineAt(j,state.t); const l=j.lines[cur]; j.notes.unshift({ shot:String(cur).padStart(2,"0"), text:state.noteDraft.trim(), t:now(), id:l.id }); markChanged(l.id); state.noteDraft=""; state.noteOpen=false; toast("Note saved. Re-render when you're done noting."); break; }
+    case "rerender": { const n=Object.keys(j.changed).filter(k=>j.changed[k]).length; j.changed={}; j.renderedAt=now(); j.notes.forEach(x=>x.done=true); log("watch","Re-rendered "+n+" shot"+(n>1?"s":"")+" · local, $0",0); toast("Re-rendered "+n+" shot"+(n>1?"s":"")+"."); break; }
+    case "out": j.outs[t.dataset.k]=!j.outs[t.dataset.k]; break;
+    case "drive": j.drive=true; log("deliver","Saved masters to Drive",0); toast("Saved to Drive."); break;
+    case "copydesc": navigator.clipboard&&navigator.clipboard.writeText($("desc").textContent).then(()=>toast("Description copied.")); return;
+    case "undo": if(state.undo){ const u=state.undo; state.undo=null; u(); const tt=$("toast"); if(tt) tt.remove(); } return;
+    case "exact": case "text": case "cue": return;
   }
-  render();
+  render(); saveDraft();
 });
-function markChanged(id){ if (state.renderedAt) state.changed[id]=true; }
-
-document.addEventListener("input", function(e){
-  var t=e.target; var j=state.job;
-  if (t.dataset.bind){ var v=t.type==="number"?+t.value:t.value; setPath(state,t.dataset.bind,v);
-    if (t.dataset.bind==="job.budget"||t.dataset.bind==="job.runtime"){ j.arch=recommendArch(j); $("side").innerHTML=renderSide(); $("rail").innerHTML=renderRail(); if(state.screen==="brief"){ var r=document.querySelector(".reco"); if(r){ var lad=archLadder(j); r.innerHTML=lad.map(function(x){ var on=x.k===j.arch; return '<span class="'+(on?"on":"")+'"><span class="a">'+money(x.cost)+'</span></span><span class="'+(on?"on":"")+'">'+esc(x.name)+(on?" ← recommended":"")+(x.cost>j.budget?' <span class="muted small">over</span>':'')+'</span>'; }).join(""); } } }
-    if (t.dataset.bind==="keys.gemkey"){ state.keyChecked=null; $("topchips").innerHTML=''; var eo=$("envOut"); if(eo) eo.textContent=envFile(); var b=document.querySelector('[data-act="screen"][data-s="home"]'); if(b) b.disabled=!keyLooksRight(state.keys.gemkey); }
-    if (t.dataset.bind==="keys.gdrive"){ var eo2=$("envOut"); if(eo2) eo2.textContent=envFile(); }
-    return;
-  }
-  if (t.dataset.act==="vo"){ j.beats[+t.dataset.i].vo=t.value; markChanged(j.beats[+t.dataset.i].id); var tr=t.closest("tr"); if(tr){ var cell=tr.querySelector("td.money"); if(cell) cell.textContent=beatCost(j.beats[+t.dataset.i],j)>0?money(beatCost(j.beats[+t.dataset.i],j)):"—"; } $("side").innerHTML=renderSide(); }
+function markChanged(id){ const j=state.job; if(j.renderedAt) j.changed[id]=true; }
+document.addEventListener("input", e => {
+  const t=e.target, j=state.job;
+  if (t.dataset.bind){ const v=t.type==="number"?+t.value:t.value; const path=t.dataset.bind.split("."); let o=state; for(let n=0;n<path.length-1;n++) o=o[path[n]]; o[path[path.length-1]]=v;
+    if (t.dataset.bind==="keys.gemkey"){ state.keyChecked=null; $("dock").innerHTML=dock(); $("spend").innerHTML=`<span class="chip ${keyOk(state.keys.gemkey)?"ok":"no"}"><i class="dot"></i>${keyOk(state.keys.gemkey)?"Key set":"No key"}</span>`; return; }
+    if (t.dataset.bind==="job.ideaText"){ if(v.trim()){ j.idea=null; j.name=v.trim().slice(0,60); } $("dock").innerHTML=dock(); saveDraft(); return; }
+    if (t.dataset.bind==="ui.q"||t.dataset.bind==="ui.sq"){ state.ui.page=0; clearTimeout(input._t); input._t=setTimeout(()=>{ const q=t.id; render(); const el=$(q); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length);} },160); return; }
+    if (t.dataset.bind==="job.budget"||t.dataset.bind==="job.runtime"||t.dataset.bind==="job.name"){ $("spend").innerHTML=spendPill(); $("dock").innerHTML=dock(); const pl=document.querySelector(".plan .big"); if(pl) pl.textContent=money(plan(j).total); $("proj").innerHTML=`<b>${esc(j.name||"New video")}</b> · ${esc(app().name)} · ${esc(KINDS[j.kind].name)}`; saveDraft(); return; }
+    if (t.dataset.bind==="noteDraft") return;
+    saveDraft(); return; }
+  if (t.dataset.act==="text"){ const l=j.lines[+t.dataset.i]; l.text=t.value; l.secs=wordsToSecs(t.value); markChanged(l.id); const row=t.closest(".line"); if(row){ const s=row.querySelector(".secs"); if(s) s.textContent=lineDur(l).toFixed(1)+"s"; } $("dock").innerHTML=dock(); saveDraft(); }
 });
-document.addEventListener("change", function(e){
-  var t=e.target; var j=state.job; if(!t.dataset.act) return; var i=+t.dataset.i;
-  if (t.dataset.act==="btype"){ j.beats[i].type=t.value; render(); }
-  if (t.dataset.act==="role"){ j.beats[i].role=t.value; render(); }
-  if (t.dataset.act==="cue"){ var seg=TORTOISE_SEGS.filter(function(s){return s[0]===t.value})[0]; var b=j.beats[i]; b.id=seg[0]; b.secs=seg[1]; b.plate=seg[2]; b.trimH=0; b.trimT=0; markChanged(b.id); render(); }
-  if (t.dataset.act==="bsel"){ state.batchSel[t.dataset.id]=t.checked; render(); }
+document.addEventListener("change", e => {
+  const t=e.target, j=state.job; if(!t.dataset.act) return; const i=+t.dataset.i;
+  if (t.dataset.act==="exact"){ j.lines[i].exact=t.checked; render(); }
+  if (t.dataset.act==="cue"){ j.lines[i].cue=t.value; markChanged(j.lines[i].id); render(); }
+  saveDraft();
 });
+document.addEventListener("dragstart", e => { const t=e.target.closest(".bt"); if(!t) return; state.drag=+t.dataset.di; e.dataTransfer.effectAllowed="move"; });
+document.addEventListener("dragover", e => { const t=e.target.closest(".bt"); if(!t) return; e.preventDefault(); t.classList.add("over"); });
+document.addEventListener("dragleave", e => { const t=e.target.closest(".bt"); if(t) t.classList.remove("over"); });
+document.addEventListener("drop", e => { const t=e.target.closest(".bt"); if(!t||state.drag==null) return; e.preventDefault(); const j=state.job, from=state.drag, to=+t.dataset.di; state.drag=null; if(from===to) return; const b=j.lines.splice(from,1)[0]; j.lines.splice(to,0,b); markChanged(b.id); render(); saveDraft(); });
 
-// drag to reorder beats (mouse); touch uses the ◀ ▶ buttons
-document.addEventListener("dragstart", function(e){ var t=e.target.closest(".bt"); if(!t) return; state.drag=+t.dataset.di; e.dataTransfer.effectAllowed="move"; });
-document.addEventListener("dragover", function(e){ var t=e.target.closest(".bt"); if(!t) return; e.preventDefault(); t.classList.add("over"); });
-document.addEventListener("dragleave", function(e){ var t=e.target.closest(".bt"); if(t) t.classList.remove("over"); });
-document.addEventListener("drop", function(e){ var t=e.target.closest(".bt"); if(!t||state.drag==null) return; e.preventDefault(); var j=state.job, from=state.drag, to=+t.dataset.di; if(from===to) return; var b=j.beats.splice(from,1)[0]; j.beats.splice(to,0,b); markChanged(b.id); state.drag=null; render(); });
-
-// transport
-function togglePlay(){ if (state.playing) stopPlay(); else { state.playing=true; state._last=performance.now(); tick(); } render(); }
+// ---- transport ----
+function togglePlay(){ if(state.playing) stopPlay(); else { const j=state.job; if(state.t>=totalSecs(j)-0.05) state.t=0; state.playing=true; state._last=performance.now(); tick(); } render(); }
 function stopPlay(){ state.playing=false; if(state._raf) cancelAnimationFrame(state._raf); state._raf=null; }
 function tick(){
-  if (!state.playing) return;
-  var n=performance.now(); state.t += (n-state._last)/1000; state._last=n;
-  var tot=state.job?totalSecs(state.job):0;
-  if (state.t>=tot){ state.t=tot; stopPlay(); render(); return; }
-  var ph=$("ph"); if(ph) ph.style.left="calc(88px + (100% - 102px) * "+(state.t/tot)+")";
-  var tc=document.querySelector(".transport .tc"); if(tc) tc.textContent=mmss(state.t)+" / "+mmss(tot);
-  if (state.screen==="review"){ var sh=document.querySelector(".stage .shot"); if(sh) sh.textContent="shot "+shotAt(state.job,state.t)+" · "+mmss(state.t); var st=document.querySelector(".stage svg"); if(st){ var w=document.createElement("div"); w.innerHTML=stageSvg(state.job); st.replaceWith(w.firstChild); } }
+  if(!state.playing) return; const n=performance.now(); state.t+=(n-state._last)/1000; state._last=n; const j=state.job, tot=totalSecs(j);
+  if(state.t>=tot){ state.t=tot; stopPlay(); render(); return; }
+  const ph=$("ph"); if(ph) ph.style.left="calc(100px + (100% - 114px) * "+(state.t/tot)+")";
+  const tc=document.querySelector(".transport .tc"); if(tc) tc.textContent=mmss(state.t)+" / "+mmss(tot);
+  if(state.step==="watch"){ const cur=lineAt(j,state.t); if(tick._cur!==cur){ tick._cur=cur; render(); return; } const sh=document.querySelector(".screen .shot"); if(sh) sh.textContent="shot "+String(cur).padStart(2,"0")+" · "+mmss(state.t); }
   state._raf=requestAnimationFrame(tick);
 }
-document.addEventListener("keydown", function(e){
-  var tag=(e.target.tagName||"").toLowerCase(); var typing = tag==="input"||tag==="textarea"||tag==="select";
-  if ((e.metaKey||e.ctrlKey) && e.key==="Enter"){ e.preventDefault(); if (state.screen==="keys"){ if(keyLooksRight(state.keys.gemkey)){ state.screen="home"; render(); } } else if (state.job){ var btn=document.querySelector('.actions .btn.primary'); if(btn&&!btn.disabled) btn.click(); } return; }
-  if (typing) return;
-  var j=state.job; if(!j) return;
-  if (state.screen!=="cut" && state.screen!=="review") return;
-  var tot=totalSecs(j);
-  if (e.key===" "){ e.preventDefault(); togglePlay(); return; }
-  if (e.key==="j"||e.key==="J"){ state.t=Math.max(0,state.t-5); render(); return; }
-  if (e.key==="k"||e.key==="K"){ stopPlay(); render(); return; }
-  if (e.key==="l"||e.key==="L"){ if(!state.playing){ state.t=Math.min(tot,state.t+5); render(); } return; }
-  if (state.screen!=="cut") return;
-  var idx=j.beats.findIndex(function(b){return b.id===state.sel});
-  if (e.key==="ArrowLeft"){ state.sel=j.beats[Math.max(0,idx-1)].id; render(); }
-  if (e.key==="ArrowRight"){ state.sel=j.beats[Math.min(j.beats.length-1,idx+1)].id; render(); }
-  if (e.key==="i"||e.key==="I"){ var b=j.beats[idx]; if(b&&beatDur(b)>1){ b.trimH+=0.5; markChanged(b.id); render(); } }
-  if (e.key==="o"||e.key==="O"){ var b2=j.beats[idx]; if(b2&&beatDur(b2)>1){ b2.trimT+=0.5; markChanged(b2.id); render(); } }
-  if (e.key==="Backspace"||e.key==="Delete"){ if(idx>=0){ var rm=j.beats.splice(idx,1)[0]; state.sel=j.beats[0]&&j.beats[0].id; log("cut","Removed beat "+rm.id,0); render(); } }
+document.addEventListener("keydown", e => {
+  const tag=(e.target.tagName||"").toLowerCase(), typing=["input","textarea","select"].includes(tag);
+  if(e.key==="Escape"){ state.picker=null; state.help=false; state.drawer=false; render(); return; }
+  if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){ e.preventDefault(); const b=document.querySelector(".dock .btn.primary"); if(b&&!b.disabled) b.click(); return; }
+  if(typing||!state.job) return;
+  if(state.step!=="listen"&&state.step!=="watch") return;
+  const j=state.job, tot=totalSecs(j);
+  if(e.key===" "){ e.preventDefault(); togglePlay(); return; }
+  if(e.key==="j"||e.key==="J"){ state.t=Math.max(0,state.t-5); render(); return; }
+  if(e.key==="k"||e.key==="K"){ stopPlay(); render(); return; }
+  if(e.key==="l"||e.key==="L"){ if(!state.playing){ state.t=Math.min(tot,state.t+5); render(); } return; }
+  if(state.step!=="listen") return;
+  const idx=j.lines.findIndex(l=>l.id===state.sel);
+  if(e.key==="ArrowLeft"){ state.sel=j.lines[Math.max(0,idx-1)].id; render(); }
+  if(e.key==="ArrowRight"){ state.sel=j.lines[Math.min(j.lines.length-1,idx+1)].id; render(); }
 });
-window.addEventListener("resize", function(){ if(state.screen==="cut") drawWave(); });
+window.addEventListener("resize", () => { if(state.step==="listen") drawWave(); });
 
+// ---- boot ----
 render();
 </script>

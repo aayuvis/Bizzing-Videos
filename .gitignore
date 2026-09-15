@@ -26,3 +26,6 @@ build/
 # committing them means every geometry tweak shows up as ten meaningless diffs.
 films/*/shot-*.html
 films/*/sprites.json
+
+# studio library — build output derived from the apps' own art (node studio/build-library.cjs)
+studio/lib/
