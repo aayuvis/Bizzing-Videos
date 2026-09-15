@@ -460,7 +460,7 @@ const IDEAS = {
 
 // ---- state ----
 const state = {
-  step:"keys", keys:{ gemkey:"", gdrive:"", remember:true }, keyShown:false, keyChecked:null, sawHow:false, remembered:false,
+  step:"keys", keys:{ gemkey:"", gdrive:"", remember:true }, keyShown:false, keyChecked:null, sawHow:false, remembered:false, preview:false,
   lib:{ index:null, rows:{}, loading:{}, err:null },
   ui:{ app:"bizzingindia.com", kind:"all", folder:"all", q:"", page:0, sel:null, tab:"pictures", sq:"" },
   job:null, ledger:[], spent:0,
@@ -500,8 +500,8 @@ function clearDraft(){ try{ localStorage.removeItem("bizzing-studio-draft"); }ca
    exists it holds the key itself and this screen goes away for everyone. */
 function rememberKey(){ try{ if(state.keys.remember){ localStorage.setItem("bizzing-studio-key", state.keys.gemkey); state.remembered=true; } else { localStorage.removeItem("bizzing-studio-key"); state.remembered=false; } if(state.keys.gdrive) localStorage.setItem("bizzing-studio-gdrive", state.keys.gdrive); }catch(e){} }
 function forgetKey(){ try{ localStorage.removeItem("bizzing-studio-key"); }catch(e){} state.remembered=false; state.keys.gemkey=""; state.keyChecked=null; }
-function recallKey(){ try{ const k=localStorage.getItem("bizzing-studio-key")||""; if(keyOk(k)){ state.keys.gemkey=k; state.remembered=true; } state.keys.gdrive=localStorage.getItem("bizzing-studio-gdrive")||""; state.sawHow=localStorage.getItem("bizzing-studio-sawhow")==="1"; }catch(e){} }
-function enter(){ if(!keyOk(state.keys.gemkey)) return; rememberKey(); const d=loadDraft(); if(d){ state.job=d.job; state.ledger=d.ledger||[]; state.spent=d.spent||0; state.step=d.step; prime(); } else { state.job=newJob(); state.step=state.sawHow?"start":"how"; } loadIndex(); }
+function recallKey(){ try{ state.preview=localStorage.getItem("bizzing-studio-preview")==="1"; const k=localStorage.getItem("bizzing-studio-key")||""; if(keyOk(k)){ state.keys.gemkey=k; state.remembered=true; } state.keys.gdrive=localStorage.getItem("bizzing-studio-gdrive")||""; state.sawHow=localStorage.getItem("bizzing-studio-sawhow")==="1"; }catch(e){} }
+function enter(preview){ if(preview){ state.preview=true; try{ localStorage.setItem("bizzing-studio-preview","1"); }catch(e){} } else { if(!keyOk(state.keys.gemkey)) return; state.preview=false; try{ localStorage.removeItem("bizzing-studio-preview"); }catch(e){} rememberKey(); } const d=loadDraft(); if(d){ state.job=d.job; state.ledger=d.ledger||[]; state.spent=d.spent||0; state.step=d.step; prime(); } else { state.job=newJob(); state.step=state.sawHow?"start":"how"; } loadIndex(); }
 
 // ---- the library ----
 async function loadIndex(){
@@ -655,7 +655,7 @@ function finish(){
 function render(){
   const j=state.job;
   $("proj").innerHTML = j ? `<b>${esc(j.name||"New video")}</b> · ${esc(app().name)} · ${esc(KINDS[j.kind].name)}` : "";
-  $("spend").innerHTML = (j ? spendPill() : "") + `<button class="chip ${keyOk(state.keys.gemkey)?"ok":"no"}" data-act="keyscreen" title="${state.remembered?"Remembered on this device":"The Google key"}" style="cursor:pointer"><i class="dot"></i>${keyOk(state.keys.gemkey)?(state.remembered?"Key · remembered":"Key set"):"No key"}</button>`;
+  $("spend").innerHTML = (j ? spendPill() : "") + `<button class="chip ${keyOk(state.keys.gemkey)?"ok":"no"}" data-act="keyscreen" title="${state.remembered?"Remembered on this device":"The Google key"}" style="cursor:pointer"><i class="dot"></i>${keyOk(state.keys.gemkey)?(state.remembered?"Key · remembered":"Key set"):(state.preview?"No key · looking around":"No key")}</button>`;
   $("steps").innerHTML = renderSteps();
   const R = { keys, how, start, idea, pictures, script, listen, check, watch, deliver };
   $("stage").innerHTML = `<div class="wrap${["keys","how","idea"].includes(state.step)?" narrow":""}">${R[state.step]()}</div>` + (state.drawer?drawer():"") + (state.help?helpModal():"") + (state.picker!=null?"":"");
@@ -670,7 +670,7 @@ function renderSteps(){
   return STEPS.map((s,i)=>{ const st=state.job.done[s.id]&&i!==cur?"done":(i===cur?"live":""); const reach = i<=cur || state.job.done[STEPS[i-1]?STEPS[i-1].id:""]; return `<button class="step ${st}" data-act="go" data-s="${s.id}" ${reach?"":"disabled"}><span class="n">${st==="done"?"✓":i+1}</span>${s.n}</button>${i<STEPS.length-1?'<span class="arrow">›</span>':''}`; }).join("");
 }
 function dock(){
-  if (state.step==="keys") return `<div class="in"><span class="why">${keyOk(state.keys.gemkey)?(state.remembered?"Remembered on this device.":"Key looks right. Nothing is sent anywhere from this page."):"Paste the Google key to continue. If you don't have one, ask whoever set the studio up."}</span><button class="btn primary" data-act="keysdone" ${keyOk(state.keys.gemkey)?"":"disabled"}>${state.remembered?"Continue":"Save on this device & continue"}</button></div>`;
+  if (state.step==="keys") return `<div class="in"><span class="why">${keyOk(state.keys.gemkey)?(state.remembered?"Remembered on this device.":"Key looks right. Nothing is sent anywhere from this page."):"Paste the Google key, or look around first — every screen works without one; only making a real video needs it."}</span><button class="btn" data-act="preview">Look around without a key</button><button class="btn primary" data-act="keysdone" ${keyOk(state.keys.gemkey)?"":"disabled"}>${state.remembered?"Continue":"Save on this device & continue"}</button></div>`;
   if (state.step==="how") return `<div class="in"><span class="why">Eight steps. You approve each one before the next costs anything.</span><button class="btn primary" data-act="howdone">Start a video</button></div>`;
   const c=can(state.step), i=stepIdx(state.step), last=i===STEPS.length-1;
   return `<div class="in">${i>0?'<button class="btn" data-act="back">← Back</button>':''}<span class="why">${c.ok?esc(c.why):'<b>'+esc(c.why)+'</b>'}</span>${gateCost(state.step)>0?`<span class="chip ${c.ok?"warn":"free"}">this step: ${money(gateCost(state.step))}</span>`:''}<button class="btn primary" data-act="next" ${c.ok?"":"disabled"}>${last?"Finish":"Next: "+STEPS[i+1].n} →</button></div>`;
@@ -869,6 +869,7 @@ document.addEventListener("click", e => {
     case "keysdone": { if(!keyOk(state.keys.gemkey)) return; const had=!!loadDraft(); enter(); if(had) toast("Picked up where you left off."); else if(state.keys.remember) toast("Key remembered on this device — you won't be asked again here."); break; }
     case "howdone": state.sawHow=true; try{ localStorage.setItem("bizzing-studio-sawhow","1"); }catch(e){} go("start"); return;
     case "forgetkey": forgetKey(); toast("Forgotten on this device."); break;
+    case "preview": enter(true); toast("Looking around. Nothing is made or spent without a key."); break;
     case "remember": state.keys.remember=t.checked; return;
     case "go": if(t.disabled) return; go(t.dataset.s); return;
     case "next": next(); return;
@@ -973,6 +974,6 @@ window.addEventListener("resize", () => { if(state.step==="listen") drawWave(); 
 
 // ---- boot: a device that remembers the key never sees the key screen ----
 recallKey();
-if (keyOk(state.keys.gemkey)) enter();
+if (keyOk(state.keys.gemkey)) enter(); else if (state.preview) enter(true);
 render();
 </script>
