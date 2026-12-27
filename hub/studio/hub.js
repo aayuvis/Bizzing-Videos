@@ -1,7 +1,7 @@
 /* The screens: Plan, Videos, Results, Set up. */
 "use strict";
 const DAY = 864e5, PLACES = [["yt", "YouTube"], ["fb", "Facebook"], ["ig", "Instagram"]];
-let P = null, videos = [], busy = "", sure = false, view = "all", tab = "plan", choose = null, asked = null;
+let P = null, videos = [], busy = "", sure = false, view = "all", tab = "plan", picked = "", choose = null, asked = null;
 const subject = (k) => P.subjects[k] ?? P.subjects.film;
 
 /* ---------- where each video is ---------- */
@@ -207,9 +207,9 @@ async function results() {
 function ready(x) { const m = keep.json("edits")[x.id] ?? {}; return { desc: "", caption: "", tags: [], kind: "short", kids: true, ai: true, pick: "plan", to: x.kind === "film" ? ["yt", "fb"] : ["yt", "fb", "ig"], ...x, ...m }; }
 async function loadVideos() { const own = videos.filter((v) => v.own), was = new Map(videos.map((v) => [v.id, v])); videos = [...(await loadList()).map((x) => { const o = was.get(x.id); return { ...ready(x), ...(o && o.sha256 === x.sha256 ? { blob: o.blob, src: o.src, coverBlob: o.coverBlob, open: o.open } : {}) }; }), ...own]; }
 function show(t) { tab = t; for (const s of ["plan", "videos", "results", "setup"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); paint(); if (t === "results") results(); scrollTo(0, 0); }
-document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => show(b.dataset.tab); });
+document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => { picked = b.dataset.tab; if (P) show(picked); }; });
 $("time").value = keep.get("time") || "16:00"; $("time").onchange = () => { keep.set("time", $("time").value); paint(); }; $("from").onchange = paint;
 $("ask").onclick = () => { const t = $("idea").value.trim(); if (!t) return say("Write what the video should be about."); copy(request($("isub").value, t, ""), "Copied. Paste it into the Bizzing Videos chat."); };
 $("add").onclick = () => { const f = $("file").files[0], t = $("nt").value.trim(); if (!f || !t) return say("Choose a file and give it a title."); videos.push({ ...ready({ id: "own-" + Date.now(), title: t, desc: $("nd").value, subject: $("ns").value, ai: false }), own: true, blob: f, size: f.size, src: URL.createObjectURL(f) }); $("file").value = $("nt").value = $("nd").value = ""; paint(); say("Added to the list."); };
-fetch("plan.json").then((r) => r.json()).then((p) => { P = p; for (const id of ["isub", "ns"]) $(id).append(...Object.entries(p.subjects).map(([k, s]) => el("option", { value: k, textContent: s.name }))); show(clientId() || appId() ? "plan" : "setup"); return loadVideos().then(paint, (e) => say(e.message)); }).catch(() => say("The plan didn’t load. Reload the page."));
+fetch("plan.json").then((r) => r.json()).then((p) => { P = p; for (const id of ["isub", "ns"]) $(id).append(...Object.entries(p.subjects).map(([k, s]) => el("option", { value: k, textContent: s.name }))); show(picked || (clientId() || appId() ? "plan" : "setup")); return loadVideos().then(paint, (e) => say(e.message)); }).catch(() => say("The plan didn’t load. Reload the page."));
 if (clientId()) gsi().catch(() => {});   // ready before the tap, so the browser lets Google's window open
