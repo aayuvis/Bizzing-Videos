@@ -101,7 +101,7 @@ def effects(f, N):
         x = x[:N - i]; b[i:i + len(x), 0] += x * (1 - max(0, pan)); b[i:i + len(x), 1] += x * (1 + min(0, pan))
     for s in f.shots:
         t0 = s["t0"]
-        if s["n"] and s.get("turn") == "curtain": put("swish", t0 - .62, .30)
+        if s["n"] and s.get("turn") == "curtain": put("swish", t0 - .62, .12)
         for x in s["items"]:
             a = t0 + x.get("at", 0); k = x["k"]
             if k == "letters":

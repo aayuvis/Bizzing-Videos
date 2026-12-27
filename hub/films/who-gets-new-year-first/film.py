@@ -17,4 +17,4 @@ shot("People went to bed", "fale", "in", [page("DEC 2011", "Thu 29", .23, .25, w
 shot("So if one New Year", "atoll", "in+", [air("confetti", n=150), title("Party|number 1", .5, .17, at="party in Samoa", px=.075)])
 shot("Then take a short flight", "hills", "hold", [isles(), tag("Samoa", .27, .255, at=0, px=.07), tag("American Samoa", .73, .56, at=0, px=.055), dict(cut("plane", .27, .405, .06, enter="none", flip=True, floor=False), to=(.80, .435), over=1.6)])
 shot("and do it all over again", "fireworks", "in", [air("confetti", n=170), title("Party|number 2!", .5, .30, px=.09)], dim=.15)
-FILM = film("who-gets-new-year-first", "Who gets New Year first?", S, 59.4, "isles.mp3", last="Happy|New Year!")
+FILM = film("who-gets-new-year-first", "Who gets New Year first?", S, 61.0, "isles.mp3", last="Happy|New Year!")
