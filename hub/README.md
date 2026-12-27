@@ -21,10 +21,11 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 3. **Show the user the script and a sheet of stills** before the full render, unless they said to go ahead.
 4. **Record the voice**, then time it: `python3 engine/words.py voice.mp3 script.txt words.json`. The film's cues are phrases the narrator says, so nothing carries a typed time.
 5. **Draw** what's missing with `engine/draw.py`, paper-theatre style, one style line for the whole film. Reuse pictures from other films first: `art="../origins-of-the-bee/art"`.
-6. **Write `film.py`** (copy the nearest one) and run `engine/make.py FOLDER check`, then `still`, then `film`. Look at a still from every shot.
-7. **Write `card.json`** (title, YouTube description, words for parents, tags) and run `python3 engine/pack.py FOLDER`.
-8. That puts the video on the Studio page. Tell the user it's ready to save and send.
-9. **Tidy up, at the start of every chat.** For each video that still has `parts` in `list.json` on `hub-videos`, look for it in the owner's Drive. If Drive has it, run `pack.py --clear ID BYTES` with the size Drive shows. It refuses if the size is different.
+6. **Shorts from a big film cost nothing to record or draw.** `engine/cut.py` re-cuts the narration, `art=` reuses the pictures. Cut only in silence, open on the hook, and give each Short one story of its own.
+7. **Write `film.py`** (copy the nearest one) and run `engine/make.py FOLDER check`, then `still`, then `film`. Look at a still from every shot.
+8. **Write `card.json`** (title, YouTube description, words for parents, tags) and run `python3 engine/pack.py FOLDER`.
+9. That puts the video on the Studio page. Tell the user it's ready to save and send.
+10. **Tidy up, at the start of every chat.** For each video that still has `parts` in `list.json` on `hub-videos`, look for it in the owner's Drive. If Drive has it, run `pack.py --clear ID BYTES` with the size Drive shows. It refuses if the size is different.
 
 **Never put pieces, covers or working files in Drive.** The chat's own Drive connection takes only about 7 MB a file, which is why the page does the saving.
 
