@@ -9,6 +9,10 @@ This repo serves every Bizzing property. Today that is
 rules apply to [Bizzing Bee](https://github.com/aayuvis/Bizzing-Bee) when it starts a
 channel.
 
+**Looking for the daily marketing videos?** They have their own folder and guide:
+[hub/README.md](hub/README.md). It holds the Bizzing Hub Studio page, which sends finished
+videos from Google Drive to YouTube, Facebook and Instagram.
+
 ## Read these two things first
 
 - **[docs/02 — the production brief](docs/02-production-brief.md).** Written to be read

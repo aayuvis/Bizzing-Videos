@@ -1,0 +1,2 @@
+import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)("playwright"); import { readFileSync } from "node:fs";
+const b = await chromium.launch(), p = await b.newPage(); for (const n of [192, 512]) { await p.setViewportSize({ width: n, height: n }); await p.setContent(`<body style="margin:0;background:#342b70">${readFileSync(new URL("../bee.svg", import.meta.url), "utf8").replace("<svg", `<svg width=${n} height=${n}`)}`); await p.screenshot({ path: new URL(`../icon-${n}.png`, import.meta.url).pathname }); } await b.close();

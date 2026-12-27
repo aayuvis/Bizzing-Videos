@@ -23,6 +23,15 @@ Inherited from Bizzing Bee and Bizzing India, and it holds here:
 - **Batch and ship.** Group related edits into one commit with a clear message.
 - **Keep reasoning tight.**
 
+## Two kinds of film live here
+
+- **Story films** (`films/`, `pipeline/`): everything below applies.
+- **Bizzing Hub marketing videos** (`hub/`): one a day across Bee, English, Maths, Geography,
+  India and Money, for YouTube, Facebook and Instagram. Read [hub/README.md](hub/README.md)
+  first. They may use words, pictures and a narrator made for the channel, which rule 1 below
+  forbids for story films. Rule 2 (no generated video), the editorial rules and the key rules
+  hold for both.
+
 ## Hard rules
 
 ### The two that decide everything
@@ -98,7 +107,9 @@ Binding: [docs/01 §3](docs/01-look-and-feel.md), plus Bizzing India's own
 - **Disclose AI generation** in the description, and describe the method that was actually
   used. Synthetic-media disclosure applies, and on a children's channel so does ordinary
   honesty.
-- **Publishing is a human action.** Nothing in this repo uploads to YouTube.
+- **Publishing is a human action.** Nothing here posts on its own except as the owner set it up:
+  the Bizzing Hub page (`hub/studio/`) sends only after the owner taps twice, and the Instagram
+  helper copies only what the owner already scheduled on Facebook.
 
 ### The voices
 

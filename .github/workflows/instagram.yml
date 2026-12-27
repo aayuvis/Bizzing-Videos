@@ -1,0 +1,19 @@
+# The Instagram helper: once an hour, copies a video that has just gone out on the Facebook Page to Instagram.
+# Off until the repository has a secret called META_TOKEN. Steps: hub/instagram/README.md
+name: Instagram helper
+on:
+  schedule: [{ cron: "23 * * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: instagram-helper, cancel-in-progress: false }
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: hub/instagram, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node hub/instagram/mirror.mjs
+        env: { META_TOKEN: "${{ secrets.META_TOKEN }}" }

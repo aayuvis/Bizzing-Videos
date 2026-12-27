@@ -29,3 +29,6 @@ films/*/sprites.json
 
 # studio library — build output derived from the apps' own art (node studio/build-library.cjs)
 studio/lib/
+
+# Bizzing Hub: rendered films, depth maps and cut-outs are remade by hub/engine/make.py
+hub/films/*/build/
