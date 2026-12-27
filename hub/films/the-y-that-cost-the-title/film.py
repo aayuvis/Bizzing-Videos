@@ -10,7 +10,7 @@ S = []
 def shot(cue, set, move="in", items=(), **k): S.append(dict(cue=cue, set=set, move=move, items=list(items), **k))
 TOP = dict(crop=(0, 0, 1, .97))
 
-shot("The seventeenth of June", "museum", "in+", [title("One letter|decided it.", at=.15, px=.082), tag("Washington, D.C., 17 June 1925", .5, .335, at=1.3), air()])
+shot("The seventeenth of June", "museum", "in+", [title("One letter|decided it.", at=-1, px=.082), tag("Washington, D.C., 17 June 1925", .5, .335, at=1.3), air()])
 shot("One by one", "museum", "in", [dict(k="row", imgs=["girls#0", "boys#0", "girls#3"], x0=.25, x1=.75, y=.655, h=.205, gap=.0, enter="none", leave={0: .5, 1: .9, 2: 1.2}), dict(k="row", imgs=["girls#1", "girls#2", "boys#1", "girls#4"], x0=.13, x1=.87, y=.715, h=.25, gap=.0, enter="none", leave={3: .3, 0: .7, 2: 1.0, 1: 1.35})])
 shot("Until two eleven-year-olds", "museum", "in", [beam(.5, .71, r=.36, dark=.35), cut("edna", .28, .70, .34, enter="pop"), cut("frank", .73, .70, .36, enter="pop", at=.25), tag("Edna Stover", .27, .295, px=.044, at="Edna Stover"), tag("Trenton, New Jersey", .27, .340, px=.034, face=GOLD, at="Trenton"), tag("Frank Neuhauser", .735, .295, px=.044, at="Frank Neuhauser"), tag("Louisville, Kentucky", .735, .340, px=.034, face=GOLD, at="Louisville, Kentucky")])
 shot("The word is gladiolus", "hills", "in", [drop("GLADIOLUS", at="gladiolus", px=.12, y=.32, gap=.06), cut("glad", .5, .73, .36, enter="pop", at=.9)], quiet=True)

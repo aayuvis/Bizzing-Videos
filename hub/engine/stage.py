@@ -174,7 +174,7 @@ class Film:
         nxt = self.shots[n + 1] if n + 1 < len(self.shots) else None
         if n and turn == "curtain" and dt < .55: a = self.curtain(a, dt + .55)
         elif nxt and nxt.get("turn") == "curtain" and nxt["t0"] - t < .55: a = self.curtain(a, .55 - (nxt["t0"] - t))
-        if t < .8: a = (a * io(t / .8)).astype(np.uint8)
+        if t < .8 and not self.tall: a = (a * io(t / .8)).astype(np.uint8)
         if self.end - t < 1.0: a = (a * io((self.end - t) / 1.0)).astype(np.uint8)
         return a
     def curtain(self, a, x):
