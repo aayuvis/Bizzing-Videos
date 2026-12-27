@@ -272,7 +272,8 @@ class Film:
             t0 = each[i] if each else i * x.get("gap", .09); face, bk = x.get("face", CREAM), x.get("back", PLUM); r = rng("L", *key, i); self.hang(c, path, adv, px, X + adv / 2, Y, t - t0, r.uniform(-1, 1), x.get("gold") and t > x["gold"] and GOLD or face, bk, now, g, i, wrong=x.get("wrong"), w=w, x=x, tt=t if each else t + x.get("at", 0), fall=x.get("exit") == "fall" and x.get("out") is not None and (t if each else t + x.get("at", 0)) - x["out"] - i * .06); X += adv + gap
     def hang(self, c, path, adv, px, X, Y, t, seed, face, bk, now, g, i, wrong=None, w="", x=None, tt=0, _sub=False, fall=None):
         if t < -.42: return
-        H, u = self.H, self.u; q = clamp((t + .42) / .5); dy = -(1 - back(q, 1.1)) * (Y + px); sw = 7 * seed * math.exp(-1.6 * max(0, t)) * math.cos(5.2 * max(0, t)) + 1.1 * math.sin(now * 1.25 + seed * 3); pull = -g ** 2 * H * 1.2; L = Y + px * 1.2
+        L = Y + px * 1.2; idle = min(1.1, math.degrees(.010 * px / L) / (.8 * (px / 260) ** .3)) if self.tall else 1.1    # long strings, small letters: a word must still read as one word
+        H, u = self.H, self.u; q = clamp((t + .42) / .5); dy = -(1 - back(q, 1.1)) * (Y + px); sw = 7 * idle / 1.1 * seed * math.exp(-1.6 * max(0, t)) * math.cos(5.2 * max(0, t)) + idle * math.sin(now * 1.25 + seed * 3); pull = -g ** 2 * H * 1.2
         if wrong and i == wrong[0] and not _sub:
             wa, ra = x["wrong_at"], x.get("right_at")
             ff = font("fraunces-800", px); p2, a2 = self.glyphs(wrong[1], ff)[0]

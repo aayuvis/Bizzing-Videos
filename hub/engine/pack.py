@@ -10,6 +10,10 @@ import hashlib, json, os, re, shutil, subprocess as sp, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); PIECE = 26 * 256 * 1024
 folder = os.path.abspath(sys.argv[1]); card = json.load(open(os.path.join(folder, "card.json"))); name = os.path.basename(folder); out = os.path.join(folder, "build", "drive")
 src = os.path.join(folder, "build", name + ".mp4"); bad = []
+if os.path.getsize(src) > 230e6:      # a long film: a lighter copy that YouTube will shrink again anyway
+    lite = os.path.join(folder, "build", name + ".upload.mp4")
+    if not os.path.exists(lite) or os.path.getmtime(lite) < os.path.getmtime(src): sp.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", lite + ".part.mp4"], check=True); os.replace(lite + ".part.mp4", lite)
+    src = lite
 i = json.loads(sp.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", src], capture_output=True, text=True, check=True).stdout); v = next(s for s in i["streams"] if s["codec_type"] == "video"); a = next(s for s in i["streams"] if s["codec_type"] == "audio"); sec = float(i["format"]["duration"]); size = os.path.getsize(src); head = open(src, "rb").read(4096)
 if not re.fullmatch(r"[a-z0-9-]+", name): bad.append("the folder name may use only small letters, numbers and dashes")
 if v["codec_name"] != "h264" or v["pix_fmt"] != "yuv420p": bad.append("the picture must be H.264, 4:2:0")

@@ -43,7 +43,7 @@ def draw(name, s, spec, out, base):
     for p in d.get("candidates", [{}])[0].get("content", {}).get("parts", []):
         if "inlineData" in p and not p.get("thought"):
             ext = "png" if "png" in p["inlineData"]["mimeType"] else "jpg"
-            for x in ("png", "jpg"):
+            for x in ("webp", "png", "jpg"):
                 q = os.path.join(out, f"{name}.{x}")
                 if os.path.exists(q): os.remove(q)
             f = os.path.join(out, f"{name}.{ext}"); open(f, "wb").write(base64.b64decode(p["inlineData"]["data"])); return f
@@ -52,7 +52,7 @@ def draw(name, s, spec, out, base):
 if __name__ == "__main__":
     src, out, only = sys.argv[1], sys.argv[2], sys.argv[3:]
     spec = json.load(open(src)); base = os.path.dirname(os.path.abspath(src)); os.makedirs(out, exist_ok=True)
-    have = lambda n: any(os.path.exists(os.path.join(out, f"{n}.{x}")) for x in ("png", "jpg"))
+    have = lambda n: any(os.path.exists(os.path.join(out, f"{n}.{x}")) for x in ("webp", "png", "jpg"))
     todo = [n for n in spec["slots"] if (n in only if only else not have(n))]
     bad = 0
     with cf.ThreadPoolExecutor(int(os.environ.get("JOBS", 8))) as ex:

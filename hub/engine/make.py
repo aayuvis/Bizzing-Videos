@@ -15,7 +15,7 @@ _f = None
 
 def film(folder):
     global _f
-    if _f is None: import stage; _f = stage.Film(folder)
+    if _f is None or _f.dir != os.path.abspath(folder): import stage; _f = stage.Film(folder)
     return _f
 
 def check(f):
