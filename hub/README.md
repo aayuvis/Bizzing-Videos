@@ -54,5 +54,6 @@ A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of t
 | `instagram/` | the hourly helper that copies Facebook videos to Instagram. Tests: `node --test instagram/mirror.test.mjs` |
 | `engine/` | `stage.py` draws, `make.py` renders and mixes, `captions.py` adds spoken words, `draw.py` and `music.py` call the picture and music models, `cut.py` makes a Short from a longer film's voice, `pack.py` checks a finished video, hands it to the page, and clears it from git afterwards |
 | `films/` | one folder per video |
+| `brand/` | the YouTube banner and channel picture. `python3 brand/brand.py` rebuilds both |
 
 Set-up for a new computer: `pip install -r engine/requirements.txt`, ffmpeg, and a Depth Anything V2 small ONNX file at `~/.cache/bizzing/depth.onnx`.

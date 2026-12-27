@@ -1,0 +1,38 @@
+{
+ "style": "STYLE: a hand-cut layered paper diorama, a miniature paper theatre lit from within: many flat layers of thick textured cotton paper with real gaps between them, crisp scissor-cut edges, soft true shadows cast by each layer on the one behind, warm light glowing between the layers. Palette: deep indigo, plum, warm honey gold, paper cream, small accents of coral. Rich, cinematic, premium picture-book craft, strong foreground, middle and background layers. Period-accurate American detail. The camera is INSIDE the diorama: the paper layers run off all four edges of the picture. No outer box, no frame, no border, no margin. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page, poster and banner is blank paper. Any people are natural in proportion, dignified, simple cut-paper figures with simple kind faces, never faceless, never caricatured.",
+ "sprite_style": "STYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. Palette: indigo, plum, honey gold, cream, coral. No text or letters. ONLY the subject itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, and no green anywhere on the subject.",
+ "slots": {
+  "banner-a": {
+   "p": "A very wide wall of honeycomb cut from layered deep indigo paper, seen exactly straight on, small regular hexagon cells running off all four edges. The whole middle half of the picture is calm: plain dark empty cells, no lights and no objects there. At mid-height on the far LEFT edge, a tight cluster of three neighbouring cells glows warm honey gold from inside, and each holds one small paper object: an open book with blank pages; a gold medal on a coral ribbon with a blank face; a wooden abacus with coral, gold and cream beads. At mid-height on the far RIGHT edge, a matching cluster of three neighbouring cells glows the same way, and each holds one small paper object: a small globe on a stand with simple plain cream land shapes, no borders and no lines; a peacock with its tail open in indigo, teal and gold; a neat stack of blank gold coins. Both clusters sit exactly halfway between the top and the bottom of the picture and are no taller than a quarter of its height. A few other small cells high up and low down glow very faintly. Nothing else.",
+   "ar": "16:9",
+   "size": "4K",
+   "ref": [
+    "../films/origins-of-the-bee/art/comb.webp"
+   ]
+  },
+  "banner-b": {
+   "p": "A very wide wall of honeycomb cut from layered deep indigo paper, seen exactly straight on, small regular hexagon cells running off all four edges. The whole middle half of the picture is calm: plain dark empty cells, no lights and no objects there. At mid-height on the far LEFT edge, a tight cluster of three neighbouring cells glows warm honey gold from inside, and each holds one small paper object: an open book with blank pages; a gold medal on a coral ribbon with a blank face; a wooden abacus with coral, gold and cream beads. At mid-height on the far RIGHT edge, a matching cluster of three neighbouring cells glows the same way, and each holds one small paper object: a small globe on a stand with simple plain cream land shapes, no borders and no lines; a peacock with its tail open in indigo, teal and gold; a neat stack of blank gold coins. Both clusters sit exactly halfway between the top and the bottom of the picture and are no taller than a quarter of its height. A few other small cells high up and low down glow very faintly. Nothing else. The clusters are larger and closer to the left and right edges, the objects clear and simple enough to read at a small size.",
+   "ar": "16:9",
+   "size": "4K"
+  },
+  "wall": {
+   "p": "Redraw this same honeycomb wall with every glowing cell and every object gone. Only dark, empty, evenly sized indigo and plum paper cells from edge to edge, the same size as the dark ones in the reference, regular and unbroken, with a very soft warm honey glow on the paper rims in the middle of the picture, fading to deep indigo at the corners. No lit cells, no objects.",
+   "ar": "16:9",
+   "size": "4K",
+   "ref": [
+    "art/cells.webp"
+   ]
+  },
+  "cell-a": {
+   "p": "One single large regular hexagon honeycomb cell seen exactly straight on, centred, filling most of the picture: a thick ring of layered deep indigo, plum, coral and cream paper around a smooth, plain, glowing honey gold back wall. The glow is brightest in the middle. Around it only the edges of neighbouring dark indigo cells. The cell is completely empty: no bee, no insect, no object.",
+   "ar": "1:1"
+  },
+  "cell-b": {
+   "p": "One single large regular hexagon honeycomb cell seen exactly straight on, centred, filling most of the picture: a thick ring of layered deep indigo, plum, coral and cream paper around a smooth, plain, glowing honey gold back wall. The glow is even and pale, like light through cream paper. Around it only the edges of neighbouring dark indigo cells. The cell is completely empty: no bee, no insect, no object.",
+   "ar": "1:1",
+   "ref": [
+    "../films/origins-of-the-bee/art/comb.webp"
+   ]
+  }
+ }
+}
