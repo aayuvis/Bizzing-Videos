@@ -1,8 +1,8 @@
 /* YouTube and Google Drive. They are two separate sign-ins on purpose: a channel can have its own identity, and that identity has no Drive. */
 "use strict";
-const G = "https://www.googleapis.com/", SCOPE = { yt: [G + "auth/youtube", G + "auth/yt-analytics.readonly"], drive: [G + "auth/drive.readonly", G + "auth/drive.file"] };
+const G = "https://www.googleapis.com/", SCOPE = { yt: [G + "auth/youtube", G + "auth/yt-analytics.readonly"], drive: [G + "auth/drive.file"] };
 const FOLDER = "Bizzing Hub videos", MARK = "bizz-";
-const token = { yt: "", drive: "" }; let channel = null, lists = {}, tube = [], folder = null;
+const token = { yt: "", drive: "" }; let channel = null, lists = {}, tube = [], folder = null, saved = {};
 
 const PLAIN = {
   quotaExceeded: "YouTube’s daily limit for this tool is reached. Come back tomorrow and tap Send again.", rateLimitExceeded: "Google asked us to slow down. Wait a minute and try again.", RATE_LIMIT_EXCEEDED: "Google asked us to slow down. Wait a minute and try again.",
@@ -33,7 +33,7 @@ async function signIn(who, change) {
     client_id: id, scope: SCOPE[who].join(" "), include_granted_scopes: false,
     error_callback: (e) => no(new Error(e.type === "popup_failed_to_open" ? "Your browser blocked Google’s window. Allow pop-ups for this page, then try again." : "Google’s window was closed before you finished. Try again.")),
     callback: (r) => { if (r.error) return no(new Error(r.error === "access_denied" ? "Google said no. Check that your email is on the Test users list." : "Google said: " + r.error)); if (!SCOPE[who].every((s) => (r.scope ?? "").split(" ").includes(s))) return no(new Error(PLAIN.insufficientPermissions)); token[who] = r.access_token; ok(); },
-  }).requestAccessToken({ prompt: change ? "select_account" : "" }));
+  }).requestAccessToken({ prompt: change ? "select_account" : "", ...(who === "drive" && !change && keep.get("drive-home") ? { login_hint: keep.get("drive-home") } : {}) }));
 }
 
 /* ---------- YouTube ---------- */
@@ -83,29 +83,36 @@ async function toYouTube(v, s, blob, at, onPct) {
   return { id: r.id, notes };
 }
 
-/* ---------- Drive: the folder is the inbox. Claude puts NAME.json, NAME.jpg and NAME.mp4 (or .mp4.001, .002 for big ones) in it. ---------- */
+/* ---------- Storage. A new video waits in git, in the branch below, until this page has saved it to Drive as one file.
+   Claude then deletes it from git. Titles, words and covers stay in git; Drive holds only finished videos. ---------- */
+const GIT = "https://raw.githubusercontent.com/aayuvis/Bizzing-Videos/hub-videos/", MP4 = "video/mp4";
 const drive = async (path, q) => JSON.parse((await gcall("drive", "GET", G + "drive/v3/" + path + "?" + new URLSearchParams(q))).responseText);
+async function gitFile(name) { let r; try { r = await fetch(GIT + name); } catch { throw new Error("The connection dropped. Check your internet and try again."); } if (!r.ok) throw Object.assign(new Error("That file isn’t in git any more. Reload the page."), { status: r.status }); return r.blob(); }
 async function driveFile(id) { let r; try { r = await fetch(G + "drive/v3/files/" + encodeURIComponent(id) + "?alt=media", { headers: { Authorization: "Bearer " + token.drive } }); } catch { throw googleProblem("drive", { status: 0, text: "" }); } if (!r.ok) throw googleProblem("drive", { status: r.status, text: await r.text() }); return r.blob(); }
+async function loadList() { try { return JSON.parse(await (await gitFile("list.json?" + Date.now())).text()); } catch (e) { if (e.status === 404) return []; throw e; } }
+/** Whose Drive this is, so a video can never land in the wrong account. */
+const whoseDrive = async () => (await drive("about", { fields: "user(emailAddress)" })).user.emailAddress;
+/** This page can see only the files it saved itself, never the rest of the Drive. */
 async function loadDrive() {
-  const f = (await drive("files", { q: `name = '${FOLDER}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`, fields: "files(id)", orderBy: "createdTime" })).files ?? []; if (!f.length) { folder = null; return []; }
-  folder = f[0].id; const all = []; let t = ""; do { const r = await drive("files", { q: `'${folder}' in parents and trashed = false`, fields: "nextPageToken,files(id,name,size,createdTime)", pageSize: "1000", ...(t ? { pageToken: t } : {}) }); all.push(...r.files); t = r.nextPageToken; } while (t);
-  const cards = all.filter((x) => /^[a-z0-9-]+\.json$/.test(x.name)).sort((a, b) => b.createdTime.localeCompare(a.createdTime)).filter((x, i, l) => l.findIndex((y) => y.name === x.name) === i);
-  return (await Promise.all(cards.map(async (c) => {
-    const id = c.name.slice(0, -5); let j; try { j = JSON.parse(await (await driveFile(c.id)).text()); } catch { return null; }
-    const newest = (n) => all.filter((x) => x.name === n).sort((a, b) => b.createdTime.localeCompare(a.createdTime))[0], names = j.parts > 1 ? Array.from({ length: j.parts }, (_, i) => `${id}.mp4.${String(i + 1).padStart(3, "0")}`) : [id + ".mp4"], files = names.map(newest), whole = newest(id + ".mp4");
-    const src = whole && +whole.size === j.size ? [whole] : files; return { ...j, id, made: c.createdTime, files: src.filter(Boolean), ready: src.every(Boolean) && src.reduce((n, x) => n + +x.size, 0) === j.size, whole: src.length === 1, cover: newest(id + ".jpg")?.id };
-  }))).filter(Boolean);
+  saved = {}; folder = (await drive("files", { q: `name = '${FOLDER}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`, fields: "files(id)", orderBy: "createdTime" })).files?.[0]?.id ?? null;
+  let t = ""; do { const r = await drive("files", { q: `mimeType = '${MP4}' and trashed = false`, fields: "nextPageToken,files(id,size,sha256Checksum,appProperties)", pageSize: "1000", ...(t ? { pageToken: t } : {}) }); for (const x of r.files ?? []) if (x.appProperties?.hub) saved[x.appProperties.hub] = x; t = r.nextPageToken; } while (t);
 }
-/** The whole film, put back together. Kept for this visit, so watching it and sending it is one download. */
+const right = (x, v) => (!v.size || +x.size === v.size) && (!v.sha256 || !x.sha256Checksum || x.sha256Checksum === v.sha256);
+const inDrive = (v) => (token.drive && saved[v.id] && right(saved[v.id], v) ? saved[v.id] : null), can = (v) => !!(v.blob || inDrive(v) || v.parts?.length);
+/** The whole video, kept for this visit, so saving it, watching it and sending it is one download. */
 async function film(v, onPct = () => {}) {
-  if (v.blob) return v.blob; if (!v.ready) throw new Error("This video is still being saved to Drive. Tap Refresh in a minute.");
-  const got = new Array(v.files.length); let next = 0, done = 0;
-  await Promise.all(Array.from({ length: Math.min(4, v.files.length) }, async () => { while (next < v.files.length) { const i = next++; got[i] = await driveFile(v.files[i].id); onPct(++done / v.files.length * 100); } }));
-  const b = new Blob(got, { type: "video/mp4" }); if (v.size && b.size !== v.size) throw new Error("The video didn’t arrive whole from Drive. Try again."); return (v.blob = b);
+  if (v.blob) return v.blob; if (!can(v)) throw new Error("This video isn’t in this Drive, and it’s no longer in git.");
+  const d = inDrive(v), from = d ? [() => driveFile(d.id)] : v.parts.map((n) => () => gitFile(n)), got = []; let next = 0, done = 0;
+  await Promise.all(Array.from({ length: Math.min(3, from.length) }, async () => { while (next < from.length) { const i = next++; got[i] = await from[i](); onPct(++done / from.length * 100); } }));
+  const b = new Blob(got, { type: MP4 }); if (v.size && b.size !== v.size) throw new Error("The video didn’t arrive whole. Try again."); return (v.blob = b);
 }
-/** Big films reach Drive in pieces. This saves them back as one normal video. */
-async function saveWhole(v, onPct) {
-  const b = await film(v, (p) => onPct(p / 2)), go = async (parents) => (await gcall("drive", "POST", G + "upload/drive/v3/files?uploadType=resumable", { headers: { "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": String(b.size) }, body: JSON.stringify({ name: v.id + ".mp4", ...(parents ? { parents } : {}) }) })).getResponseHeader("Location");
-  let to, home = false; try { to = await go([folder]); } catch (e) { if (![403, 404].includes(e.status)) throw e; to = await go(null); home = true; }
-  await inPieces("drive", to, b, "video/mp4", (p) => onPct(50 + p / 2)); if (!home) v.whole = true; return home;
+/** Saves the finished video to Drive as one normal file, then checks Google has every byte. */
+async function saveToDrive(v, onPct) {
+  if (inDrive(v)) return; const b = await film(v, (p) => onPct(p / 2)), post = (path, body, more = {}) => gcall("drive", "POST", G + path, { headers: { "Content-Type": "application/json; charset=UTF-8", ...more }, body: JSON.stringify(body) });
+  folder ??= JSON.parse((await post("drive/v3/files?fields=id", { name: FOLDER, mimeType: "application/vnd.google-apps.folder" })).responseText).id;
+  const name = v.title.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() + ".mp4";
+  const to = (await post("upload/drive/v3/files?uploadType=resumable&fields=id,size,sha256Checksum", { name, parents: [folder], appProperties: { hub: v.id } }, { "X-Upload-Content-Type": MP4, "X-Upload-Content-Length": String(b.size) })).getResponseHeader("Location");
+  if (!to || !new URL(to).hostname.endsWith(".googleapis.com")) throw new Error("Google Drive didn’t say where to send the file. Try again.");
+  const r = await inPieces("drive", to, b, MP4, (p) => onPct(50 + p / 2)); if (!right(r, v.size ? v : { size: b.size })) { await gcall("drive", "DELETE", G + "drive/v3/files/" + r.id).catch(() => {}); throw new Error("Drive didn’t get the whole video, so the bad copy was removed. Tap Save again."); }
+  saved[v.id] = r;
 }

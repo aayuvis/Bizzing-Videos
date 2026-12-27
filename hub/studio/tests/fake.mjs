@@ -6,31 +6,40 @@ export const CARDS = [
   { id: "gladiolus", subject: "bee", kind: "short", title: "The Y that cost the title", desc: "One letter.", caption: "One letter.", tags: ["spelling"], sec: 58, parts: 1 },
   { id: "greenland", subject: "geography", kind: "short", title: "Why the map makes Greenland huge", desc: "Maps.", caption: "Maps.", tags: ["maps"], sec: 41, parts: 1 },
 ];
-const Q = 256 * 1024, sizeOf = (c) => (c.parts > 1 ? Q * 40 * (c.parts - 1) + 777 : 9000);
+const Q = 256 * 1024;
+import { createHash } from "node:crypto"; const sha = (b) => createHash("sha256").update(b).digest("hex");
 export async function fake(page, o = {}) {
-  const log = { yt: [], ytBytes: [], fb: [], fbBytes: [], lists: [], items: [], shelves: [], thumbs: [], saved: [], strangers: [] }, cards = o.cards ?? CARDS, files = [], body = {}; let session = null, slip = o.slip ?? 0;
-  for (const c of cards) { const size = sizeOf(c), add = (name, b) => { const id = "f" + files.length; files.push({ id, name, size: String(b.length), createdTime: "2026-12-27T00:00:00Z" }); body[id] = b; }; add(c.id + ".json", Buffer.from(JSON.stringify({ ...c, size, kids: true, ai: true }))); add(c.id + ".jpg", Buffer.from("/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAA//EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AN//Z", "base64")); for (let i = 0; i < c.parts; i++) add(c.id + ".mp4" + (c.parts > 1 ? "." + String(i + 1).padStart(3, "0") : ""), Buffer.alloc(c.parts > 1 ? (i < c.parts - 1 ? Q * 40 : 777) : size, 65 + i)); }
-  if (o.lose) files.splice(files.findIndex((f) => f.name === o.lose), 1);
-  page.on("request", (r) => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url()) && !/^https:\/\/(accounts\.google\.com|[a-z]+\.googleapis\.com|graph(-video)?\.facebook\.com|www\.facebook\.com)\//.test(r.url())) log.strangers.push(r.url()); });
+  const log = { yt: [], ytBytes: [], fb: [], fbBytes: [], lists: [], items: [], shelves: [], thumbs: [], made: [], saved: [], savedBytes: [], removed: [], strangers: [] }, cards = o.cards ?? CARDS, git = {}, disk = {}; let session = null, slip = o.slip ?? 0;
+  const list = cards.map((c) => {
+    const parts = Array.from({ length: c.parts }, (_, i) => Buffer.alloc(c.parts > 1 ? (i < c.parts - 1 ? Q * 40 : 777) : 9000, 65 + i)), whole = Buffer.concat(parts), names = parts.map((_, i) => `${c.id}-1.${i + 1}`); git[c.id + ".jpg"] = Buffer.from("/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAA//EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AN//Z", "base64"); if (!o.cleared) parts.forEach((b, i) => { git[names[i]] = b; });
+    if (o.inDrive) disk["d-" + c.id] = { id: "d-" + c.id, size: String(whole.length), sha256Checksum: sha(whole), appProperties: { hub: c.id }, b: whole };
+    return { ...c, cover: c.id + ".jpg", kids: true, ai: true, size: whole.length, sha256: sha(whole), parts: o.cleared ? [] : names };
+  });
+  git["list.json"] = Buffer.from(JSON.stringify(list)); if (o.lose) delete git[o.lose];
+  await page.context().route("https://raw.githubusercontent.com/**", (r) => { const n = new URL(r.request().url()).pathname.split("/hub-videos/")[1]; return git[n] ? r.fulfill({ body: git[n], contentType: n.endsWith(".jpg") ? "image/jpeg" : "application/octet-stream", headers: cors }) : r.fulfill({ status: 404, body: "", headers: cors }); });
+  page.on("request", (r) => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url()) && !/^https:\/\/(accounts\.google\.com|[a-z]+\.googleapis\.com|graph(-video)?\.facebook\.com|www\.facebook\.com|raw\.githubusercontent\.com)\//.test(r.url())) log.strangers.push(r.url()); });
   await page.context().route("https://accounts.google.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:()=>setTimeout(()=>c.callback({access_token:/drive/.test(c.scope)?"D":"Y",scope:${o.scope ? JSON.stringify(o.scope) : "c.scope"}}),5)})}}}` }));
   await page.context().route("https://*.googleapis.com/**", async (r) => {
     const q = r.request(), u = new URL(q.url()), p = u.pathname, json = (b, status = 200, headers = {}) => r.fulfill({ status, json: b, headers: { ...cors, ...headers } }), post = q.method() === "POST";
     if (q.method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
     if (p.includes("/drive/")) {
       if (q.headers().authorization !== "Bearer D") return json({ error: { message: "wrong sign-in for Drive" } }, 403);
-      if (post) { log.saved.push(q.postDataJSON()); if (o.noFolderWrites && q.postDataJSON().parents) return json({ error: { message: "x", errors: [{ reason: "notFound" }] } }, 404); session = "drive"; return json({}, 200, { Location: "https://www.googleapis.com/upload/drive/v3/files?upload_id=1" }); }
+      if (p.endsWith("/about")) return json({ user: { emailAddress: o.who?.shift() ?? "you@example.com" } });
+      if (q.method() === "DELETE") { log.removed.push(p); return r.fulfill({ status: 204, headers: cors }); }
+      if (post && p.includes("/upload/")) { log.saved.push(q.postDataJSON()); session = "drive"; return json({}, 200, { Location: "https://www.googleapis.com/upload/drive/v3/files?upload_id=1" }); }
+      if (post) { log.made.push(q.postDataJSON()); return json({ id: "FOLDER" }); }
       if (q.method() === "PUT") return chunk();
-      const m = p.match(/files\/(\w+)$/); if (m) return r.fulfill({ body: body[m[1]], headers: cors });
-      return json(/mimeType/.test(u.searchParams.get("q")) ? { files: o.noFolder ? [] : [{ id: "FOLDER" }] } : { files });
+      const m = p.match(/files\/([\w-]+)$/); if (m) return r.fulfill({ body: disk[m[1]].b, headers: cors });
+      return json(/folder/.test(u.searchParams.get("q")) ? { files: o.inDrive ? [{ id: "FOLDER" }] : [] } : { files: Object.values(disk).map(({ b, ...x }) => x) });
     }
     if (q.headers().authorization !== "Bearer Y") return json({ error: { message: "wrong sign-in for YouTube" } }, 403);
     async function chunk() {
-      const b = q.postDataBuffer(), [, a, z, all] = q.headers()["content-range"].match(/bytes (?:(\d+)-(\d+)|\*)\/(\d+)/), list = session === "drive" ? (log.savedBytes ??= []) : log.ytBytes;
+      const b = q.postDataBuffer(), [, a, z, all] = q.headers()["content-range"].match(/bytes (?:(\d+)-(\d+)|\*)\/(\d+)/), list = session === "drive" ? log.savedBytes : log.ytBytes;
       if (a === undefined) return r.fulfill({ status: 308, headers: { ...cors, Range: list.at(-1)?.length ? "bytes=0-" + (list.at(-1).length - 1) : "" } });
       if (slip > 0 && +a > 0) { slip--; return r.abort("connectionreset"); }
       if (+a === 0) list.push(b); else { if (list.at(-1).length !== +a) return json({ error: { message: "wrong place" } }, 400); list[list.length - 1] = Buffer.concat([list.at(-1), b]); }
       if (+z + 1 < +all) return r.fulfill({ status: 308, headers: { ...cors, Range: "bytes=0-" + z } });
-      return json(session === "drive" ? { id: "whole" } : { id: "yt" + log.yt.length, status: log.yt.at(-1).status });
+      return json(session === "drive" ? { id: "new" + log.saved.length, size: String(list.at(-1).length), sha256Checksum: o.badCopy ? "0" : sha(list.at(-1)) } : { id: "yt" + log.yt.length, status: log.yt.at(-1).status });
     }
     if (p.endsWith("/thumbnails/set")) { log.thumbs.push(u.searchParams.get("videoId")); return json({}); }
     if (p.includes("/upload/youtube")) { if (q.method() === "PUT") return chunk(); if (o.quota) return json({ error: { code: 403, message: "x", errors: [{ reason: "quotaExceeded" }] } }, 403); log.yt.push(q.postDataJSON()); session = "yt"; return json({}, 200, { Location: "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=1" }); }

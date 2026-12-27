@@ -1,14 +1,16 @@
 # Bizzing Hub: one video a day
 
-Marketing videos for the six Bizzing apps, made in a Claude chat, kept in Google Drive, and sent to YouTube, Facebook and Instagram from one page.
+Marketing videos for the six Bizzing apps, made in a Claude chat, and sent to YouTube, Facebook and Instagram from one page. Google Drive keeps the finished videos, one file each, and nothing else.
 
 | Step | Who | Where |
 |---|---|---|
 | 1. Ask for a video | You | Copy a request from the page's **Plan** tab and paste it into the chat |
 | 2. Script, pictures, sound, film | Claude | this folder |
-| 3. Save it | Claude | the Drive folder **Bizzing Hub videos** |
-| 4. Send it | You | the page: one tap, then one tap to confirm |
-| 5. Go live | YouTube, Facebook, the Instagram helper | on the day, by themselves |
+| 3. Hand it over | Claude | the branch `hub-videos`, where the page finds it |
+| 4. Save it | You | the page: one tap puts each video in your Drive as one file |
+| 5. Send it | You | the page: one tap, then one tap to confirm |
+| 6. Tidy up | Claude | deletes the video from git once Drive has it |
+| 7. Go live | YouTube, Facebook, the Instagram helper | on the day, by themselves |
 
 Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thursday Geography, Friday India, Saturday Money, Sunday a big film. Subjects, playlists, links and ideas live in [`studio/plan.json`](studio/plan.json).
 
@@ -21,7 +23,12 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 5. **Draw** what's missing with `engine/draw.py`, paper-theatre style, one style line for the whole film. Reuse pictures from other films first: `art="../origins-of-the-bee/art"`.
 6. **Write `film.py`** (copy the nearest one) and run `engine/make.py FOLDER check`, then `still`, then `film`. Look at a still from every shot.
 7. **Write `card.json`** (title, YouTube description, words for parents, tags) and run `python3 engine/pack.py FOLDER`.
-8. **Save to Drive** every file in `build/drive/`, `.json` last, so the page never shows a half-saved video. The upload tool takes the `sha256:...:path` that `pack.py` prints.
+8. That puts the video on the Studio page. Tell the user it's ready to save and send.
+9. **Tidy up, at the start of every chat.** For each video that still has `parts` in `list.json` on `hub-videos`, look for it in the owner's Drive. If Drive has it, run `pack.py --clear ID BYTES` with the size Drive shows. It refuses if the size is different.
+
+**Never put pieces, covers or working files in Drive.** The chat's own Drive connection takes only about 7 MB a file, which is why the page does the saving.
+
+**Which Drive:** the owner's own Gmail, never a work account. The page asks once, shows the address, and refuses any other account. Don't write the address in this repository: it is public.
 
 A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of the height: each app covers the bottom with its buttons.
 
@@ -34,7 +41,7 @@ A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of t
 - **No bait**: no "smash that like button", no countdowns, no prizes.
 - **Facebook and Instagram words are for parents.** Both sites are for people aged 13 and over.
 - **Keys never go in this repository or in the chat.** The drawing key is in `~/.config/bizzing/env`. The Instagram helper's key is a GitHub secret.
-- **A finished film never goes in git.** Drive keeps it.
+- **Git is only the way in for a finished video.** It waits on `hub-videos`, one commit with no history, until Drive has it. Never commit one to any other branch. GitHub clears the leftovers of a deleted commit in its own time.
 
 ## What's here
 
@@ -42,7 +49,7 @@ A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of t
 |---|---|
 | `studio/` | the page: Plan, Videos, Results, Set up. No server; sign-ins live in memory only. Tests: `node --test studio/tests/studio.test.mjs` |
 | `instagram/` | the hourly helper that copies Facebook videos to Instagram. Tests: `node --test instagram/mirror.test.mjs` |
-| `engine/` | `stage.py` draws, `make.py` renders and mixes, `captions.py` adds spoken words, `draw.py` and `music.py` call the picture and music models, `cut.py` makes a Short from a longer film's voice, `pack.py` packs for Drive |
+| `engine/` | `stage.py` draws, `make.py` renders and mixes, `captions.py` adds spoken words, `draw.py` and `music.py` call the picture and music models, `cut.py` makes a Short from a longer film's voice, `pack.py` checks a finished video, hands it to the page, and clears it from git afterwards |
 | `films/` | one folder per video |
 
 Set-up for a new computer: `pip install -r engine/requirements.txt`, ffmpeg, and a Depth Anything V2 small ONNX file at `~/.cache/bizzing/depth.onnx`.

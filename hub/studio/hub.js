@@ -1,7 +1,7 @@
 /* The screens: Plan, Videos, Results, Set up. */
 "use strict";
 const DAY = 864e5, PLACES = [["yt", "YouTube"], ["fb", "Facebook"], ["ig", "Instagram"]];
-let P = null, videos = [], busy = "", sure = false, view = "all", tab = "plan", choose = null;
+let P = null, videos = [], busy = "", sure = false, view = "all", tab = "plan", choose = null, asked = null;
 const subject = (k) => P.subjects[k] ?? P.subjects.film;
 
 /* ---------- where each video is ---------- */
@@ -16,7 +16,7 @@ const wants = (v, k) => v.to.includes(k), started = (v) => ["yt", "fb"].some((k)
 /** The day a video goes out. A video already sent somewhere keeps that day everywhere else. */
 const setDay = (v) => { const a = ["yt", "fb"].map((k) => on(v, k)?.at).find((x) => x > Date.now()); return a ? new Date(a) : null; };
 const missing = (v) => ["yt", "fb"].filter((k) => wants(v, k) && !on(v, k) && (k === "yt" ? channel : fb));
-const waiting = () => videos.filter((v) => (v.ready || v.blob) && v.pick !== "no" && missing(v).length);
+const waiting = () => videos.filter((v) => can(v) && v.pick !== "no" && (missing(v).length || (!channel && !fb && !started(v) && v.to.length))), unsaved = () => videos.filter((v) => can(v) && !inDrive(v));
 
 /* ---------- the week: every weekday has its subject ---------- */
 const clock = () => (keep.get("time") || "16:00").split(":").map(Number), startDay = () => { const [y, m, d] = ($("from").value || ymd(new Date())).split("-").map(Number), a = new Date(y, m - 1, d), now = new Date(); now.setHours(0, 0, 0, 0); return a < now ? now : a; };
@@ -31,14 +31,12 @@ function diary() {
   for (const v of waiting()) { if (plan.has(v)) continue; for (let i = 0; i < 400; i++) { const d = at(new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i)); if (d < soon || days.has(ymd(d)) || P.week[d.getDay()] !== v.subject && !(v.kind === "film" && d.getDay() === 0)) continue; plan.set(v, d); put(d, v, "next"); break; } }
   return { days, plan };
 }
-const request = (k, title, note) => `Make a Bizzing Hub video. Subject: ${subject(k).name}. Idea: ${title}.${note ? " " + note : ""} Follow hub/README.md: check every fact, show me the script and stills, then render it and put it in my Drive folder “${FOLDER}”.`;
+const request = (k, title, note) => `Make a Bizzing Hub video. Subject: ${subject(k).name}. Idea: ${title}.${note ? " " + note : ""} Follow hub/README.md: check every fact, show me the script and stills, then render it and send it to the Studio page.`;
 
 /* ---------- pictures and players ---------- */
-const covers = new Map();
 function cover(v) {
-  const s = v.subject ? subject(v.subject) : { colour: "#d9cfe6", name: "" }, i = el("img", { alt: "", className: "pic", loading: "lazy" }), got = covers.get(v.id), box = el("div", { className: "cover " + (v.kind === "film" ? "wide" : "tall") }, i); box.style.setProperty("--c", s.colour); if (got) i.src = got; else i.hidden = true;
-  if (!got && v.cover && !v.asking) { v.asking = true; driveFile(v.cover).then((b) => { v.coverBlob = b; covers.set(v.id, URL.createObjectURL(b)); document.querySelectorAll(`[data-cover="${CSS.escape(v.id)}"] img`).forEach((x) => { x.src = covers.get(v.id); x.hidden = false; }); }, () => {}).finally(() => { v.asking = false; }); }
-  box.dataset.cover = v.id; return box;
+  const s = v.subject ? subject(v.subject) : { colour: "#d9cfe6", name: "" }, i = el("img", { alt: "", className: "pic", loading: "lazy", hidden: !v.cover }), box = el("div", { className: "cover " + (v.kind === "film" ? "wide" : "tall") }, i); box.style.setProperty("--c", s.colour); if (v.cover) i.src = GIT + v.cover;
+  return box;
 }
 async function play(v) { try { v.pct = 1; v.doing = "Getting the video"; paint(); const b = await film(v, (p) => bar(v, p)); v.src ??= URL.createObjectURL(b); } catch (e) { say(e.message); } v.pct = null; v.doing = ""; paint(); }
 const bar = (v, p) => { v.pct = p; const b = document.querySelector(`[data-id="${CSS.escape(v.id)}"] progress`); if (b) b.value = p; };
@@ -55,15 +53,17 @@ const save = (v) => { const a = el("a", { href: URL.createObjectURL(v.blob), dow
 const chip = (k) => { const c = el("span", { className: "chip", textContent: subject(k).name }); c.style.setProperty("--c", subject(k).colour); return c; };
 const STATE = { live: "posted", planned: "scheduled", private: "private", sent: "sent" };
 function places(v, date) {
-  return el("ul", { className: "places" }, ...PLACES.filter(([k]) => wants(v, k) || on(v, k)).map(([k, n]) => {
+  return el("ul", { className: "places" }, el("li", { className: inDrive(v) ? "ok" : "" }, "Drive" + (v.doing ? "" : inDrive(v) ? ": saved" : token.drive ? ": not saved yet" : ": not connected")), ...PLACES.filter(([k]) => wants(v, k) || on(v, k)).map(([k, n]) => {
     const o = on(v, k), out = v.doing ? "" : o ? STATE[o.state] : k === "ig" ? "follows Facebook" : !(k === "yt" ? channel : fb) ? "not connected" : v.pick === "no" ? "not picked" : date === null ? "goes out now" : "ready";
     return el("li", { className: o ? "ok" : "" }, n + (out ? ": " + out : ""));
   }));
 }
 function nextStep(d) {
   const w = [...d.plan.keys()], now = w.filter((v) => d.plan.get(v) === null), later = w.filter((v) => d.plan.get(v)), dates = later.map((v) => +d.plan.get(v)).sort((a, b) => a - b);
-  if (busy) return ["Sending your videos", "Keep this page open until it says Done. " + busy, null];
-  if (!token.drive || (!channel && !fb)) return [!token.drive && !channel && !fb ? "Connect your accounts" : !token.drive ? "Connect Google Drive" : "Connect YouTube or Facebook", !token.drive ? "Your videos are in Google Drive. Connect it to see them here." : "Then your videos have somewhere to go.", ["Connect", () => show("setup")]];
+  if (busy) return ["Working on it", "Keep this page open until it says Done. " + busy, null];
+  if (!token.drive) return ["Connect Google Drive", "Each finished video is saved there as one file.", ["Connect", () => show("setup")]];
+  const u = unsaved(); if (u.length) return [`Save ${count(u.length)} to your Drive`, `One file each, in “${FOLDER}”, in the Drive of ${keep.get("drive-home")}.`, ["Save", saveAll]];
+  if (!channel && !fb) return ["Connect YouTube or Facebook", "Then your videos have somewhere to go.", ["Connect", () => show("setup")]];
   if (w.length) {
     const to = PLACES.filter(([k]) => k !== "ig" && w.some((v) => missing(v).includes(k))).map(([, n]) => n).join(" and ");
     return [[now.length && `Post ${count(now.length)} now`, later.length && `${now.length ? "schedule" : "Schedule"} ${count(later.length)}`].filter(Boolean).join(", "), [`Goes to ${to}.`, now.length && `${count(now.length)} will be public straight away.`, later.length && (later.length === 1 ? `Goes out ${when(dates[0])}.` : `One a day, ${when(dates[0])} to ${when(dates.at(-1))}.`)].filter(Boolean).join(" "), [sure ? `Yes, send to ${to}` : "Send", send]];
@@ -95,14 +95,14 @@ function paintPlan(d) {
 function paintVideos(d) {
   const all = videos.filter((v) => ({ all: true, waiting: waiting().includes(v), sent: started(v) })[view] ?? v.subject === view), used = [...new Set(videos.map((v) => v.subject))];
   $("views").replaceChildren(...[["all", "All"], ["waiting", "Ready to send"], ["sent", "Sent"], ...used.map((k) => [k, subject(k).name])].map(([k, t]) => el("button", { textContent: t, data: { f: "v-" + k }, aria: { pressed: view === k }, onclick: () => { view = k; paint(); } })));
-  $("list").replaceChildren(...(all.length ? all.map((v) => card(v, d)) : [el("p", { className: "none", textContent: !token.drive ? "Connect Google Drive to see your videos." : folder === null ? `There’s no “${FOLDER}” folder in this Drive yet. Claude makes it with your first video.` : "Nothing here yet." })]));
+  $("list").replaceChildren(...(all.length ? all.map((v) => card(v, d)) : [el("p", { className: "none", textContent: "Nothing here yet. Copy a request from Plan and paste it into the Bizzing Videos chat." })]));
 }
 function card(v, d) {
-  const s = subject(v.subject), date = d.plan.get(v), locked = started(v), box = el("article", { className: "vid", data: { id: v.id } }), line = v.doing || (!v.ready && !v.blob ? "Still being saved to Drive" : setDay(v) ? "Goes out " + when(setDay(v)) : locked ? "Posted" : v.pick === "no" ? "Not picked" : date === null ? "Goes out as soon as you send" : date ? "Goes out " + when(date) : "Pick where it should go");
+  const s = subject(v.subject), date = d.plan.get(v), locked = started(v), box = el("article", { className: "vid", data: { id: v.id } }), line = v.doing || (!can(v) ? (token.drive ? "Not in this Drive, and no longer in git" : "Saved in your Drive. Connect it to use this video.") : setDay(v) ? "Goes out " + when(setDay(v)) : locked ? "Posted" : v.pick === "no" ? "Not picked" : date === null ? "Goes out as soon as you send" : date ? "Goes out " + when(date) : "Pick where it should go");
   const body = el("div", {}, chip(v.subject), el("h3", { textContent: v.title }), el("p", { className: "st", textContent: line }), places(v, date)); if (v.pct != null) body.append(el("progress", { max: 100, value: v.pct, aria: { label: v.doing || "Progress" } }));
-  if (!busy && (v.ready || v.blob)) {
+  if (!busy && can(v)) {
     if (!locked) body.append(el("div", { className: "seg", role: "group", aria: { label: "When to post " + v.title } }, ...[["now", "Post now"], ["plan", "Schedule"], ["no", "Not yet"]].map(([k, t]) => el("button", { textContent: t, data: { f: v.id + k }, aria: { pressed: v.pick === k }, onclick: () => { v.pick = k; sure = false; saveEdits(v); paint(); } }))));
-    const more = [!v.src && el("button", { textContent: "Watch", data: { f: v.id + "w" }, onclick: () => play(v) }), wants(v, "ig") && on(v, "ig")?.state !== "live" && el("button", { textContent: "Share to Instagram", data: { f: v.id + "ig" }, onclick: () => share(v) }), v.src && el("button", { textContent: "Save to this device", data: { f: v.id + "s" }, onclick: () => save(v) }), v.files?.length > 1 && !v.whole && el("button", { textContent: "Save as one file in Drive", data: { f: v.id + "d" }, onclick: () => oneFile(v) }), ...PLACES.map(([k, n]) => { const o = on(v, k); return o?.url && link(o.url, "Open in " + (k === "yt" ? "YouTube Studio" : n)); })].filter(Boolean);
+    const more = [!v.src && el("button", { textContent: "Watch", data: { f: v.id + "w" }, onclick: () => play(v) }), wants(v, "ig") && on(v, "ig")?.state !== "live" && el("button", { textContent: "Share to Instagram", data: { f: v.id + "ig" }, onclick: () => share(v) }), v.src && el("button", { textContent: "Save to this device", data: { f: v.id + "s" }, onclick: () => save(v) }), inDrive(v) && link("https://drive.google.com/file/d/" + encodeURIComponent(inDrive(v).id) + "/view", "Open in Drive"), ...PLACES.map(([k, n]) => { const o = on(v, k); return o?.url && link(o.url, "Open in " + (k === "yt" ? "YouTube Studio" : n)); })].filter(Boolean);
     body.append(el("div", { className: "row" }, ...more), details(v, s, locked));
   }
   box.append(v.src ? el("video", { src: v.src, controls: true, playsInline: true, className: v.kind === "film" ? "wide" : "tall" }) : cover(v), body); return box;
@@ -115,7 +115,11 @@ function details(v, s, locked) {
     locked ? "" : el("label", { className: "ck" }, el("input", { type: "checkbox", checked: v.kids, onchange: (e) => set("kids", e.target.checked) }), "Made for kids (YouTube turns off comments and personal ads)"), el("p", { className: "hint", textContent: `Playlist: ${s.list}. AI label: ${v.ai ? "yes" : "no"}. Link: ${v.link || s.link}` }));
   return box;
 }
-async function oneFile(v) { v.doing = "Saving one file to Drive"; v.pct = 0; paint(); try { const home = await saveWhole(v, (p) => bar(v, p)); say(home ? `Saved as ${v.id}.mp4 on the front page of your Drive.` : `Saved as ${v.id}.mp4 in “${FOLDER}”.`); } catch (e) { say(e.message); } v.doing = ""; v.pct = null; paint(); }
+async function saveAll() {
+  if (busy) return; const w = unsaved(); let done = 0, trouble = ""; busy = `0 of ${w.length} saved.`;
+  for (const v of w) { v.doing = "Saving to your Drive"; v.pct = 0; paint(); try { await saveToDrive(v, (p) => bar(v, p)); busy = `${++done} of ${w.length} saved.`; } catch (e) { trouble = e.message; } v.doing = ""; v.pct = null; if (trouble) break; }
+  busy = ""; paint(); say(trouble ? `${count(done)} saved, then it stopped. ${trouble}` : `Done. ${count(done)} saved in “${FOLDER}”.`);
+}
 
 /* ---------- send ---------- */
 async function send() {
@@ -124,7 +128,7 @@ async function send() {
   sure = false; busy = `0 of ${w.length} done.`; let done = 0, trouble = ""; const notes = [];
   for (const [v, date] of w) {
     try {
-      v.pct = 0; v.doing = "Getting it from Drive"; paint(); const b = await film(v, (p) => bar(v, p)); if (!v.coverBlob && v.cover) v.coverBlob = await driveFile(v.cover).catch(() => null);
+      v.pct = 0; v.doing = "Getting the video"; paint(); const b = await film(v, (p) => bar(v, p)); if (!v.coverBlob && v.cover) v.coverBlob = await gitFile(v.cover).catch(() => null);
       for (const k of missing(v)) { v.pct = 0; v.doing = "Sending to " + (k === "yt" ? "YouTube" : "Facebook"); paint(); const r = await (k === "yt" ? toYouTube : toFacebook)(v, subject(v.subject), b, date, (p) => bar(v, p)); remember(v, k, r.id); notes.push(...r.notes.map((n) => `“${v.title}”: ${n}.`)); }
       done++; busy = `${done} of ${w.length} done.`;
     } catch (e) { trouble = e.message; }
@@ -145,10 +149,18 @@ const idBox = (id, label, value, hint, save_) => el("div", {}, el("label", { htm
 async function go(k, change) {
   const old = $("cid")?.value.trim(); if (old && k !== "fb") keep.set("client", old); const app = $("aid")?.value.trim(); if (app && k === "fb") keep.set("meta-app", app);
   try {
-    if (k === "fb") { const t = await metaSignIn(), l = await loadPages(t); if (l.length > 1) { choose = l; paint(); return $("acc-fb").scrollIntoView({ block: "start" }); } fb = l[0]; await loadMeta(); } else { await signIn(k, change); if (k === "yt") await loadChannel(); else await loadVideos(); }
-    paint(); say(k === "fb" ? `Connected to ${fb.name}.` : k === "yt" ? `Connected to ${channel.name}.` : `Connected. ${count(videos.length)} found.`);
+    if (k === "fb") { const t = await metaSignIn(), l = await loadPages(t); if (l.length > 1) { choose = l; paint(); return $("acc-fb").scrollIntoView({ block: "start" }); } fb = l[0]; await loadMeta(); } else if (k === "yt") { await signIn(k, change); await loadChannel(); } else if (!(await pickDrive(change))) return;
+    paint(); say(k === "fb" ? `Connected to ${fb.name}.` : k === "yt" ? `Connected to ${channel.name}.` : `Connected to the Drive of ${keep.get("drive-home")}.`);
   } catch (e) { say(e.message); paint(); }
 }
+/** The first time, and whenever the account changes, it asks before anything is saved. After that, no other account gets in. */
+async function pickDrive(change) {
+  const home = keep.get("drive-home"); asked = null; token.drive = ""; await signIn("drive", change || !home); const who = await whoseDrive();
+  if (who === home) { await loadDrive(); return true; }
+  const t = token.drive; token.drive = ""; if (home && !change) throw new Error(`That’s the Drive of ${who}. Your videos go to ${home}. Connect again and pick that one.`);
+  asked = { who, t }; paint(); $("acc-drive").scrollIntoView({ block: "start" }); return false;
+}
+async function useDrive() { const { who, t } = asked; asked = null; token.drive = t; keep.set("drive-home", who); try { await loadDrive(); say(`Connected to the Drive of ${who}.`); } catch (e) { say(e.message); } paint(); }
 function paintSetup() {
   if (["cid", "aid"].includes(document.activeElement?.id)) return;
   const origin = location.origin, back = new URL("signed-in.html", location.href).href, id = clientId(), con = (k, on_, t) => [el("button", { className: on_ ? "" : "go", textContent: on_ ? "Switch " + t : "Connect " + t, data: { f: "go-" + k }, onclick: () => go(k, !!on_) })];
@@ -157,10 +169,11 @@ function paintSetup() {
     account("yt", "YouTube", "Where the videos are posted, one playlist for each subject.", channel && { pic: channel.pic, text: "Connected to " + channel.name }, con("yt", channel, channel ? "channel" : "YouTube"), "First time? Do these steps", [
       step("Make the Bizzing Hub channel", "Sign in to YouTube with your personal account. Press Create a channel and call it Bizzing Hub. It sits beside your own channel.", link("https://www.youtube.com/channel_switcher", "Open YouTube channels")),
       step("Switch on the free services", "Use the same Google project as Uprooters Studio. Open each link and press Enable.", link("https://console.cloud.google.com/apis/library/youtube.googleapis.com", "YouTube Data API"), link("https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com", "YouTube Analytics API"), link("https://console.cloud.google.com/apis/library/drive.googleapis.com", "Google Drive API")),
+      step("Let your Gmail in", "Open Audience. Under Test users, add the Gmail address you use for YouTube and Drive, if it isn’t there.", link("https://console.cloud.google.com/auth/audience", "Open Audience")),
       el("li", {}, el("h3", { textContent: "Check the Client ID" }), gid, el("p", { className: "hint", textContent: "No Client ID yet? Create one as a Web application and add this address under Authorized JavaScript origins:" }), address(origin), link("https://console.cloud.google.com/auth/clients", "Open Google clients")),
       step("Press Connect YouTube", "Pick the Bizzing Hub channel, not your own name. Google will say it hasn’t checked this app. It’s your app, so press Continue."),
     ]),
-    account("drive", "Google Drive", "Where Claude puts the finished videos.", token.drive && { text: folder ? `Connected. ${count(videos.filter((v) => !v.own).length)} in “${FOLDER}”.` : `Connected, but there’s no “${FOLDER}” folder here. Is this the right Google account?` }, [...con("drive", token.drive, token.drive ? "account" : "Google Drive"), token.drive ? el("button", { textContent: "Refresh", data: { f: "again" }, onclick: () => loadVideos().then(() => { paint(); say(`${count(videos.length)} found.`); }, (e) => say(e.message)) }) : ""], "First time? Read this", [step("Pick your own Google account", "Choose your email address, not the channel. This is a separate sign-in because a channel has no Drive of its own.")]),
+    account("drive", "Google Drive", "Where each finished video is saved, as one file.", token.drive && { text: `Connected to the Drive of ${keep.get("drive-home")}. ${count(Object.keys(saved).length)} saved.` }, asked ? [el("p", { className: "ask" }, "Save your videos in the Drive of ", el("b", { textContent: asked.who }), "?"), el("button", { className: "go", textContent: "Yes, save here", data: { f: "driveyes" }, onclick: useDrive }), el("button", { textContent: "No, pick another", data: { f: "driveno" }, onclick: () => go("drive", true) })] : [...con("drive", token.drive, token.drive ? "account" : "Google Drive"), token.drive ? el("button", { textContent: "Refresh", data: { f: "again" }, onclick: () => Promise.all([loadVideos(), loadDrive()]).then(() => { paint(); say(`${count(videos.length)} found.`); }, (e) => say(e.message)) }) : ""], "First time? Read this", [step("Pick your own Gmail account", "Not a work account, and not the channel. This page then asks you to confirm the address, and refuses any other account after that."), step("What it can see", "Only the videos it saves. It can’t open anything else in your Drive.")]),
     account("fb", "Facebook and Instagram", "Where parents find the apps.", fb && { pic: fb.pic, text: `Connected to ${fb.name}` + (fb.ig ? ` and @${fb.ig.username}` : ". No Instagram account is linked to this Page yet.") }, choose ? [el("p", { textContent: "Which Page?" }), ...choose.map((p) => el("button", { textContent: p.name, onclick: () => { fb = p; choose = null; loadMeta().then(() => { paint(); say(`Connected to ${fb.name}.`); }, (e) => { say(e.message); paint(); }); } }))] : con("fb", fb, fb ? "Page" : "Facebook"), "First time? Do these steps", [
       step("Make the Page and the Instagram account", "Make a Facebook Page called Bizzing Hub. In Instagram, switch the account to Professional, then link it to the Page.", link("https://www.facebook.com/pages/create", "Create a Page"), link("https://www.facebook.com/settings/?tab=linked_instagram", "Link Instagram")),
       step("Make a free Meta app", "Create an app and choose the use case for managing a Page. Add the Instagram one too if it’s offered. Name it Bizzing Hub Studio.", link("https://developers.facebook.com/apps/creation/", "Create the app")),
@@ -192,11 +205,11 @@ async function results() {
 
 /* ---------- start ---------- */
 function ready(x) { const m = keep.json("edits")[x.id] ?? {}; return { desc: "", caption: "", tags: [], kind: "short", kids: true, ai: true, pick: "plan", to: x.kind === "film" ? ["yt", "fb"] : ["yt", "fb", "ig"], ...x, ...m }; }
-async function loadVideos() { const own = videos.filter((v) => v.own), was = new Map(videos.map((v) => [v.id, v])); videos = [...(await loadDrive()).map((x) => { const o = was.get(x.id); return { ...ready(x), ...(o && o.size === x.size ? { blob: o.blob, src: o.src, coverBlob: o.coverBlob, open: o.open } : {}) }; }), ...own]; }
+async function loadVideos() { const own = videos.filter((v) => v.own), was = new Map(videos.map((v) => [v.id, v])); videos = [...(await loadList()).map((x) => { const o = was.get(x.id); return { ...ready(x), ...(o && o.sha256 === x.sha256 ? { blob: o.blob, src: o.src, coverBlob: o.coverBlob, open: o.open } : {}) }; }), ...own]; }
 function show(t) { tab = t; for (const s of ["plan", "videos", "results", "setup"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); paint(); if (t === "results") results(); scrollTo(0, 0); }
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => show(b.dataset.tab); });
 $("time").value = keep.get("time") || "16:00"; $("time").onchange = () => { keep.set("time", $("time").value); paint(); }; $("from").onchange = paint;
 $("ask").onclick = () => { const t = $("idea").value.trim(); if (!t) return say("Write what the video should be about."); copy(request($("isub").value, t, ""), "Copied. Paste it into the Bizzing Videos chat."); };
-$("add").onclick = () => { const f = $("file").files[0], t = $("nt").value.trim(); if (!f || !t) return say("Choose a file and give it a title."); videos.push({ ...ready({ id: "own-" + Date.now(), title: t, desc: $("nd").value, subject: $("ns").value, ai: false }), own: true, blob: f, src: URL.createObjectURL(f), ready: true }); $("file").value = $("nt").value = $("nd").value = ""; paint(); say("Added to the list."); };
-fetch("plan.json").then((r) => r.json()).then((p) => { P = p; for (const id of ["isub", "ns"]) $(id).append(...Object.entries(p.subjects).map(([k, s]) => el("option", { value: k, textContent: s.name }))); show(clientId() || appId() ? "plan" : "setup"); }).catch(() => say("The plan didn’t load. Reload the page."));
+$("add").onclick = () => { const f = $("file").files[0], t = $("nt").value.trim(); if (!f || !t) return say("Choose a file and give it a title."); videos.push({ ...ready({ id: "own-" + Date.now(), title: t, desc: $("nd").value, subject: $("ns").value, ai: false }), own: true, blob: f, size: f.size, src: URL.createObjectURL(f) }); $("file").value = $("nt").value = $("nd").value = ""; paint(); say("Added to the list."); };
+fetch("plan.json").then((r) => r.json()).then((p) => { P = p; for (const id of ["isub", "ns"]) $(id).append(...Object.entries(p.subjects).map(([k, s]) => el("option", { value: k, textContent: s.name }))); show(clientId() || appId() ? "plan" : "setup"); return loadVideos().then(paint, (e) => say(e.message)); }).catch(() => say("The plan didn’t load. Reload the page."));
 if (clientId()) gsi().catch(() => {});   // ready before the tap, so the browser lets Google's window open

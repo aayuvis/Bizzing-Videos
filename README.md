@@ -11,7 +11,7 @@ channel.
 
 **Looking for the daily marketing videos?** They have their own folder and guide:
 [hub/README.md](hub/README.md). It holds the Bizzing Hub Studio page, which sends finished
-videos from Google Drive to YouTube, Facebook and Instagram.
+videos to YouTube, Facebook and Instagram, and saves each one in Google Drive.
 
 ## Read these two things first
 

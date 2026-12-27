@@ -30,7 +30,8 @@ Inherited from Bizzing Bee and Bizzing India, and it holds here:
   India and Money, for YouTube, Facebook and Instagram. Read [hub/README.md](hub/README.md)
   first. They may use words, pictures and a narrator made for the channel, which rule 1 below
   forbids for story films. Rule 2 (no generated video), the editorial rules and the key rules
-  hold for both.
+  hold for both. A finished Hub video waits on the branch `hub-videos` until the Studio page has
+  saved it to Drive, then `hub/engine/pack.py --clear` deletes it.
 
 ## Hard rules
 
