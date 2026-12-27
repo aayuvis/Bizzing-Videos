@@ -30,6 +30,7 @@ def check(f):
                 for q in ([x["img"]] if x["k"] == "cut" else x["imgs"]):
                     try: stage.find(f.art, "s-" + q.split("#")[0])
                     except FileNotFoundError as e: bad.append(str(e))
+            if x["k"] in ("globe", "share"): import props; bad += props.check(s["n"], x, s)
             if x["k"] == "photo" and not os.path.exists(os.path.join(f.dir, "photos", x["src"])): bad.append("no photo " + x["src"])
             for k in ("at", "out"):
                 if isinstance(x.get(k), (int, float)) and x[k] > L + .05: bad.append(f"shot {s['n']}: a {x['k']} has {k}={x[k]:.1f}s but the shot is {L:.1f}s long, so nobody sees it")
@@ -38,7 +39,7 @@ def check(f):
 
 def digest(f, s):
     parts = [f.shots[i] for i in (s["n"] - 1, s["n"], s["n"] + 1) if 0 <= i < len(f.shots)]; h = hashlib.sha1(json.dumps([parts, f.W, f.H, f.fps], sort_keys=True, default=str).encode())
-    h.update(open(os.path.join(HERE, "stage.py"), "rb").read())
+    [h.update(open(os.path.join(HERE, n), "rb").read()) for n in ("stage.py", "props.py")]
     if f.spec.get("captions"): h.update(open(os.path.join(HERE, "captions.py"), "rb").read() + json.dumps(f.spec["captions"]).encode())
     import stage
     for q in parts:
@@ -119,6 +120,10 @@ def effects(f, N):
             elif k == "count": [put("tick", a + i * .075, .13) for i in range(int(x.get("over", 1.6) / .075))]; put("thud", a + x.get("over", 1.6), .15)
             elif k == "coins": [put("coin", a + i * x.get("gap", .045) * 2 + .62, .16, r.uniform(-.5, .5)) for i in range(x.get("n", 60) // 2) if a + i * .09 < s["t1"]]
             elif k == "ghost" and x.get("at"): put("shine", a, .12)
+            if k == "globe": [put("pop", t0 + q[0], .16) for q in x.get("pins", [])]
+            if k == "share": [put("tick", t0 + q[0] + i * .045, .12, r.uniform(-.6, .6)) for q in x.get("steps", []) for i in range(16)]; [put("tap", t0 + q[0] + .75, .14) for q in x.get("steps", [])]
+            if k == "page": put("tap", a + .3, .18); x.get("out") is not None and put("snap", t0 + x["out"], .3)
+            if k == "jar" and x.get("leave"): [put("coin", t0 + x["leave"][1] + i * .09, .14, .4) for i in range(int(x["leave"][0] * .66))]
             if k == "row":
                 for v in x.get("leave", {}).values(): put("tap", t0 + v + .1, .16)
     return b

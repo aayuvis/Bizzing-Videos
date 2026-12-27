@@ -46,9 +46,10 @@ def line(h, w, a=1.0): return skia.Paint(AntiAlias=True, Color=col(h, a), Style=
 
 # ------------------------------------------------------------------ pictures
 def find(d, n):
-    for x in ("webp", "png", "jpg"):
-        p = os.path.join(d, f"{n}.{x}")
-        if os.path.exists(p): return p
+    for e in ([d] if isinstance(d, str) else d):
+        for x in ("webp", "png", "jpg"):
+            p = os.path.join(e, f"{n}.{x}")
+            if os.path.exists(p): return p
     raise FileNotFoundError(f"no picture called {n} in {d}")
 
 _ort = None
@@ -117,7 +118,7 @@ class Film:
         import importlib.util as iu
         self.dir = os.path.abspath(folder); s = iu.spec_from_file_location("film_spec", os.path.join(self.dir, "film.py")); m = iu.module_from_spec(s); s.loader.exec_module(m)
         self.spec = m.FILM; self.W, self.H = size or self.spec.get("size", (1920, 1080)); self.fps = self.spec.get("fps", 24); self.u = min(self.W, self.H) / 1080
-        self.tall = self.H > self.W; self.art = os.path.join(self.dir, self.spec.get("art", "art")); self.build = build or os.path.join(self.dir, "build")
+        self.tall = self.H > self.W; a = self.spec.get("art", "art"); self.art = [os.path.join(self.dir, q) for q in ([a] if isinstance(a, str) else a)]; self.build = build or os.path.join(self.dir, "build")
         self.words = json.load(open(os.path.join(self.dir, "words.json"))); self._w = ["".join(toks(w["w"])) for w in self.words]
         self.shots = [dict(s) for s in self.spec["shots"]]; self.end = self.spec["length"]; self.sets, self.cuts = {}, {}; at = 0
         for i, s in enumerate(self.shots):
@@ -128,6 +129,12 @@ class Film:
         for i, s in enumerate(self.shots):
             s["t1"] = self.shots[i + 1]["t0"] if i + 1 < len(self.shots) else self.end
             for x in s["items"]:
+                say = lambda v, late=0: self.cue(v, s["t0"] - .05) - s["t0"] + late if isinstance(v, str) else v
+                for k in ("path", "pins", "steps"):       # lists whose entries each begin with a moment
+                    if k in x and x["k"] != "map": x[k] = [(say(q[0]), *q[1:]) for q in x[k]]
+                if x.get("leave") and x["k"] == "jar": x["leave"] = (x["leave"][0], say(x["leave"][1]))
+                for k in ("line", "hop"):
+                    if k in x: x[k] = say(x[k])
                 for k in ("at", "out", "wrong_at", "right_at", "turn"):
                     if isinstance(x.get(k), str): x[k] = self.cue(x[k], s["t0"] - .05) - s["t0"] + (x.get("late", 0) if k == "at" else 0)
                 if x.get("sync"):
@@ -205,14 +212,18 @@ class Film:
         sm = cv2.resize(a, (W // 6, H // 6), interpolation=cv2.INTER_AREA).astype(np.float32); warm = np.clip(sm - [172, 160, 120], 0, 255) * (sm[..., :1] > sm[..., 2:] + 12)
         fl = 1 + .16 * math.sin(t * 7.1 + s["n"]) * math.sin(t * 3.3) + .08 * math.sin(t * 13.7); calm = clamp(1.35 - float(sm.mean()) / 105, .12, 1); gl = cv2.resize(cv2.GaussianBlur(warm, (0, 0), 7) * (s.get("glow", .8) * calm * fl), (W, H)); a = cv2.add(a, gl.clip(0, 255).astype(np.uint8))
         d = s.get("dim", 0)
-        if d: d *= io(lt / .8 + .3); a = cv2.addWeighted(a, 1 - d, np.full_like(a, (22, 16, 56)), d, 0)
+        if d: d *= io(lt / .8 + .3) if s["n"] else 1; a = cv2.addWeighted(a, 1 - d, np.full_like(a, (22, 16, 56)), d, 0)
         c = self.canvas(a); self.k = s; cam = (z0 / (mv.get("z", (1, 1))[0] * s.get("zoom", 1.0)), g("x") * k)
         for i, x in enumerate(s["items"]):
             if lt < x.get("at", 0) - .02 and x["k"] not in ("letters", "row"): continue
             if x.get("out") is not None and lt > x["out"] + .6: continue
-            c.save(); getattr(self, "d_" + x["k"])(c, x, lt - x.get("at", 0), T - x.get("at", 0), (s["n"], i), cam, t); c.restore()
+            c.save(); self.item(x["k"])(c, x, lt - x.get("at", 0), T - x.get("at", 0), (s["n"], i), cam, t); c.restore()
         v = skia.Paint(Shader=skia.GradientShader.MakeRadial((W / 2, H / 2), math.hypot(W, H) * .56, [skia.Color(10, 6, 34, 0), skia.Color(10, 6, 34, 0), skia.Color(10, 6, 34, int(255 * s.get("edge", .5)))], [0, .55, 1])); c.drawRect(skia.Rect(0, 0, W, H), v)
         return self.done(c)
+
+    def item(self, k):
+        if hasattr(self, "d_" + k): return getattr(self, "d_" + k)
+        import functools, props; return functools.partial(getattr(props, "d_" + k), self)
 
     # ---------------------------------------------------------------- things on the stage
     def gone(self, x, t): o = x.get("out"); return 0 if o is None else clamp((t + x.get("at", 0) - o) / .5)

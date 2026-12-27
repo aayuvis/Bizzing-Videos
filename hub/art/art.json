@@ -1,0 +1,100 @@
+{
+ "style": "STYLE: a full-bleed layered cut-paper illustration lit from within: many flat layers of thick textured cotton paper with real gaps between them, crisp scissor-cut edges, soft true shadows cast by each layer on the one behind, warm light glowing between the layers. Palette: deep indigo, plum, warm honey gold, paper cream, accents of coral. Rich, cinematic, premium picture-book craft, strong foreground, middle and background layers. Set in the present day. The scene itself fills the whole picture and runs off all four edges. Never a shadow box, never a window, frame, border or margin around it. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page, calendar and banner is blank paper. Any people are natural in proportion, dignified, various in age and looks, simple cut-paper figures with simple kind faces, every face, near or far, clearly has two eyes, a nose and a smiling mouth, never caricatured. Nobody may look like any real or famous person.",
+ "sprite_style": "STYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. Palette: indigo, plum, honey gold, cream, coral. No text or letters. ONLY the subject itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, and no green anywhere on the subject.",
+ "slots": {
+  "fireworks": {
+   "ar": "9:16",
+   "p": "New Year's Eve over a modern city: a layered paper skyline of glowing gold windows in the lower half, and big cut-paper firework bursts like paper flowers in gold, coral and cream high in a deep indigo sky. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "party": {
+   "ar": "9:16",
+   "p": "A cosy living room ready for a New Year party at night: paper garlands and paper lanterns above, a tall window with a night sky, a round wall clock with a blank face, and one long empty wooden table crossing the lower part. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "atoll": {
+   "ar": "9:16",
+   "p": "New Year's midnight on a low Pacific coral island: a thin curve of pale sand with tall coconut palms round a calm lagoon, a few families of Pacific islanders in everyday clothes seen from behind on the beach with lanterns, looking up at a few small cut-paper fireworks over a wide dark ocean. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "fale": {
+   "ar": "9:16",
+   "p": "Night on a Samoan beach: a traditional open-sided Samoan fale with an oval thatched roof on wooden posts, a family of four asleep inside on woven mats under blankets, one low lamp, palms, a big moon over a calm sea. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "lane": {
+   "ar": "9:16",
+   "p": "Early morning in India: a lane of six very different Indian homes side by side and climbing a gentle hill, a tiled southern house with a white powder pattern on the step, a carved wooden western house, a flat-roofed northern farmhouse, a tall old eastern town house with shutters, a bamboo north-eastern house on posts, marigold garlands over the doors, small lit clay lamps, a golden sun behind. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "pachadi": {
+   "ar": "9:16",
+   "p": "Looking straight down at a long banana leaf that stands upright in the picture on a plum cloth. In the very centre one round brass bowl of golden-brown drink. Six small clay dishes stand close around it in two columns of three, all inside the middle 70 percent of the width, nothing cut off: left column from top to bottom brown jaggery lumps, red chillies, tiny white neem flowers; right column from top to bottom brown tamarind pods, white salt, pale raw mango pieces. The top fifth and the bottom fifth of the picture are only leaf, cloth and a few marigold petals. Nobody in it."
+  },
+  "gudi": {
+   "ar": "9:16",
+   "p": "A bright spring morning on a balcony of an old house in Maharashtra, India: a tall bamboo pole leans out of the window, a shining coral and gold silk cloth with a zari border tied near its top, with a marigold garland and a sprig of leaves, and a small copper pot turned upside down on the very top of the pole. A mother in a sari and her son look up at it from the window. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "baisakhi": {
+   "ar": "9:16",
+   "p": "Harvest festival in a golden wheat field in Punjab, India: a dozen village men and women of all ages dance bhangra in a loose circle. The women wear salwar kameez, long tunics over loose trousers, with bright embroidered phulkari scarves, never saris. The men wear long kurtas with waistcoats, some with neat bright turbans, some bareheaded. One man plays a big barrel drum hung from his shoulder. Flat fields, a few trees far away, warm sun. Seen from a little above. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture filled from top to bottom."
+  },
+  "puthandu": {
+   "ar": "9:16",
+   "p": "Dawn in a Tamil home in southern India: on a low wooden stool a big brass tray holds mangoes, bananas, a cut jackfruit, flowers, betel leaves and a small round mirror, on the floor a white rice-powder kolam pattern of loops and dots, and a sleepy girl in a silk skirt with jasmine in her hair kneels to look at it with a smile, her father beside her. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "konna": {
+   "ar": "9:16",
+   "p": "Morning in front of a red-tiled house in Kerala, India: a tree covered in long hanging bunches of golden yellow flowers fills the top, coconut palms behind. A smiling grandmother in a cream sari with a gold border, turned towards us, puts a coin into the hand of a small smiling boy, who also faces us. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture filled from top to bottom."
+  },
+  "bihu": {
+   "ar": "9:16",
+   "p": "Spring festival in Assam, India: a group of young women in cream and coral mekhela chador dress dance in a line, two young men play a barrel drum and a curved buffalo-horn pipe, a big flowering tree, tea hills and a wide river behind. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "bengal": {
+   "ar": "9:16",
+   "p": "New year's morning at home in Kolkata, India: a grandfather in a white kurta, a mother in a white sari with a red border, a girl and a boy sit behind a table, all four facing us and smiling, with big plates of round white and golden Bengali sweets in front of them. Behind them two tall windows with plum shutters, and an old tram in the street outside. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture filled from top to bottom."
+  },
+  "gujarat": {
+   "ar": "9:16",
+   "p": "The front door of a carved wooden house in Gujarat, India, in the morning: a bright round powder pattern on the ground, rows of small clay lamps. Two families stand in front of the door, turned towards us, smiling, big enough to see every face: a round-faced grandmother in a coral sari gives a box of sweets to a young bareheaded father with a black moustache in a plain cream kurta, two mothers in saris fold their hands in greeting, three children in new clothes. No old men, no beards, no glasses, nobody who looks like a famous person. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture filled from top to bottom, people in the middle of the height."
+  },
+  "jhoola": {
+   "ar": "9:16",
+   "p": "An Indian grandmother sits on a wooden swing seat hung on brass chains in a sunny courtyard, a boy and a girl beside her, all three laughing over a big wall calendar with blank pages open on her lap. Potted plants. Ordinary present-day home and people. No gods, no idols, no religious pictures or symbols. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "shop": {
+   "ar": "9:16",
+   "p": "A bright modern shop window at night seen from the street: warm gold light, three shelves with knitted hats, scarves and mittens in coral, cream and plum, a big blank coral paper banner across the top of the window, a door at the side. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "bedroom": {
+   "ar": "9:16",
+   "p": "A child's tidy bedroom in the evening: a wooden shelf and a long empty wooden desk crossing the lower part, a window with a night sky, a lamp, a few books and a paper globe, all soft plum and indigo. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-kids": {
+   "ar": "16:9",
+   "sprite": true,
+   "size": "2K",
+   "p": "Five different present-day children aged about nine from different backgrounds, in bright party clothes, standing in a row facing us, happy, with a wide clear gap between each one so that none of them touch. Full body."
+  },
+  "s-twins": {
+   "ar": "3:4",
+   "sprite": true,
+   "size": "2K",
+   "p": "Two identical twin girls aged eight with brown skin and curly black hair in two puffs, same coral jumper and plum skirt, same party hat, standing side by side holding hands, smiling at us. Full body."
+  },
+  "s-plane": {
+   "ar": "16:9",
+   "sprite": true,
+   "size": "1K",
+   "p": "One small modern island passenger plane with two propellers, seen exactly from the side, flying towards the right, cream body with a coral stripe."
+  },
+  "s-hat": {
+   "ar": "1:1",
+   "sprite": true,
+   "size": "1K",
+   "p": "One knitted woolly winter hat with a big fluffy bobble on top, coral with cream zigzag bands, seen from the front. It is empty, nobody wears it."
+  },
+  "s-mia": {
+   "ar": "16:9",
+   "sprite": true,
+   "size": "2K",
+   "p": "The very same nine-year-old child drawn three times in a row, a wide clear gap between each: short black bob, warm light-brown skin, honey-gold jumper with long sleeves, INDIGO BLUE trousers in all three drawings, coral shoes in all three drawings. First: pulling both empty trouser pockets inside out, puzzled. Second: finger on chin, looking up, thinking. Third: smiling, both thumbs up. Full body each time, head to shoes."
+  }
+ }
+}

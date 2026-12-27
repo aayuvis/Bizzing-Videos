@@ -22,7 +22,7 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 4. **Record the voice**, then time it: `python3 engine/words.py voice.mp3 script.txt words.json`. The film's cues are phrases the narrator says, so nothing carries a typed time.
 5. **Draw** what's missing with `engine/draw.py`, paper-theatre style, one style line for the whole film. Reuse pictures from other films first: `art="../origins-of-the-bee/art"`.
 6. **Shorts from a big film cost nothing to record or draw.** `engine/cut.py` re-cuts the narration, `art=` reuses the pictures. Cut only in silence, open on the hook, and give each Short one story of its own.
-7. **Write `film.py`** (copy the nearest one) and run `engine/make.py FOLDER check`, then `still`, then `film`. Look at a still from every shot.
+7. **Write `film.py`** (copy the nearest one; `kit.py` has the short names and puts the last card on for you) and run `engine/make.py FOLDER check`, then `still`, then `film`. Look at a still from every shot.
 8. **Write `card.json`** (title, YouTube description, words for parents, tags) and run `python3 engine/pack.py FOLDER`.
 9. That puts the video on the Studio page. Tell the user it's ready to save and send.
 10. **Tidy up, at the start of every chat.** For each video that still has `parts` in `list.json` on `hub-videos`, look for it in the owner's Drive. If Drive has it, run `pack.py --clear ID BYTES` with the size Drive shows. It refuses if the size is different.
@@ -52,7 +52,8 @@ A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of t
 |---|---|
 | `studio/` | the page: Plan, Videos, Results, Set up. No server; sign-ins live in memory only. Tests: `node --test studio/tests/studio.test.mjs` |
 | `instagram/` | the hourly helper that copies Facebook videos to Instagram. Tests: `node --test instagram/mirror.test.mjs` |
-| `engine/` | `stage.py` draws, `make.py` renders and mixes, `captions.py` adds spoken words, `draw.py` and `music.py` call the picture and music models, `cut.py` makes a Short from a longer film's voice, `pack.py` checks a finished video, hands it to the page, and clears it from git afterwards |
+| `engine/` | `stage.py` draws, `make.py` renders and mixes, `props.py` holds things that must be true (a cookie-sharer that does the division, a globe with real coastlines, a jar where a coin is a dollar), `captions.py` adds spoken words, `pause.py` gives the narrator a breath, `draw.py` and `music.py` call the picture and music models, `cut.py` makes a Short from a longer film's voice, `pack.py` checks a finished video, hands it to the page, and clears it from git afterwards |
+| `art/` | pictures shared by every film: present-day homes, streets and children |
 | `films/` | one folder per video |
 | `brand/` | the YouTube banner and channel picture. `python3 brand/brand.py` rebuilds both |
 
