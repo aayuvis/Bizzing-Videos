@@ -1,7 +1,7 @@
 /* YouTube and Google Drive. They are two separate sign-ins on purpose: a channel can have its own identity, and that identity has no Drive. */
 "use strict";
 const G = "https://www.googleapis.com/", SCOPE = { yt: [G + "auth/youtube", G + "auth/yt-analytics.readonly"], drive: [G + "auth/drive.file"] };
-const FOLDER = "Bizzing Hub videos", MARK = "bizz-";
+const FOLDER = "bizzinghub", MARK = "bizz-";
 const token = { yt: "", drive: "" }; let channel = null, lists = {}, tube = [], folder = null, saved = {};
 
 const PLAIN = {
