@@ -51,7 +51,7 @@ if len(card["desc"].encode()) > 5000: bad.append("a description is up to 5,000 b
 if "<" in card["title"] + card["desc"] or ">" in card["title"] + card["desc"]: bad.append("YouTube refuses < and >")
 plan = json.load(open(os.path.join(HERE, "..", "studio", "plan.json")))
 if card["subject"] not in plan["subjects"]: bad.append("the subject must be one of " + ", ".join(plan["subjects"]))
-if card.get("ai") and "AI" not in card["desc"]: bad.append("say in the description what was made with AI")
+if "https://bizzinghive.com" not in card["desc"]: bad.append("the description must end with: Like the video? Visit https://bizzinghive.com")
 if bad: sys.exit("Not packed:\n- " + "\n- ".join(bad))
 import cv2, make
 own = os.path.join(folder, "cover.jpg"); im = cv2.imread(own) if os.path.exists(own) else cv2.cvtColor(make.film(folder).draw(card["cover"]), cv2.COLOR_RGB2BGR)
@@ -64,6 +64,6 @@ def add(cards, files):
         if re.fullmatch(re.escape(name) + r"-[0-9a-f]{8}\.(jpg|\d+)", n): files[n] = None
     files[pic] = git("hash-object", "-w", "--stdin", data=jpg)
     for k, n in enumerate(names): files[n] = git("hash-object", "-w", "--stdin", data=data[k * PIECE:(k + 1) * PIECE])
-    new = {"id": name, **{k: card[k] for k in ("subject", "kind", "title", "desc", "caption", "tags", "link", "idea") if card.get(k)}, "kids": card.get("kids", True), "ai": card.get("ai", True), "sec": round(sec), "size": size, "sha256": sha, "made": time.strftime("%Y-%m-%d"), "cover": pic, "parts": names}
+    new = {"id": name, **{k: card[k] for k in ("subject", "kind", "title", "desc", "caption", "tags", "idea") if card.get(k)}, "kids": card.get("kids", True), "ai": card.get("ai", True), "sec": round(sec), "size": size, "sha256": sha, "made": time.strftime("%Y-%m-%d"), "cover": pic, "parts": names}
     return [new] + [c for c in cards if c["id"] != name]
 outbox(add); print("It is on the Studio page now. After the page has saved it to Drive, run: pack.py --clear", name, size)

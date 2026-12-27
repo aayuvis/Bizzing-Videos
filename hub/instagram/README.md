@@ -15,5 +15,6 @@ It copies a video only if all of these are true: it went public on the Page in t
 - GitHub runs timed jobs only from the repository's **default branch**, so this file has to be merged there first.
 - GitHub pauses timed jobs in a public repository after 60 days with no commits. It emails you; one press switches them back on.
 - The logs are public, so the helper prints no titles, account names or keys.
-- Instagram captions can't hold a tappable link. The helper writes "link in our bio", so keep the right link there.
+- Instagram captions can't hold a tappable link, so also put bizzinghive.com in your Instagram bio.
+- The helper turns on Instagram's own AI label, because Meta requires it on a Reel with a realistic AI voice.
 - Test it without an account: `node --test hub/instagram/mirror.test.mjs`

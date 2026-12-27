@@ -33,7 +33,7 @@ async function loadMeta() {
   fbVideos = (await ask(f + ",views").catch((e) => { if (!fb) throw e; return ask(f); })).data ?? [];   // an older Page may not offer view counts
   gram = fb.ig ? ((await meta("GET", fb.ig.id + "/media", { fields: "id,caption,permalink,timestamp,like_count,comments_count", limit: "50" })).data ?? []) : [];
 }
-const words = (v, s, place) => [v.title, "", v.caption || v.desc.split("\n\n")[0], "", place === "ig" ? `${s.call}: link in our bio.` : `${s.call}: ${v.link || s.link}`, "", ...(v.ai ? ["Voice and pictures made with AI."] : []), (v.tags ?? []).slice(0, 4).map((t) => "#" + t.replace(/[^\p{L}\p{N}]/gu, "")).join(" ")].join("\n").replace(/\n{3,}/g, "\n\n").trim();
+const words = (v) => [v.title, "", v.caption || v.desc.split("\n\n")[0], "", "Like the video? Visit bizzinghive.com", "", (v.tags ?? []).slice(0, 4).map((t) => "#" + t.replace(/[^\p{L}\p{N}]/gu, "")).join(" ")].join("\n").replace(/\n{3,}/g, "\n\n").trim();
 async function toFacebook(v, s, blob, at, onPct) {
   const url = `https://graph-video.facebook.com/${V}/${fb.id}/videos`, post = async (o, n) => { const f = new FormData(); f.append("access_token", fb.token); for (const k in o) f.append(k, o[k]); try { return JSON.parse((await http("POST", url, { body: f, onPct: n })).responseText); } catch (e) { throw metaProblem(e); } };
   let r = await post({ upload_phase: "start", file_size: String(blob.size) }); const { upload_session_id, video_id } = r;
@@ -41,6 +41,6 @@ async function toFacebook(v, s, blob, at, onPct) {
     const a = +r.start_offset, b = +r.end_offset; let err;
     for (let i = 0; i < 4; i++) { try { r = await post({ upload_phase: "transfer", upload_session_id, start_offset: String(a), video_file_chunk: blob.slice(a, b) }, (n) => onPct(Math.min(100, (a + n) / blob.size * 100))); err = null; break; } catch (e) { err = e; if (!fb) break; await nap(1500 * 2 ** i); } } if (err) throw err;
   }
-  const done = await post({ upload_phase: "finish", upload_session_id, title: v.title, description: words(v, s, "fb"), ...(at ? { published: "false", scheduled_publish_time: String(Math.floor(at / 1000)) } : { published: "true" }) });
+  const done = await post({ upload_phase: "finish", upload_session_id, title: v.title, description: words(v), ...(at ? { published: "false", scheduled_publish_time: String(Math.floor(at / 1000)) } : { published: "true" }) });
   if (!done.success) throw new Error("Facebook didn’t accept the video. Try again."); fbVideos.unshift({ id: video_id, title: v.title, description: v.title, published: !at, scheduled_publish_time: at ? at.toISOString() : undefined, created_time: new Date().toISOString() }); return { id: video_id, notes: [] };
 }

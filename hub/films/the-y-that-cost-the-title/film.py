@@ -24,7 +24,7 @@ shot("with his hands", "museum", "in", [cut("frank", .5, .74, .40, enter="none")
 shot("Champion of the United States", "stage", "in", [air("confetti", n=170), cut("frank-win", .5, .72, .44), title("Champion", .5, .17, px=.09)], crop=(.2, .13, .8, .8))
 shot("Five hundred dollars", "curtain", "in", [dict(k="coins", n=90, y=.72), dict(k="count", to=500, pre="$", px=.15, y=.28, over=1.2), tag("in gold coins", .5, .40, at="gold coins")], dim=.35)
 shot("And when he got home", "parade", "in", [air("confetti", n=150)], focus=(-.25, 0))
-shot(57.6, "comb", "in", [cut("bee", .5, .24, .13, enter="fly", at=.2, floor=False), title("Can you|spell it?", .5, .37, px=.10, at=.3), tag("Start free at bizzingbee.com", .5, .56, at=1.1, px=.054), tag("Voice, music and pictures made with AI", .5, .66, at=1.6, px=.03, font="hanken-500", rot=0, face="#d9cfe6")], turn="curtain", quiet=True)
+shot(57.6, "comb", "in", [cut("bee", .5, .24, .13, enter="fly", at=.2, floor=False), title("Can you|spell it?", .5, .37, px=.10, at=.3), tag("Like the video?", .5, .55, at=1.1, px=.054), tag("Visit bizzinghive.com", .5, .62, at=1.5, px=.062)], turn="curtain", quiet=True)
 
 FILM = dict(id="the-y-that-cost-the-title", title="The Y that cost the title", size=(1080, 1920), fps=24, length=62.0, art="../origins-of-the-bee/art", captions={"y": .79}, shots=S, spell=["GLADIOLUS"],
     music=[dict(src="final.mp3", t0=0, t1=62, skip=18)])

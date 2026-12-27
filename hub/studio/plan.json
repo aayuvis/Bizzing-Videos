@@ -13,64 +13,57 @@
    "name": "Bee",
    "app": "Bizzing Bee",
    "list": "Bizzing Bee: spelling",
-   "link": "https://bizzingbee.com",
+   "link": "https://bizzinghive.com",
    "colour": "#f0b13c",
-   "about": "Spelling words and the stories inside them.",
-   "call": "Start free"
+   "about": "Spelling words and the stories inside them."
   },
   "english": {
    "name": "English",
    "app": "Bizzing English",
    "list": "Bizzing English: words that work",
-   "link": "https://aayuvis.github.io/Bizzing_English/",
+   "link": "https://bizzinghive.com",
    "colour": "#ff8a70",
-   "about": "Reading, writing and grammar, one small idea at a time.",
-   "call": "See the app"
+   "about": "Reading, writing and grammar, one small idea at a time."
   },
   "maths": {
    "name": "Maths",
    "app": "Bizzing Maths",
    "list": "Bizzing Maths: number tricks",
-   "link": "https://aayuvis.github.io/Bizzing-Maths/",
+   "link": "https://bizzinghive.com",
    "colour": "#8fb8ff",
-   "about": "Number tricks, puzzles and why they work.",
-   "call": "See the app"
+   "about": "Number tricks, puzzles and why they work."
   },
   "geography": {
    "name": "Geography",
    "app": "Bizzing Geography",
    "list": "Bizzing Geography: our world",
-   "link": "https://aayuvis.github.io/Bizzing_Geography/",
+   "link": "https://bizzinghive.com",
    "colour": "#7fd6a4",
-   "about": "Maps, places and strange true facts.",
-   "call": "See the app"
+   "about": "Maps, places and strange true facts."
   },
   "india": {
    "name": "India",
    "app": "Bizzing India",
    "list": "Bizzing India: stories",
-   "link": "https://bizzingindia.com",
+   "link": "https://bizzinghive.com",
    "colour": "#ff9f4a",
-   "about": "Stories, history and Hindi from India.",
-   "call": "See the app"
+   "about": "Stories, history and Hindi from India."
   },
   "money": {
    "name": "Money",
    "app": "Bizzing Money",
    "list": "Bizzing Money: how it works",
-   "link": "https://aayuvis.github.io/bizzingmoney/",
+   "link": "https://bizzinghive.com",
    "colour": "#c9a2ff",
-   "about": "How money works, for children. Never advice.",
-   "call": "See the app"
+   "about": "How money works, for children. Never advice."
   },
   "film": {
    "name": "Big film",
    "app": "Bizzing",
    "list": "Bizzing big films",
-   "link": "https://bizzingbee.com",
+   "link": "https://bizzinghive.com",
    "colour": "#fbf1dc",
-   "about": "Longer stories for the weekend.",
-   "call": "Start free"
+   "about": "Longer stories for the weekend."
   }
  },
  "ideas": {

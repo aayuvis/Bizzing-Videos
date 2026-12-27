@@ -73,7 +73,7 @@ async function inPieces(who, to, blob, type, onPct) {
   }
 }
 async function toYouTube(v, s, blob, at, onPct) {
-  const meta = JSON.stringify({ snippet: { title: tidy(v.title), description: tidy(v.desc), tags: [...v.tags, MARK + v.id], categoryId: "27", defaultLanguage: "en", defaultAudioLanguage: "en" }, status: { ...(at ? { privacyStatus: "private", publishAt: at.toISOString() } : { privacyStatus: "public" }), selfDeclaredMadeForKids: v.kids, containsSyntheticMedia: v.ai } });
+  const meta = JSON.stringify({ snippet: { title: tidy(v.title), description: tidy(v.desc), tags: [...v.tags, MARK + v.id], categoryId: "27", defaultLanguage: "en", defaultAudioLanguage: "en" }, status: { ...(at ? { privacyStatus: "private", publishAt: at.toISOString() } : { privacyStatus: "public" }), selfDeclaredMadeForKids: v.kids } });
   const type = "video/mp4", x = await gcall("yt", "POST", G + "upload/youtube/v3/videos?part=snippet,status&uploadType=resumable", { headers: { "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": type, "X-Upload-Content-Length": String(blob.size) }, body: meta }), to = x.getResponseHeader("Location");
   if (!to || !new URL(to).hostname.endsWith(".googleapis.com")) throw new Error("YouTube didn’t say where to send the file. Try again.");
   const r = await inPieces("yt", to, blob, type, onPct), notes = [];

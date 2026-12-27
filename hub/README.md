@@ -36,7 +36,9 @@ A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of t
 
 - **No generated video.** Pictures are drawn once, then moved by code, so a word on screen is always spelled right.
 - **Real photographs are never altered**, only cropped, and always credited. A drawing is never presented as a photograph or as a real place.
-- **Say it was made with AI**, in the description and with each site's own label where the API offers one.
+- **Every video ends with "Like the video? Visit bizzinghive.com"**, on its last card and in its description. Never point to one app.
+- **No AI wording** in a video, its description or its posts. The owner decided this. Never claim the opposite either.
+- **Site labels follow each site's own rules.** YouTube asks for its label only on AI scenes that look real, so our drawn videos don't set it. Meta asks for its label on a Reel with a realistic AI voice, so the Instagram helper sets it. A video with AI scenes that could pass for real needs the owner's yes and YouTube's label.
 - **Made for kids** is on by default. It turns off comments and personal ads on YouTube. The owner can change it on each video.
 - **No bait**: no "smash that like button", no countdowns, no prizes.
 - **Facebook and Instagram words are for parents.** Both sites are for people aged 13 and over.

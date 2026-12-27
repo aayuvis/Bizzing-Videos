@@ -160,7 +160,7 @@ shot("That's not a random list", "crowd", "in", [], alive=4.0, crop=(.06, .04, .
 shot("Which is why they look easy", "hills", "in", [*[cut(n, x, .80, h, at=.1 + i * .16, out="Today you need", exit="fall") for i, (n, x, h) in enumerate((("glad", .12, .62), ("cherries", .34, .38), ("gavel", .60, .30), ("eggs", .86, .30)))], drop("GUETAPENS", at="guetapens", px=.25, y=.42, face=CORAL), drop("KNACK", at="knack", px=.25, y=.82, face=GOLD, back=INK)])
 shot("The bee didn't get harder", "windows", "in", [air("snow", n=40)])
 shot("And it all starts", "dawn", "in", [air(n=80), cut("marie", .47, .79, .40, enter="walk", over=2.4, near=.3)])
-shot(502.1, "comb", "in", [title("Bizzing Bee", .5, .44, px=.22, at=.6, face=GOLD, back=INK), tag("bizzingbee.com", .5, .62, at=1.4, px=.058), cut("bee", .5, .30, .17, enter="fly", at=1.2, floor=False), tag("Voice, music and artwork made with AI. The photographs are real.", .5, .90, at=2.2, px=.028, font="hanken-500", rot=0, face="#d9cfe6")], turn=A)
+shot(502.1, "comb", "in", [title("Like the video?", .5, .46, px=.17, at=.6, face=GOLD, back=INK), tag("Visit bizzinghive.com", .5, .66, at=1.4, px=.07), cut("bee", .5, .30, .17, enter="fly", at=1.2, floor=False)], turn=A)
 
 FILM = dict(id="origins-of-the-bee", title="The First Spelling Bee Wasn't in 1925", size=(1920, 1080), fps=24, length=511.0, shots=S,
     spell=["1925", "1908", "BEE", "GLADIOLUS", "CERISE", "ABROGATE", "KNACK", "ALBUMEN", "GUETAPENS"],

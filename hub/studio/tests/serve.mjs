@@ -1,4 +1,4 @@
 // Serves the page under its real sub-path, for the tests.
 import { createServer } from "node:http"; import { readFile } from "node:fs/promises"; import { extname, join, normalize } from "node:path";
-const root = join(import.meta.dirname, ".."), T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" }, at = "/Bizzing-Videos/hub/";
+const root = join(import.meta.dirname, ".."), T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" }, at = "/Bizzing-Videos/studio/";
 createServer(async (q, r) => { const p = new URL(q.url, "http://x").pathname; if (!p.startsWith(at)) return r.writeHead(404).end(); const f = normalize(p.slice(at.length) || "index.html"); try { const b = await readFile(join(root, f)); r.writeHead(200, { "content-type": T[extname(f)] ?? "application/octet-stream" }).end(b); } catch { r.writeHead(404).end(); } }).listen(3199);

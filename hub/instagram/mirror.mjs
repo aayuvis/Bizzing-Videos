@@ -6,8 +6,8 @@ const V = "v27.0", G = `https://graph.facebook.com/${V}/`, HOURS = 26, MOST = 2;
 
 export const plain = (t) => (t ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 export const first = (t) => plain((t ?? "").split("\n")[0]);
-/** Links aren't tappable in an Instagram caption, so the link line becomes "link in our bio". */
-export const caption = (t) => (t ?? "").split("\n").map((l) => (/https?:\/\//.test(l) ? l.replace(/https?:\/\/\S+/g, "link in our bio") : l)).join("\n").trim().slice(0, 2200);
+/** Links aren't tappable in an Instagram caption, so an address is written plainly. */
+export const caption = (t) => (t ?? "").replace(/https?:\/\/(?:www\.)?/g, "").trim().slice(0, 2200);
 /** Out on Facebook in the last day, short enough to be a reel, tall, and not on Instagram yet. Oldest first. */
 export const due = (videos, posts, now) => videos.filter((v) => v.published !== false && now - Date.parse(v.created_time) < HOURS * 36e5 && Date.parse(v.created_time) <= now && v.length >= 3 && v.length <= 900 && tall(v) && first(v.description) && !posts.some((p) => first(p.caption) === first(v.description))).sort((a, b) => Date.parse(a.created_time) - Date.parse(b.created_time)).slice(0, MOST);
 const tall = (v) => { const f = (v.format ?? []).find((x) => x.height && x.width); return !f || f.height > f.width; };
@@ -23,7 +23,7 @@ export async function run({ token, fetch: f = fetch, now = Date.now(), wait = (m
   if (!list.length) { log("Nothing new to copy."); return 0; }
   for (const v of list) {
     const got = await f(v.source); if (!got.ok) throw new Error("Facebook didn’t hand over the video. It will try again in an hour."); const body = Buffer.from(await got.arrayBuffer());
-    const box = await call("POST", ig + "/media", { media_type: "REELS", upload_type: "resumable", caption: caption(v.description), share_to_feed: "true", ...(/made with AI/i.test(v.description) ? { is_ai_generated: "true" } : {}) }, t);
+    const box = await call("POST", ig + "/media", { media_type: "REELS", upload_type: "resumable", caption: caption(v.description), share_to_feed: "true", is_ai_generated: "true" /* Meta requires its own label on a Reel with an AI voice, and every Hub video has one */ }, t);
     const up = await f(`https://rupload.facebook.com/ig-api-upload/${V}/${box.id}`, { method: "POST", headers: { Authorization: "OAuth " + t, offset: "0", file_size: String(body.length) }, body }); if (!up.ok) throw new Error(`Instagram didn’t take the file (${up.status}). It will try again in an hour.`);
     let state = ""; for (let i = 0; i < 30 && state !== "FINISHED"; i++) { await wait(10e3); state = (await call("GET", box.id, { fields: "status_code" }, t)).status_code; if (state === "ERROR" || state === "EXPIRED") throw new Error("Instagram couldn’t use this video. Check that it’s an upright MP4."); }
     if (state !== "FINISHED") throw new Error("Instagram is still working on the video. It will try again in an hour."); await call("POST", ig + "/media_publish", { creation_id: box.id }, t); log("Copied one video to Instagram.");

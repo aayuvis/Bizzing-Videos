@@ -42,7 +42,7 @@ async function play(v) { try { v.pct = 1; v.doing = "Getting the video"; paint()
 const bar = (v, p) => { v.pct = p; const b = document.querySelector(`[data-id="${CSS.escape(v.id)}"] progress`); if (b) b.value = p; };
 const saveEdits = (v) => { if (v.own) return; const e = keep.json("edits"); e[v.id] = { title: v.title, desc: v.desc, caption: v.caption, pick: v.pick, day: v.day, to: v.to, kids: v.kids }; keep.put("edits", e); };
 async function share(v) {
-  const s = subject(v.subject); copy(words(v, s, "ig"), "Words copied. Paste them into Instagram.");
+  copy(words(v), "Words copied. Paste them into Instagram.");
   if (!v.blob) { await play(v); if (!v.blob) return; return say("Ready. Tap Share again."); }     // a phone only opens Share straight after a tap
   const f = new File([v.blob], v.id + ".mp4", { type: "video/mp4" });
   if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); remember(v, "ig", "shared"); paint(); } catch (e) { if (e.name !== "AbortError") say("Your phone didn’t open Share. Use Save to this device, then post it from Instagram."); } } else { save(v); say("Saved to this device, and the words are copied. Open Instagram and post it."); }
@@ -112,7 +112,7 @@ function details(v, s, locked) {
   const set = (k, x, again) => { v[k] = x; saveEdits(v); if (again) { sure = false; paint(); } }, box = el("details", { open: !!v.open, ontoggle: (e) => { v.open = e.target.open; } }, el("summary", { textContent: locked ? "See the words" : "See or change the words, day and places" }));
   if (!locked) box.append(el("fieldset", {}, el("legend", { textContent: "Post it on" }), ...PLACES.map(([k, n]) => el("label", { className: "ck" }, el("input", { type: "checkbox", checked: wants(v, k), data: { f: v.id + "to" + k }, onchange: (e) => set("to", e.target.checked ? [...v.to, k] : v.to.filter((x) => x !== k), true) }), n))), v.pick === "plan" ? field("Its day (leave empty for the next free one)", el("input", { type: "date", value: v.day ?? "", min: ymd(new Date()), onchange: (e) => set("day", e.target.value, true) })) : "");
   box.append(field("Title", el("input", { value: v.title, maxLength: 100, readOnly: locked, onchange: (e) => set("title", e.target.value.trim() || v.title, true) })), field("YouTube description", el("textarea", { value: v.desc, rows: 7, readOnly: locked, onchange: (e) => set("desc", e.target.value) })), field("Facebook and Instagram words, for parents", el("textarea", { value: v.caption, rows: 4, readOnly: locked, onchange: (e) => set("caption", e.target.value) })),
-    locked ? "" : el("label", { className: "ck" }, el("input", { type: "checkbox", checked: v.kids, onchange: (e) => set("kids", e.target.checked) }), "Made for kids (YouTube turns off comments and personal ads)"), el("p", { className: "hint", textContent: `Playlist: ${s.list}. AI label: ${v.ai ? "yes" : "no"}. Link: ${v.link || s.link}` }));
+    locked ? "" : el("label", { className: "ck" }, el("input", { type: "checkbox", checked: v.kids, onchange: (e) => set("kids", e.target.checked) }), "Made for kids (YouTube turns off comments and personal ads)"), el("p", { className: "hint", textContent: `Playlist: ${s.list}. Ends with: Like the video? Visit bizzinghive.com.${v.kind === "film" ? "" : " Instagram shows its own small AI label, because Meta requires it for AI voices."}` }));
   return box;
 }
 async function saveAll() {
