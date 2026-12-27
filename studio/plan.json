@@ -1,0 +1,193 @@
+{
+ "week": [
+  "film",
+  "bee",
+  "english",
+  "maths",
+  "geography",
+  "india",
+  "money"
+ ],
+ "subjects": {
+  "bee": {
+   "name": "Bee",
+   "app": "Bizzing Bee",
+   "list": "Bizzing Bee: spelling",
+   "link": "https://bizzinghive.com",
+   "colour": "#f0b13c",
+   "about": "Spelling words and the stories inside them."
+  },
+  "english": {
+   "name": "English",
+   "app": "Bizzing English",
+   "list": "Bizzing English: words that work",
+   "link": "https://bizzinghive.com",
+   "colour": "#ff8a70",
+   "about": "Reading, writing and grammar, one small idea at a time."
+  },
+  "maths": {
+   "name": "Maths",
+   "app": "Bizzing Maths",
+   "list": "Bizzing Maths: number tricks",
+   "link": "https://bizzinghive.com",
+   "colour": "#8fb8ff",
+   "about": "Number tricks, puzzles and why they work."
+  },
+  "geography": {
+   "name": "Geography",
+   "app": "Bizzing Geography",
+   "list": "Bizzing Geography: our world",
+   "link": "https://bizzinghive.com",
+   "colour": "#7fd6a4",
+   "about": "Maps, places and strange true facts."
+  },
+  "india": {
+   "name": "India",
+   "app": "Bizzing India",
+   "list": "Bizzing India: stories",
+   "link": "https://bizzinghive.com",
+   "colour": "#ff9f4a",
+   "about": "Stories, history and Hindi from India."
+  },
+  "money": {
+   "name": "Money",
+   "app": "Bizzing Money",
+   "list": "Bizzing Money: how it works",
+   "link": "https://bizzinghive.com",
+   "colour": "#c9a2ff",
+   "about": "How money works, for children. Never advice."
+  },
+  "film": {
+   "name": "Big film",
+   "app": "Bizzing",
+   "list": "Bizzing big films",
+   "link": "https://bizzinghive.com",
+   "colour": "#fbf1dc",
+   "about": "Longer stories for the weekend."
+  }
+ },
+ "ideas": {
+  "bee": [
+   [
+    "The Y that cost the title",
+    "1925: the last word is gladiolus, and one letter decides who wins."
+   ],
+   [
+    "Why knack starts with a silent K",
+    "People used to say that K out loud."
+   ],
+   [
+    "Three spellings, one sound",
+    "There, their and they’re, fixed with three pictures."
+   ],
+   [
+    "The word that means a colour and a cherry",
+    "Cerise won in 1926. Hear it, see it, spell it."
+   ]
+  ],
+  "english": [
+   [
+    "The comma that saves Grandma",
+    "“Let’s eat, Grandma” and “Let’s eat Grandma” are not the same dinner."
+   ],
+   [
+    "Fewer or less?",
+    "Can you count it? Then you already know."
+   ],
+   [
+    "Its or it’s?",
+    "One tiny mark, and a trick that works every time."
+   ],
+   [
+    "Show me, don’t tell me",
+    "“She was scared” becomes a picture you can feel."
+   ]
+  ],
+  "maths": [
+   [
+    "The nine times table on your fingers",
+    "Fold one finger down and read the answer."
+   ],
+   [
+    "Add 1 to 100 in ten seconds",
+    "Pair the ends and watch fifty pairs line up."
+   ],
+   [
+    "Is it divisible by three?",
+    "Add the digits. That’s the whole trick, and here is why."
+   ],
+   [
+    "Would you take a penny doubled?",
+    "A penny doubled for thirty days beats a million dollars."
+   ]
+  ],
+  "geography": [
+   [
+    "Why the map makes Greenland huge",
+    "Slide it down to Africa and see its real size."
+   ],
+   [
+    "A country inside another country",
+    "Lesotho has just one neighbour, all the way round."
+   ],
+   [
+    "The river that runs north",
+    "Follow the Nile to the sea."
+   ],
+   [
+    "Two places, one sunrise apart",
+    "What the date line really does."
+   ]
+  ],
+  "india": [
+   [
+    "The goose, the stick and the tortoise who talked",
+    "A Panchatantra story about staying quiet."
+   ],
+   [
+    "Where chess began",
+    "The old Indian game chaturanga, and the piece that became the queen."
+   ],
+   [
+    "Namaste, letter by letter",
+    "Hear it, see it written, say it."
+   ],
+   [
+    "The monkey who left his heart in a tree",
+    "A Panchatantra story about quick thinking."
+   ]
+  ],
+  "money": [
+   [
+    "Need or want?",
+    "A jacket in winter. A second jacket in winter."
+   ],
+   [
+    "What a bank does with your money",
+    "It doesn’t sit in a box with your name on it."
+   ],
+   [
+    "Why the price went up",
+    "Ten children, three umbrellas and one rain cloud."
+   ],
+   [
+    "Interest is rent for money",
+    "Who pays it, who gets it, and why it grows."
+   ]
+  ],
+  "film": [
+   [
+    "How the alphabet got its order",
+    "A longer story for a weekend, from Phoenician traders to your keyboard."
+   ],
+   [
+    "The survey that measured India",
+    "Fifty years of triangles, told with paper maps."
+   ],
+   [
+    "The day the world agreed on time",
+    "1884, and the line through Greenwich."
+   ]
+  ]
+ }
+}
