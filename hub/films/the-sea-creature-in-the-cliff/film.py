@@ -1,0 +1,23 @@
+"""The sea creature in the cliff: Mary Anning, Lyme Regis, seen from behind. The fossil under the slabs is always the same fossil, and it lies beside the car at one true scale: five metres and four and a bit."""
+from neonkit import *
+S, shot = shots()
+
+shot(0, "cliff", "in+", [rush(.5, .5), burst(.5, .54, .60), badge(at=-1), cut("mary#0", .5, .765, .40, enter="none"), tag("Mary Anning, 12", .5, .185, px=.08, face=YEL, at="twelve")])
+shot("a sea creature", "mat", "in", [dig("ichskull", .5, .48, .205, go="stuck", over=2.0, until=.75), title("In a cliff", .5, .17, px=.10, at="stuck")], hue=CYA)
+shot("She lived in Lyme", "cliff", "out", [tag("Lyme Regis, England", .5, .13, px=.075, face=YEL, at="Lyme")], hue=ORA)
+shot("Her family didn't have", "cliff", "right", [cut("lyme#0", .28, .765, .42, enter="skate", at=.3), cut("lyme#1", .74, .765, .44, enter="skate", side="right", at="people who"), cut("shells#1", .5, .40, .15, enter="slam", at="fossils"), tag("Fossils for sale", .5, .15, px=.08, face=YEL, at="sold fossils")])
+shot("Winter was the best", "cliff", "in", [cut("mary#1", .72, .765, .42, enter="skate", side="right"), title("Winter", .5, .15, px=.11, face=CYA, at="Winter")], hue=CYA)
+shot("because bits of the cliff", "mat", "hold", [dig("shells#1", .5, .46, .34, go="crashing", over=2.4, grid=(4, 4)), tag("What was inside", .5, .15, px=.08, face=YEL, at="inside")])
+shot("In eighteen eleven", "cliff", "in+", [cut("joseph", .5, .765, .46, enter="leap", at="brother", hop=2), tag("1811", .5, .11, px=.10, at="eleven"), tag("Her brother Joseph", .5, .205, px=.072, face=YEL, at="Joseph", side="right")], hue=ORA)
+shot("found a very strange", "mat", "in", [burst(.5, .48, .74, hues=(VIO, CYA, YEL)), cut("ichskull", .5, .60, .215, enter="slam"), call("A long jaw", .30, .15, .20, .52, at="pointed jaw", face=YEL, px=.066), call("A huge eye", .66, .24, .70, .475, at="eye socket", px=.066)])
+shot("People thought it was", "cliff", "left", [cut("lyme#1", .30, .765, .46, enter="skate"), cut("lyme#0", .74, .765, .42, enter="skate", side="right"), title("A crocodile?", .5, .16, px=.085, at="crocodile")], hue=CYA)
+shot("Mary kept on looking", "cliff", "in", [cut("mary#2", .5, .765, .46, enter="skate"), tag("A year later", .5, .15, px=.085, face=YEL, at="a year later")], hue=ORA)
+shot("she found the rest", "mat", "hold", [dig("ich", .5, .46, .165, go=.1, over=3.0, sweep=1, grid=(9, 3)), title("The rest of it", .5, .17, px=.085, at="the rest")], hue=CYA)
+shot("because it was about five", "mat", "hold", [scale(("five metres", "ich", 5.0, .44), ("longer than", "car", 4.3, .64), y=.67, metres=5), title("5 metres", .5, .17, px=.10, at="five metres")])
+shot("What they'd actually got", "mat", "in", [rush(.5, .5, at="ichthyosaur"), burst(.5, .48, .74, hues=(CYA, VIO, WHITE)), cut("ichlive", .5, .60, .225, enter="skate", hop=.7), title("Ichthyosaur", .5, .17, px=.085, at="ichthyosaur"), flash("ichlive", .5, .60, .225, hue=CYA, at="ichthyosaur")], hue=CYA)
+shot("which was a reptile", "mat", "right", [cut("ichlive", .5, .60, .235, enter="skate", side="right", hop=.7), title("200 million|years ago", .5, .16, px=.080, at="two hundred")], hue=CYA)
+shot("The word dinosaur", "mat", "in", [burst(.5, .46, .70), title("Dinosaur", .5, .42, px=.11, at="dinosaur"), tag("Not a word yet", .5, .58, px=.085, face=YEL, at="invented")], hue=ORA)
+shot("Mary went on finding", "cliff", "in+", [cut("mary#1", .34, .765, .46, enter="skate"), cut("shells#1", .76, .44, .18, enter="slam", at="fossils"), cut("shells#2", .82, .64, .17, enter="slam", at="fossils", late=.2)])
+shot("and some of hers", "museumhall", "in", [tag("Natural History Museum", .5, .13, px=.062, face=YEL, at="Natural"), tag("London", .5, .21, px=.08, at="London", side="right")], hue=CYA)
+shot("If you ever go", "museumhall", "in+", [cut("ich", .52, .60, .14, enter="slam"), tag("Mary Anning", .5, .655, px=.075, face=YEL, at="her name")], hue=ORA)
+FILM = film("the-sea-creature-in-the-cliff", "The sea creature in the cliff", S, ends(__file__), "cliff.mp3", last="What would you|look for?")

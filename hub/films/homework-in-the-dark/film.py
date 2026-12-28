@@ -1,0 +1,21 @@
+"""Homework in the dark: Becky Schroeder, Toledo, Ohio. Seen from behind. The board gives back light only once the light has gone out."""
+from neonkit import *
+S, shot = shots()
+
+shot(0, "dusk", "in+", [rush(.5, .5), burst(.5, .52, .60), badge(at=-1), cut("beckysit", .5, .765, .42, enter="none"), title("Maths|homework", .5, .235, px=.072, at="maths homework")])
+shot("and it got too dark", "dusk", "in", [glow(mid="dark", shine=False, y=.47, w=.56), title("Too dark", .5, .135, px=.09, at="dark")], hue=CYA)
+shot("She was about ten", "dusk", "right", [cut("beckysit", .5, .765, .44, enter="skate"), tag("Becky Schroeder, about 10", .5, .12, px=.062, face=YEL, at="ten"), tag("Toledo, Ohio", .5, .20, px=.07, at="Toledo", side="right")], hue=ORA)
+shot("So she sat there thinking", "dusk", "in+", [glow(mid="lit up", y=.46, w=.56)], hue=CYA)
+shot("She got hold of some paint", "mat", "in", [burst(.5, .50, .70), cut("paint", .5, .745, .44, enter="slam"), tag("It glows in the dark", .5, .16, px=.075, face=YEL, at="glows")])
+shot("It soaks up light", "mat", "hold", [glow(mid="gives it", paper=False, y=.47, w=.58), tag("Soaks up light", .5, .14, px=.08, face=YEL, at="soaks", out="gives it"), tag("Gives it back", .5, .14, px=.08, face=YEL, at="gives it", late=.2)], hue=ORA)
+shot("She painted it on a board", "mat", "in", [burst(.5, .50, .70, hues=(CYA, MAG, YEL)), cut("becky#1", .40, .765, .52, enter="skate"), cut("paint", .80, .74, .20, enter="slam", at=.3)])
+shot("took it into the bathroom", "mat", "in+", [glow(mid=.05, paper=False, y=.47, w=.50), tag("The darkest room", .5, .14, px=.078, face=YEL, at="darkest")], hue=CYA)
+shot("and then she put a sheet", "mat", "in+", [glow(mid=-9, go="She could", over=1.7, y=.47, w=.62)], hue=CYA)
+shot("and she started shouting", "mat", "in", [rush(.5, .5), burst(.5, .50, .74), cut("becky#2", .5, .765, .48, enter="leap"), title("It works!", .5, .16, px=.11, at="it works"), flash("becky#2", .5, .765, .48, at="it works")])
+shot("Her dad was a patent", "mat", "in", [burst(.5, .50, .70, hues=(VIO, CYA, YEL)), cut("patent", .5, .755, .48, enter="slam"), tag("A patent lawyer", .5, .15, px=.08, at="patent lawyer")], hue=ORA)
+shot("and she had a patent", "mat", "in+", [burst(.5, .50, .70), cut("becky#1", .5, .765, .50, enter="leap"), tag("Patented in 1974", .5, .12, px=.075, at="patent"), tag("Aged 12", .5, .21, px=.09, face=YEL, at="twelve", side="right")])
+shot("Grown-ups wanted one as well", "bedroom70", "left", [cut("night#0", .5, .765, .48, enter="skate"), tag("Nurses", .5, .14, px=.09, face=YEL, at="Nurses")], hue=CYA)
+shot("photographers used it", "mat", "right", [burst(.5, .50, .70, hues=(MAG, ORA, YEL)), cut("night#1", .5, .765, .48, enter="skate", side="right"), tag("Photographers", .5, .14, px=.09, face=YEL, at="photographers")])
+shot("Sailors used it", "mat", "left", [burst(.5, .50, .70, hues=(CYA, VIO, WHITE)), cut("night#2", .5, .765, .48, enter="skate"), tag("Sailors", .5, .14, px=.09, face=YEL, at="Sailors")], hue=CYA)
+shot("I never did find out", "dusk", "in", [cut("paper", .5, .76, .50, enter="slam", hop=1.2), title("?", .5, .52, px=.24, face=MAG, at="whether", rot=-8)], hue=ORA)
+FILM = film("homework-in-the-dark", "Homework in the dark", S, ends(__file__), "glow.mp3", last="What would|you invent?")

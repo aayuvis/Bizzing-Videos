@@ -124,6 +124,455 @@
    "ar": "16:9",
    "sprite": true,
    "p": "Full-length picture, every child whole from hair to shoes with empty space above the heads and below the shoes. Four different present-day children aged ten to thirteen standing in a row with a clear gap between each, facing us, spelling a word: a girl with deep brown skin and long dark hair, eyes shut, thinking hard; a boy with pale rosy skin and short fair hair writing with one finger on his palm; a girl with very dark brown skin and short black curls, one finger in the air, a big smile; a boy with light rosy-beige skin, short black hair and glasses, waving. Everyday clothes in different colours, each with a plain blank white card on a string round the neck. Simple cartoon faces."
+  },
+  "library60": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A public library in an American town in the early 1960s: tall wooden bookshelves full of plain coloured books with blank spines, a wooden ladder, a reading table with a green-shaded brass lamp, big sunny window. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "room60": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A teenage girl's small bedroom in America in the 1960s at night: in the middle of the picture a wooden desk with an old typewriter and a glowing desk lamp, a window with a dark blue night sky and stars, a narrow bed, a shelf with plain books, bare wooden floorboards in front. Nobody in it. The room fills the whole tall picture from edge to edge: no white border, no frame. Keep every important thing in the middle half of the height; the lowest quarter is only plain wooden floorboards."
+  },
+  "arena": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A big bright sports arena in the 1970s seen from the floor: a pair of gymnastics uneven bars on slim steel posts in the middle of the picture, one bar higher than the other, a thick blue mat under them, curved rows of seats full of tiny simple round-headed spectators far behind, and a plain empty sky-blue wall above. Nobody on the bars. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "village": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A village in the countryside of Malawi in southern Africa on a bright day: warm red-brown earth, a few neat small brick houses with thatched and tin roofs, a green-gold maize field, tall slim blue-gum trees, soft hills far away, a very wide sky. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "villagenight": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. The same kind of village in the countryside of Malawi on a clear night: neat small brick houses with thatched and tin roofs, tall slim blue-gum trees, soft hills, a deep navy sky with many simple stars and a big moon, everything clearly visible in soft blue moonlight, all windows dark. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "smalllibrary": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A small, simple one-room village library in Malawi: cream walls, two wooden shelves with plain coloured books with blank spines, one wooden table and a stool, a sunny window with a maize field outside. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "scrapyard": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A tidy scrapyard in the countryside of Malawi on a sunny day: rounded piles of old car parts, wheels, pipes and metal sheets in faded blue, tangerine and rust brown, an old rusty tractor without wheels, blue-gum trees behind, red-brown earth. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "mumbai": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A lively street in Mumbai on a bright morning: old four-storey apartment houses with balconies and plants in cream, coral and pale blue, one black-and-yellow taxi parked, a red double-decker bus far away, palm trees, a glimpse of the sea. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "mumbaitrain": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A railway platform in Mumbai in the morning: a long local train in cream and raspberry stands at the platform with its wide doors open, a tiled platform roof on iron pillars, a round clock with a blank face, warm sunlight. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground. One single sharp picture from top to bottom, with the station roof at the top; no blurred area, no second picture."
+  },
+  "flat": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A child's study corner in a Mumbai flat: in the middle of the picture a wooden desk that is completely empty, with an empty chair and an open empty blue school bag on the floor, a window with palm trees and apartment houses outside, a ceiling fan, a pot plant. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-susan": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same teenage American girl of the early 1960s two times in a row, well apart from each other, both times seen from directly behind so no face is seen: shoulder-length light-brown hair, a blue denim jacket, rolled-up jeans, white shoes. First sitting on a wooden chair at a small wooden desk, typing on a butter-yellow typewriter; second standing, reaching one arm up high, as if to a shelf, but there is no shelf. Full-length picture: every person whole from hair to shoes, with green space under the shoes. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-manus": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One neat thick stack of cream typing paper tied with a raspberry ribbon, completely blank, seen from the front and a little from above. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-novel": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One closed paperback book standing upright, seen exactly from the front, with a completely plain navy cover and cream page edges, no writing and no picture on it. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-readers": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Five different present-day teenagers standing in a row, well apart from each other, facing us, each one happily reading a plain navy paperback book held open in front of them: different skin tones from pale rosy to deep brown, different hair, everyday clothes in coral, blue, cream and yellow. Full-length picture: every person whole from hair to shoes, with green space under the shoes. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-nadia": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same fourteen-year-old girl gymnast of the 1970s three times in a row, well apart from each other, each time seen from directly behind so no face is seen: dark-brown hair in a ponytail with a red ribbon, wearing a plain white full-length tracksuit that covers arms and legs down to the ankles, white gym shoes. First stretched out straight, both arms straight up, hands closed as if hanging from a bar, but there is no bar; second standing proudly with both arms up in a V; third standing with one hand on the back of her head, puzzled."
+  },
+  "s-announcer": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "A friendly sports announcer of the 1970s, a woman in a navy blazer with a scarf, speaking happily into a silver microphone on a small stand, one arm out."
+  },
+  "s-william": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same fourteen-year-old Malawian boy three times in a row, well apart from each other, each time seen from directly behind so no face is seen: dark brown skin, very short black hair, a plain butter-yellow T-shirt, long navy trousers, sandals. First sitting on a small wooden stool, bending over a big open book on his knees; second walking and carrying one bicycle wheel under his arm; third standing with both arms thrown up in joy, looking up."
+  },
+  "s-textbook": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One big thick closed school textbook with a plain sky-blue cover, standing at a slight angle, no writing and no picture on it. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-fan": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One old rusty metal cooling fan from a tractor engine seen from the front: a small round hub with a hole in the middle and six separate wide flat metal blades around it like flower petals, with clear empty space between the blades. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-shock": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One old car shock absorber, a grey metal tube with a thinner shiny rod coming out and a coiled spring around it, lying at a slant. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-oldbike": {
+   "ar": "4:3",
+   "sprite": true,
+   "p": "One old broken bicycle in side view: a faded blue frame, only one wheel, a loose hanging chain, a missing saddle. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-pipe": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "Three straight hollow plastic water pipes, cream coloured, of different lengths, seen exactly from the side, one above the other, plain smooth tubes. The pipe ends are dark open holes. No face of any kind. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-wtower": {
+   "ar": "9:16",
+   "sprite": true,
+   "p": "One tall slim homemade tower for a small windmill, seen exactly from the front: three long rough wooden poles leaning together to a narrow top, joined by many short wooden rungs like a ladder. At the very top only a small grey metal box. No blades and no wheel. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-wblades": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "The turning part of a small homemade windmill, seen exactly from the front: a round rusty fan in the centre with four long flat cream-coloured blades fixed to it, pointing exactly up, down, left and right, in the shape of a plus sign, all the same length. Nothing else, no pole, no tower. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-bulb": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One clear glass light bulb hanging straight down from a short plain wire, switched off, seen from the front. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-tilak": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same thirteen-year-old Indian boy with brown skin and short black hair, in a white school shirt and long navy trousers three times in a row with a very wide clear gap between each, every time seen from directly behind so no face is seen at all, whole from hair to shoes: first standing with both hands on his head in dismay; second standing and pointing up to one side with a stretched arm; third standing and holding a brown paper parcel tied with string out to the right side, so the parcel can be seen. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-dabbawalas": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Four friendly Mumbai lunch carriers standing in a row, well apart from each other, facing us: Indian men of different ages from young to grey-haired, brown skin, loose white cotton shirts, light trousers, sandals, each wearing a white boat-shaped cotton cap, each carrying one or two round steel lunch tins, proud and smiling."
+  },
+  "s-dabba": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One plain shiny grey steel Indian lunch tin: a tall cylinder made of three stacked round steel boxes, a steel frame at both sides and a round carrying handle on top, one small tangerine paint dot on the lid. Plain metal all round. Definitely no face of any kind. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-dabbabike": {
+   "ar": "4:3",
+   "sprite": true,
+   "p": "One dark-blue bicycle in side view facing right, standing free: one plain handlebar with nothing on it, a brown saddle, two wheels, and over the back wheel one flat wooden carrier with six plain grey steel cylinders like tin cans standing upright on it in a neat row. The cylinders are smooth plain metal. Nobody on it. It is an ordinary object: absolutely no faces, eyes or mouths anywhere, no bell, no lamp."
+  },
+  "s-parcel": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One brown paper parcel tied with raspberry string, seen from the front, completely blank. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-phone": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One modern smartphone standing upright seen exactly from the front, navy case, its screen plain butter yellow and completely empty. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere."
+  },
+  "s-dad": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One tired Indian office worker with brown skin and short black hair, in a pale blue shirt and dark trousers, whole from hair to shoes, seen from directly behind so no face is seen, shoulders dropped, an office bag hanging from one hand. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-neighbours": {
+   "ar": "16:9",
+   "sprite": true,
+   "ref": [
+    "s-william.jpg"
+   ],
+   "p": "The attached picture shows a Malawian boy with dark brown skin and black hair. Draw five more people from his village, with the same dark brown skin and black, grey or covered hair, in the same look. Five cheerful Malawian villagers of different ages standing in a row, well apart from each other, facing us, every one of the five has the same dark brown skin as the boy on face, neck, arms and hands, all neatly dressed and all wearing sandals or shoes: a grandfather in a blue shirt and long trousers with a walking stick, a mother in a coral blouse and a long bright patterned wrap skirt, a young man in a yellow shirt and long trousers holding a small mobile phone, a teenage girl in an orange dress with sleeves holding a small mobile phone, an older woman in a cream blouse, long navy skirt and a bright headscarf. All smile happily."
+  },
+  "sewroom": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A small cosy sewing room in an American house in the evening: in the middle of the picture a strong wooden table that is empty, behind it shelves full of rolls of cloth in many colours and patterns, a warm lamp, a window with city lights far away. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "tieshop": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. The inside of a small smart clothes shop with nothing on sale yet: a long empty wooden counter in the middle of the picture, empty wooden shelves on the wall behind, round lamps, a big window onto a city street in the evening. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-moz": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same young Black American boy with dark brown skin and very short black hair three times in a row with a very wide clear gap between each, every time seen from directly behind so no face is seen at all, whole from hair to shoes: first aged nine in a plain white shirt and navy trousers, sitting on a low stool and leaning forward over something in his hands; second aged nine, standing and holding a long strip of bright cloth stretched out between his two raised hands; third aged fifteen, much taller, in a smart magenta blazer and navy trousers, one hand on his hip and the other raised in a wave."
+  },
+  "s-mozgran": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One Black American grandmother with dark brown skin and grey hair in a neat bun, in a violet cardigan and a long skirt, standing, whole from hair to shoes, seen from directly behind so no face is seen, one arm stretched out to the side, pointing with an open hand."
+  },
+  "s-ties": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Three different bow ties in a row with a very wide clear gap between each, each one tied and seen exactly from the front: first magenta with white polka dots; second cyan with thin yellow stripes; third violet with an orange flower pattern. No letters and no logos. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-machine": {
+   "ar": "4:3",
+   "sprite": true,
+   "p": "One old-fashioned heavy black sewing machine with a hand wheel, seen from the side. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-cloth": {
+   "ar": "4:3",
+   "sprite": true,
+   "p": "A pile of five rolls of cloth lying on top of each other, each a different bright colour and pattern: dots, stripes, checks, flowers, plain. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "parisschool": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A big old classroom in Paris in the 1820s: high arched windows with beams of light, bare stone walls, long dark wooden tables and benches, very big heavy closed books on the tables. Nobody in it, nothing modern. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "coupvray": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A small French country village around 1810: low stone houses with tiled roofs and wooden shutters, a church tower, a cobbled lane in the middle of the picture, fields and trees behind, an evening sky. Nobody in it, no animals, nothing modern. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "lift": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. The inside of a present-day lift, looking at the closed shiny steel doors, with one tall blank steel panel beside them in the middle of the picture that has six big round glowing blank buttons one above the other, nothing written on any of them. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-louis": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same French schoolboy of the 1820s with fair skin and wavy light-brown hair, in a dark blue jacket with a high collar, long grey trousers and black boots three times in a row with a very wide clear gap between each, every time seen from directly behind so no face is seen at all, whole from hair to shoes: first aged ten, small, standing with a small cloth bundle in one hand; second aged fifteen, sitting on a wooden stool, bending forward with both hands held out low in front of him; third aged fifteen, standing straight, one arm raised high in the air."
+  },
+  "s-bigbook": {
+   "ar": "4:3",
+   "sprite": true,
+   "p": "One enormous very thick old book lying open, seen from the front and a little from above, both pages completely blank cream paper, a worn brown leather cover. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-finger": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One hand of a boy with fair skin coming down from the top right corner in a dark blue sleeve, the first finger stretched out and pointing down to the lower left, its tip touching something, the other fingers curled in. Only the hand and the sleeve."
+  },
+  "s-lyme": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Two English holiday visitors of 1811 standing side by side with a wide clear gap, facing us, whole from hat to shoes: a lady in a long violet coat and a bonnet holding a small basket, and a gentleman in a tall hat and a blue tailcoat, both looking down with great interest at a small stone in their hand. Simple cartoon faces."
+  },
+  "dusk": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. The inside of a big American family car of the early 1970s seen from the back seat, looking forward over the wide front seat and out through the windscreen: it is getting dark, a supermarket car park with a few street lamps and a violet evening sky outside. Nobody in the car, nobody outside, no writing on any sign. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "bedroom70": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A child's bedroom in the early 1970s with the lights switched off, very dark blue and violet, only a little moonlight from the window: in the middle of the picture a plain wooden desk that is completely empty, a bed with a patterned cover, a round paper lamp that is off. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-becky": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same ten-year-old American girl of the early 1970s with fair skin and long straight light-brown hair in a yellow striped jumper, wide blue jeans and white shoes three times in a row with a very wide clear gap between each, every time seen from directly behind so no face is seen at all, whole from hair to shoes: first sitting on a low seat, bending over something on her knees; second standing and holding one flat blank rectangular board up high in front of her with both hands; third jumping, both arms thrown up in joy."
+  },
+  "s-night": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Three different grown-ups of the 1970s standing in a row with a very wide clear gap between each, facing us, whole from head to shoes: a Black nurse with dark brown skin in a white uniform and a white cap, writing on a clipboard; a photographer with light brown skin and a moustache, with a big camera round his neck; a sailor with pale skin in a plain navy-blue uniform and a round white cap, holding a clipboard. No badges, no letters. Simple cartoon faces. The photographer stands alone in the middle, far away from the other two. Full-length picture: every person whole from hair to shoes, with green space under the shoes. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-paint": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One small open tin of thick bright yellow paint with a flat paint brush lying across the top, a drip down the side, no label. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "suratroom": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A child's bright study corner in a flat in a city in Gujarat, India, in the evening: in the middle of the picture a wooden desk that is completely empty, a window with a balcony, flowerpots and apartment houses with lit windows, a shelf with plain books, a ceiling fan. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "contesthall": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A big modern hall set up for a contest: three rows of small single desks, each with a chair and one blank sheet of paper, a wide empty stage behind with tall violet curtains, beams of cyan and magenta light from above. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-pri": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same eleven-year-old Indian girl with brown skin and long black hair in two neat plaits, in a plain orange shirt, long navy trousers and white shoes three times in a row with a very wide clear gap between each, every time seen from directly behind so no face is seen at all, whole from hair to shoes: first sitting on a brown wooden stool, leaning forward with one hand on her forehead; second walking with a big magenta backpack; third jumping with both arms thrown up in joy, seen only from behind: the back of her head and her two plaits, never her face. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-grown": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Four ordinary grown-ups of today, all tall adults of about the same height, standing in a row with a clear gap between each, facing us: a man with pale skin and a red beard in a checked shirt scratching his head; a woman with light brown skin, short black hair and glasses in a cyan cardigan counting on her fingers; an old man with dark brown skin and short white hair in a navy jumper with his eyes shut, thinking hard; a tall woman with light rosy-beige skin and a blonde bun in a violet office suit with her hand on her chin. Simple cartoon faces. Full-length picture: every person whole from hair to shoes, with green space under the shoes. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-abacus": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One wooden counting frame seen flat and exactly from the front, like a picture on a wall: a complete rectangular wooden frame with five straight horizontal rods, each rod with ten round beads in magenta, cyan and yellow. It is an ordinary object: no face, no eyes, no mouth. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "cliff": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A wild beach on the south coast of England around 1811 after a storm: high dark grey cliffs made of many flat layers of rock on the left and in the middle, a fresh fall of broken stones at their foot, wet sand and pebbles, a rough sea with foam at the right, a dramatic clearing sky. Nobody in it, no animals, no buildings. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "museumhall": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A grand old natural history museum hall: high round arches and columns of pale stone, a wide shiny floor, one very wide empty glass case on a low stand in the middle of the picture, beams of light from high windows. Nobody in it, nothing in the case. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-mary": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same English girl of 1811, twelve years old, with fair skin and brown hair under a simple straw bonnet, a long dark green dress, a cream shawl and brown boots three times in a row with a very wide clear gap between each, every time seen from directly behind so no face is seen at all, whole from hair to shoes: first kneeling on both knees and lifting a small hammer; second standing and pointing up to one side with a stretched arm; third standing with a round basket full of plain grey stones on one arm and a hammer in the other hand. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-joseph": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One English boy of 1811, fifteen years old, with fair skin and brown hair under a flat cap, brown jacket, long trousers and boots, whole from cap to boots, seen from directly behind so no face is seen, leaning back in surprise with both arms thrown out to the sides."
+  },
+  "s-ichskull": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The fossil skull of an ichthyosaur seen from the side, facing left: a very long narrow pointed jaw with many small cone-shaped teeth, and one enormous round eye socket with a ring of thin bone plates, grey-brown stone bone. A museum fossil, not scary, no flesh."
+  },
+  "s-ich": {
+   "ar": "21:9",
+   "sprite": true,
+   "p": "The whole fossil skeleton of an ichthyosaur, an ancient sea reptile, seen exactly from the side, facing left, lying flat and stretched out: a long pointed jaw, one huge round eye socket, a long row of ribs and backbones, two paddle-shaped front flippers, two small back flippers, and a long tail that bends down at the end. Grey-brown stone bone. The whole skeleton is in the picture."
+  },
+  "s-ichlive": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "One living ichthyosaur, an ancient sea reptile shaped like a dolphin, swimming, seen from the side, facing left: smooth dark blue back, pale belly, a long pointed snout, one very big round friendly eye, two paddle flippers, a fin on its back and an upright crescent-shaped tail. Gentle, not scary."
+  },
+  "s-shells": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Three different fossils in a row with a wide clear gap between each: a big curled ammonite shell in golden-grey stone; a small ammonite cut in half and polished; a smooth pointed bullet-shaped belemnite stone. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-car": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "One small present-day family car in bright orange, seen exactly from the side, facing left, no number plate, no badge, dark windows, nobody in it. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "maidan": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A huge open public cricket ground in the middle of Mumbai in the late afternoon in the 1980s: flat dusty pitch in the middle of the picture, worn grass, tall trees and old low apartment houses all round the edge, a golden and magenta evening sky with dust in the light. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "stadium": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A gigantic round cricket stadium seen from the pitch: bright green grass, stands packed with thousands of tiny simple round-headed people, tall floodlights with beams of cyan and yellow light, a deep violet sky. Nobody on the grass, no writing on any board. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-sachin": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same Indian boy, thirteen years old, with brown skin and curly black hair, no cap and no helmet, in plain white cricket clothes with white leg pads and white gloves three times in a row with a very wide clear gap between each, every time seen from directly behind so no face is seen at all, whole from hair to shoes: first bending in a batting stance with a plain wooden cricket bat held ready near the ground; second worn out, leaning forward with both hands on top of the bat like a walking stick; third standing proudly with the bat lifted high in one hand."
+  },
+  "s-bowlers": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Four different Indian boys and teenagers of the 1980s in a row with a very wide clear gap between each, all with brown skin and black hair, in white cricket clothes, each running to the right and swinging one arm over to throw a red cricket ball. Whole from hair to shoes. Simple cartoon faces."
+  },
+  "s-stumps": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "A cricket wicket seen flat and exactly from the front: three straight upright wooden stumps, all exactly the same height and the same thickness, standing parallel and close together, with two small wooden bails lying level along the flat top. It is an ordinary object: no face, no eyes, no mouth. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-coin": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One plain round shiny silver coin seen exactly from the front, with a raised rim, completely blank, nothing on it. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-coach": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One older Indian cricket coach with brown skin and grey hair under a white cap, a white shirt and dark trousers, a whistle on a string, whole from cap to shoes, seen from directly behind so no face is seen, one arm raised, calling out."
+  },
+  "s-football": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One classic football with black and white patches, seen from the front. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-schoolbooks": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "A stack of five school books and notebooks lying on top of each other, each a different bright colour, plain covers with no letters, a pencil on top. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-vans": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Three plain delivery vans in a row with a clear gap between each, seen exactly from the side, facing right, one magenta, one cyan, one yellow, no letters, no logos, no number plates, dark windows, nobody inside. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-paper": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One blank sheet of school paper, a little crumpled, with pale blue lines and a red margin line, nothing written on it, seen from the front, tilted a little. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-parents": {
+   "ar": "4:3",
+   "sprite": true,
+   "p": "An American mother with light brown skin and curly dark hair and a father with fair skin and glasses, sitting side by side behind a kitchen table with a plain cloth, both puzzled, counting on their fingers and looking up. The whole table with its legs is in the picture. Simple cartoon faces. The same flat green fills the whole background from edge to edge, with no boxes, no panels, no frames and no symbols in the air."
+  },
+  "s-suit": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One small smart boy's suit on a wooden hanger: a navy jacket, a white shirt and a pair of trousers, no tie, nobody in it. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-horn": {
+   "ar": "3:4",
+   "sprite": true,
+   "p": "One old-fashioned loudspeaker horn on a pole, seen from the side, facing right, no letters. It is an ordinary object: no face, no eyes, no mouth."
   }
  }
 }

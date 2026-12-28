@@ -1,0 +1,23 @@
+"""Moziah and the bow tie: Moziah Bridges, Memphis. Seen from behind. The coins are the sum: what is left over is always the price take away the cost. The strip is sewn inside out and pulled through its own gap."""
+from neonkit import *
+S, shot = shots()
+
+shot(0, "sewroom", "in+", [rush(.5, .5), burst(.5, .52, .64), badge(at=-1), cut("moz#1", .5, .765, .46, enter="none"), tag("Moziah Bridges", .5, .185, px=.08, face=YEL, at="Bridges")])
+shot("and came back in a suit", "mat", "in", [burst(.5, .50, .72, hues=(CYA, MAG, YEL)), cut("suit", .5, .765, .56, enter="leap"), cut("ties#0", .5, .452, .085, enter="slam", at="tie"), title("Suit and tie", .5, .125, px=.075, at="suit")], hue=CYA)
+shot("He's from Memphis", "tieshop", "out", [tag("Memphis, Tennessee", .5, .14, px=.075, face=YEL, at="Memphis")], hue=ORA)
+shot("when he was nine he wanted", "mat", "in", [burst(.5, .50, .70), cut("ties#2", .5, .66, .34, enter="slam", at="bow tie", hop=1.5), tag("Aged 9", .5, .16, px=.09, face=YEL, at="nine")])
+shot("He couldn't find any", "tieshop", "right", [cut("moz#1", .5, .765, .42, enter="skate"), title("Not cool enough", .5, .16, px=.08, at="find any")], hue=CYA)
+shot("so his grandmother helped", "sewroom", "in", [cut("mozgran", .30, .765, .48, enter="skate"), cut("moz#0", .74, .765, .34, enter="skate", side="right"), tag("His grandmother", .5, .14, px=.075, face=YEL, at="grandmother")], hue=ORA)
+shot("It's fiddly work", "sewroom", "in+", [burst(.5, .52, .64), cut("machine", .5, .74, .36, enter="slam", hop=5), title("Fiddly", .5, .16, px=.11, at="fiddly")])
+shot("You stitch the cloth", "mat", "hold", [sew(sew=2.6, mid="little gap", y=.46), tag("Inside out", .5, .20, px=.085, face=YEL, at="inside out"), tag("A little gap", .5, .66, px=.075, at="little gap", side="right")], hue=CYA)
+shot("and then pull the whole", "mat", "hold", [sew(sewn=True, go="whole thing", over=2.0, y=.46), tag("Pull it through", .5, .20, px=.085, face=YEL, at=.1)], hue=CYA)
+shot("He kept making them", "tieshop", "left", [burst(.5, .48, .66), cut("ties#0", .20, .60, .20, enter="slam", at=.05), cut("ties#1", .52, .52, .20, enter="slam", at=.3), cut("ties#2", .80, .62, .20, enter="slam", at=.55), title("For sale", .5, .16, px=.10, at="buy them")])
+shot("Say the cloth and thread", "mat", "hold", [profit(5, 20, ("five dollars", "cost"), ("twenty", "price"), y=.28, ty=.16)], hue=CYA)
+shot("The fifteen dollars", "mat", "hold", [profit(5, 20, (-9, "cost"), (-8, "price"), (.05, "left"), y=.28, ty=.16), tag("Profit", .5, .675, px=.085, face=YEL, at="profit")], hue=CYA)
+shot("and you can use some", "sewroom", "in+", [cut("cloth", .5, .74, .42, enter="slam"), tag("More cloth", .5, .15, px=.085, face=YEL, at="more cloth")])
+shot("By the time he was fifteen", "tieshop", "in", [rush(.5, .5), burst(.5, .50, .70), cut("moz#2", .5, .765, .50, enter="leap"), tag("Aged 15", .5, .13, px=.09, face=YEL, at="fifteen"), flash("moz#2", .5, .765, .50, at=.3)])
+shot("he had a deal", "mat", "in", [heap("ties#1", 30, 1, at="every team", over=1.6, per=6, y0=.25, y1=.65, y=.16), tag("One for every NBA team", .5, .695, px=.055, at="NBA", side="right")], dim=.35)
+shot("He tells people to take", "sewroom", "in", [cut("moz#0", .5, .765, .46, enter="slam"), title("Take your time", .5, .16, px=.08, at="their time")], hue=ORA)
+shot("It's good advice for", "tieshop", "right", [cut("moz#2", .5, .765, .48, enter="skate")], hue=CYA)
+shot("and it's very good advice", "mat", "in+", [burst(.5, .50, .72, hues=(VIO, MAG, YEL)), cut("ties#0", .5, .64, .34, enter="slam", hop=2.6)])
+FILM = film("moziah-and-the-bow-tie", "The boy who made his own bow tie", S, ends(__file__), "ties.mp3", last="What could|you make?")
