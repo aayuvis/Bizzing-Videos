@@ -1,0 +1,74 @@
+{
+ "style": "STYLE: a bold modern animated-film frame that mixes 3D and printed comic art: chunky stylised 3D characters with hand-inked contour lines and hatching drawn on top, large and small halftone dots in the shadows and the glow, coloured edges slightly out of register in cyan and magenta, quick paint-stroke highlights, dramatic low camera angle with strong perspective, electric coloured light and haze. Palette: hot magenta, electric cyan, violet, deep midnight blue, flashes of acid yellow. Entirely original characters and an original world: no superhero, no mask, no costume, no spider, no web, no emblem, nothing from any existing film, comic or game. No text, letters, numbers, signs or writing anywhere. Nobody may look like any real or famous person. A cheerful picture for children. The picture fills the whole frame and runs off all four edges: no border, frame or margin.",
+ "sprite_style": "STYLE: a bold modern animated-film frame that mixes 3D and printed comic art: chunky stylised 3D characters with hand-inked contour lines and hatching drawn on top, large and small halftone dots in the shadows and the glow, quick paint-stroke highlights, dramatic low camera angle with strong perspective, bright clear light. Palette: hot magenta, electric cyan, violet, deep midnight blue, flashes of acid yellow. Entirely original characters and an original world: no superhero, no mask, no costume, no spider, no web, no emblem, nothing from any existing film, comic or game. No text, letters, numbers, signs or writing anywhere. Nobody may look like any real or famous person. A cheerful picture for children. ONLY the subject itself, whole, not cut off, standing free: no scenery, no shadow on the ground, no glow, no coloured haze around it. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, and no green anywhere on the subject.",
+ "slots": {
+  "pond": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A frozen pond at the edge of a small town in Maine in the winter of 1873: one very wide sheet of blue ice with a few skate marks that fills the lower half down to the bottom edge, snowy banks, little wooden houses with lit yellow windows, a white church, dark pines, big snowflakes, a magenta and violet evening sky. Nobody in it, no animals. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "parlour": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A cosy farmhouse parlour in 1873: a round table with a sewing basket, spools of thread and a coil of wire, a black iron stove with a bright glow, a window with snow and violet evening light outside, a rag rug. Nobody in it, no animals. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "works": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. The inside of a small brick factory in the 1880s seen from low down: long workbenches with shiny coils of wire and piles of fluffy brown pads, big wheels and belts along the ceiling, tall windows with beams of cyan and yellow light. Nobody in it, no animals. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "parade": {
+   "ar": "9:16",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A happy present-day winter parade at dusk on the main street of a small American town with old brick shops, snow and strings of glowing lamps: families of many ages and looks walk towards us, everybody wears big colourful fluffy earmuffs, blank bunting overhead. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain snowy ground."
+  },
+  "s-chester": {
+   "ar": "16:9",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. The same fifteen-year-old American farm boy of 1873 three times in a row with a very wide clear gap between each: short brown hair, pale rosy skin, blue wool jacket, brown trousers, old metal ice skates strapped on brown boots. First shivering, both hands over his bare red ears; second holding up a thin bent wire headband with one empty round loop at each end, one eyebrow up, a clever grin; third speeding on one skate with arms out and a big laugh, wearing brown fluffy round earmuffs on a thin steel band.",
+   "sprite": true
+  },
+  "s-gran": {
+   "ar": "3:4",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A cheerful grandmother of 1873 sitting on a simple wooden chair, sewing a fluffy brown pad with needle and thread: grey hair in a bun, round glasses, navy dress, cream apron.",
+   "sprite": true
+  },
+  "s-muffs": {
+   "ar": "1:1",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. One pair of old-fashioned earmuffs seen from the front, standing upright by itself: a thin curved steel headband that makes an arch, with one big round fluffy brown fur pad at each end. It is an ordinary object: no face, no eyes, no mouth.",
+   "sprite": true
+  },
+  "s-wire": {
+   "ar": "1:1",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. One simple homemade headband of bent grey wire seen from the front: a thin arch with one empty round wire loop at each end. It is an ordinary object: no face, no eyes, no mouth.",
+   "sprite": true
+  },
+  "s-patent": {
+   "ar": "3:4",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ],
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. One old official certificate, a big upright sheet of thick cream paper with a magenta wax seal and a short blue ribbon at the bottom, completely blank, seen from the front. It is an ordinary object: no face, no eyes, no mouth.",
+   "sprite": true
+  }
+ }
+}

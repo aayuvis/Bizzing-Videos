@@ -1,62 +1,143 @@
 [
  {
+  "name": "Neon",
+  "use": "A kid did that",
+  "pictures": "neon",
+  "made_with": "",
+  "style": "STYLE: a bold modern animated-film frame that mixes 3D and printed comic art: chunky stylised 3D characters with hand-inked contour lines and hatching drawn on top, large and small halftone dots in the shadows and the glow, coloured edges slightly out of register in cyan and magenta, quick paint-stroke highlights, dramatic low camera angle with strong perspective, energetic shapes bursting behind the subject, electric night city light with coloured haze. Palette: hot magenta, electric cyan, violet, deep midnight blue, flashes of acid yellow."
+ },
+ {
   "name": "Paper",
-  "state": "in use",
-  "made_with": "kit.py, pictures in art/",
+  "use": "Bee",
+  "pictures": "paper",
+  "made_with": "kit.py, art/",
   "style": "STYLE: a full-bleed layered cut-paper illustration lit from within: many flat layers of thick textured cotton paper with real gaps between them, crisp scissor-cut edges, soft true shadows cast by each layer on the one behind, warm light glowing between the layers. Palette: deep indigo, plum, warm honey gold, paper cream, accents of coral. Rich, cinematic, premium picture-book craft, strong foreground, middle and background layers. Set in the present day. The scene itself fills the whole picture and runs off all four edges. Never a shadow box, never a window, frame, border or margin around it. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page, calendar and banner is blank paper. Any people are natural in proportion, dignified, various in age and looks, simple cut-paper figures with simple kind faces, every face, near or far, clearly has two eyes, a nose and a smiling mouth, never caricatured. Nobody may look like any real or famous person."
  },
  {
-  "name": "Clay",
-  "state": "in use",
-  "made_with": "claykit.py, pictures in art/clay/",
-  "style": "STYLE: a full-bleed photograph of a premium stop-motion animation set: everything is hand-modelled from soft matte modelling clay, chunky rounded simple shapes, visible thumbprints and tool marks, clean edges, bright soft daylight, gentle soft shadows, slightly shallow focus at the very back. Palette: sky blue, warm cream, tangerine, raspberry pink, butter yellow, peach, touches of mint and navy. Cheerful, clean, tactile, beautifully lit, strong foreground, middle and background. The scene itself fills the whole picture and runs off all four edges. Never a frame, border, window or margin around it. Never dark, never paper. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page and board is blank. Any people are chunky clay figures with kind simple faces, two dot eyes, a small nose and a smile, various in age and looks, dignified, never caricatured. Nobody may look like any real or famous person."
- },
- {
-  "name": "Felt",
-  "state": "mood board only",
-  "made_with": "",
-  "style": "STYLE: everything is hand-sewn from thick wool felt: soft fuzzy edges, visible running stitches and blanket stitch in contrasting thread, shirt buttons, a few embroidered details, faint shadows because the pieces are padded, shot as a photograph in soft daylight. Palette: tomato red, mustard, teal, oatmeal, dusty pink."
- },
- {
-  "name": "Wood",
-  "state": "mood board only",
-  "made_with": "",
-  "style": "STYLE: everything is a hand-carved painted wooden toy: rounded blocks, peg-doll people with simple painted faces, visible wood grain through matte paint, dowel joints, a few chipped edges, shot as a photograph on a wooden stage in warm side light. Palette: birch, barn red, forest teal, cream, sunflower yellow."
- },
- {
-  "name": "Shadow",
-  "state": "mood board only",
-  "made_with": "",
-  "style": "STYLE: a shadow-puppet theatre: every person and object is a crisp solid black cut-out silhouette with fine cut-through patterns and jointed limbs on thin rods, seen against a glowing screen of layered translucent coloured tissue paper lit from behind by a warm lamp. People have no facial features at all, only a clear profile outline. Palette: black, amber, deep orange, magenta, midnight blue."
- },
- {
   "name": "Scrapbook",
-  "state": "mood board only",
+  "use": "English",
+  "pictures": "scrapbook",
   "made_with": "",
   "style": "STYLE: a handmade scrapbook collage. People, animals and objects are cut out of old engraved book illustrations: fine black hatching and cross-hatching ink lines on cream paper, lightly hand-tinted with watercolour, never a photograph and never photorealistic, with rough white scissor edges. They sit on layers of torn coloured paper, washi tape, brown kraft paper, graph paper, brush-painted dabs and thread, with small real shadows. Palette: ink black, cream, kraft brown, coral, robin-egg blue, mustard."
  },
  {
-  "name": "Comic",
-  "state": "mood board only",
-  "made_with": "",
-  "style": "STYLE: a bold printed comic-book illustration: confident thick black ink outlines with varied weight, flat bright colours, visible halftone dots and slight colour misprint, dynamic speed lines and burst shapes behind the subject, cream newsprint paper. Original characters. Palette: hot red, cyan, bright yellow, black, cream."
- },
- {
   "name": "Chalk",
-  "state": "mood board only",
+  "use": "Maths",
+  "pictures": "chalk",
   "made_with": "",
   "style": "STYLE: a drawing made entirely in coloured chalk on a real dark green-black school chalkboard: loose hand-drawn lines, soft smudges, dust, areas filled with rough side-of-the-chalk strokes, faint ghost of earlier rubbed-out drawings. Palette: white, pale yellow, coral pink, sky blue, mint on a dark board."
  },
  {
-  "name": "Pixel",
-  "state": "mood board only",
+  "name": "Postcard",
+  "use": "Geography: suggested, not decided",
+  "pictures": "postcard",
   "made_with": "",
-  "style": "STYLE: a charming retro video-game picture in clean pixel art: big clearly visible square pixels on a strict grid, a limited palette, crisp edges, layered parallax background, no smoothing and no gradients. An original game world, not like any existing game. Palette: deep violet, teal, coral, lemon, cream."
+  "style": "STYLE: a bold modern travel poster, screen-printed: huge simple flat shapes of land, sea and sky stacked in deep layers, strong sunset light and long clean shadows, few well-chosen colours, fine printed grain and soft airbrushed gradients, crisp edges without outlines, a feeling of great distance and adventure. Palette: deep teal, burnt orange, golden yellow, cream, coral, dark navy."
  },
  {
-  "name": "Block Print",
-  "state": "mood board only",
+  "name": "Bubble",
+  "use": "Money: suggested, not decided",
+  "pictures": "bubble",
   "made_with": "",
-  "style": "STYLE: hand block-printed cotton cloth in the tradition of Bagru and Sanganer in Rajasthan: figures and objects built from carved wood-block stamps, slightly uneven ink, tiny misregistration, repeating floral and leaf borders used as hills and sky, natural dyes on unbleached cotton with the weave visible. No gods, no sacred symbols. Palette: indigo, madder red, turmeric yellow, black, unbleached cream."
+  "style": "STYLE: glossy modern 3D render of soft inflated toys: everything looks like smooth shiny balloons and jelly sweets, puffy rounded shapes, thick soft edges, bright studio light, soft coloured reflections and shadows, seamless candy-coloured background, very clean and tactile. Palette: mint, gold, bubblegum pink, lilac, sky blue, cream."
+ },
+ {
+  "name": "Warli",
+  "use": "India",
+  "pictures": "warli",
+  "made_with": "",
+  "style": "STYLE: Warli wall painting from Maharashtra: everything built from simple white rice-paste triangles, circles, dots and thin lines on a plain red-brown mud wall; people are two triangles with stick arms and legs and a round head, lively and dancing; trees with fine leaf strokes, small huts, birds. Only white on red-brown.",
+  "region": "Maharashtra"
+ },
+ {
+  "name": "Madhubani",
+  "use": "India",
+  "pictures": "madhubani",
+  "made_with": "",
+  "style": "STYLE: Madhubani (Mithila) painting from Bihar: double black ink outlines, every space filled with fine hatching, fishes, birds, leaves and flowers, large almond eyes, faces in profile, natural bright colours on handmade cream paper, a patterned flower border along the sides. Palette: vermilion, turmeric yellow, leaf green, indigo, black.",
+  "region": "Bihar"
+ },
+ {
+  "name": "Gond",
+  "use": "India",
+  "pictures": "gond",
+  "made_with": "",
+  "style": "STYLE: Gond painting from Madhya Pradesh: bold flat animals, trees and people whose whole bodies are filled with tiny rhythmic dots, dashes and fish-scale lines, flowing curved shapes, a big tree whose branches turn into birds and deer. Bright modern acrylic colours on a cream ground. Palette: orange, turquoise, deep green, magenta, yellow, black.",
+  "region": "Madhya Pradesh"
+ },
+ {
+  "name": "Pattachitra",
+  "use": "India",
+  "pictures": "pattachitra",
+  "made_with": "",
+  "style": "STYLE: Pattachitra scroll painting from Odisha: crisp fine brush lines, flat strong mineral colours, ornamental leaf and flower borders along the sides, elegant figures with long eyes in profile, richly patterned clothes and trees, red ground. Palette: brick red, white, yellow ochre, blue-green, black.",
+  "region": "Odisha"
+ },
+ {
+  "name": "Kalamkari",
+  "use": "India",
+  "pictures": "kalamkari",
+  "made_with": "",
+  "style": "STYLE: Kalamkari pen-drawn cotton from Srikalahasti, Andhra Pradesh: flowing hand-drawn dark pen lines on unbleached cloth, a great curling flowering tree, birds and buds, dyed in soft natural colours, the weave of the cloth visible. Palette: madder red, indigo, mustard, olive, black, unbleached cream.",
+  "region": "Andhra Pradesh"
+ },
+ {
+  "name": "Phulkari",
+  "use": "India",
+  "pictures": "phulkari",
+  "made_with": "",
+  "style": "STYLE: Phulkari embroidery from Punjab: the whole picture is hand-stitched in thick shiny untwisted silk thread with long darning stitches on deep red homespun cotton, bold geometric diamonds, flowers and zigzags, people and house simplified into stitched geometric shapes, visible thread direction and sheen. Palette: madder red, marigold, hot pink, white, emerald.",
+  "region": "Punjab"
+ },
+ {
+  "name": "Kolam",
+  "use": "India",
+  "pictures": "kolam",
+  "made_with": "",
+  "style": "STYLE: a picture made on the ground the way families in Tamil Nadu make a kolam at their doorstep: a regular grid of white rice-flour dots with flowing looped white rice-flour lines that curl around the dots, on dark damp swept earth, seen from straight above.",
+  "region": "Tamil Nadu"
+ },
+ {
+  "name": "Block print",
+  "use": "India",
+  "pictures": "blockprint",
+  "made_with": "",
+  "style": "STYLE: hand block-printed cotton cloth in the tradition of Bagru and Sanganer in Rajasthan: figures and objects built from carved wood-block stamps, slightly uneven ink, tiny misregistration, repeating floral and leaf borders used as hills and sky, natural dyes on unbleached cotton with the weave visible. No gods, no sacred symbols. Palette: indigo, madder red, turmeric yellow, black, unbleached cream.",
+  "region": "Rajasthan (Bagru and Sanganer)"
+ },
+ {
+  "name": "Shadow",
+  "use": "spare",
+  "pictures": "shadow",
+  "made_with": "",
+  "style": "STYLE: modern cinematic silhouette art: people, animals, houses and trees are clean elegant dark silhouettes in the front, with a thin bright rim of light along their edges, and behind them five or six deep layers of hills, trees and mist that get lighter and more colourful towards a huge glowing sky with soft bokeh lights, floating dust and light rays. Rich smooth colour gradients, great depth, magical and hopeful, never scary. People have no drawn facial features, only a clear lively profile. Palette: midnight indigo, violet, rose, apricot, gold, turquoise light."
+ },
+ {
+  "name": "Spray",
+  "use": "spare",
+  "pictures": "spray",
+  "made_with": "",
+  "style": "STYLE: a huge modern street mural come to life: spray-paint gradients with soft overspray, crisp stencil edges, drips, splatter, thick marker outlines, layered torn posters without any writing, sticker shapes with white edges, big flat abstract shapes and arrows, on rough brick and concrete in bright daylight. Stylised, loose, full of movement. Palette: orange, turquoise, hot pink, lemon, cobalt, black and white."
+ },
+ {
+  "name": "Clay",
+  "use": "spare; five videos made",
+  "pictures": "clay",
+  "made_with": "claykit.py, art/clay/",
+  "style": "STYLE: a full-bleed photograph of a premium stop-motion animation set: everything is hand-modelled from soft matte modelling clay, chunky rounded simple shapes, visible thumbprints and tool marks, clean edges, bright soft daylight, gentle soft shadows, slightly shallow focus at the very back. Palette: sky blue, warm cream, tangerine, raspberry pink, butter yellow, peach, touches of mint and navy. Cheerful, clean, tactile, beautifully lit, strong foreground, middle and background. The scene itself fills the whole picture and runs off all four edges. Never a frame, border, window or margin around it. Never dark, never paper. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page and board is blank. Any people are chunky clay figures with kind simple faces, two dot eyes, a small nose and a smile, various in age and looks, dignified, never caricatured. Nobody may look like any real or famous person."
+ },
+ {
+  "name": "Felt",
+  "use": "spare",
+  "pictures": "felt",
+  "made_with": "",
+  "style": "STYLE: everything is hand-sewn from thick wool felt: soft fuzzy edges, visible running stitches and blanket stitch in contrasting thread, shirt buttons, a few embroidered details, faint shadows because the pieces are padded, shot as a photograph in soft daylight. Palette: tomato red, mustard, teal, oatmeal, dusty pink."
+ },
+ {
+  "name": "Comic",
+  "use": "spare",
+  "pictures": "comic",
+  "made_with": "",
+  "style": "STYLE: a bold printed comic-book illustration: confident thick black ink outlines with varied weight, flat bright colours, visible halftone dots and slight colour misprint, dynamic speed lines and burst shapes behind the subject, cream newsprint paper. Original characters. Palette: hot red, cyan, bright yellow, black, cream."
  }
 ]
