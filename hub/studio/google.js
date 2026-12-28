@@ -32,7 +32,7 @@ async function signIn(who, change) {
   return new Promise((ok, no) => window.google.accounts.oauth2.initTokenClient({
     client_id: id, scope: SCOPE[who].join(" "), include_granted_scopes: false,
     error_callback: (e) => no(new Error(e.type === "popup_failed_to_open" ? "Your browser blocked Google’s window. Allow pop-ups for this page, then try again." : "Google’s window was closed before you finished. Try again.")),
-    callback: (r) => { if (r.error) return no(new Error(r.error === "access_denied" ? "Google said no. Check that your email is on the Test users list." : "Google said: " + r.error)); if (!SCOPE[who].every((s) => (r.scope ?? "").split(" ").includes(s))) return no(new Error(PLAIN.insufficientPermissions)); token[who] = r.access_token; ok(); },
+    callback: (r) => { if (r.error) return no(new Error(r.error === "access_denied" ? "Google said no. Check that your email is on the Test users list." : "Google said: " + r.error)); if (!(r.scope ?? "").split(" ").includes(SCOPE[who][0])) return no(new Error(PLAIN.insufficientPermissions)); token[who] = r.access_token; ok(); },
   }).requestAccessToken({ prompt: change ? "select_account" : "", ...(who === "drive" && !change && keep.get("drive-home") ? { login_hint: keep.get("drive-home") } : {}) }));
 }
 
