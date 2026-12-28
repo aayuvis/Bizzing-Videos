@@ -18,6 +18,11 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 
 1. **Read the idea and check every fact** with a source before writing. Put the sources in `film.py`'s opening note or the description. India follows Bizzing India's editorial policy (badge the story, cite history, Survey of India maps). Money names no real company or share and gives no advice. Never invent a date, quotation or number.
 2. **Write 45 to 60 seconds** for a Short. First sentence is the surprise. One idea. End with the app's name and link.
+   **How a script should sound.** The owner asked for this on 28 December 2026: like a person telling a child a good story at the table, never like a machine writing an advert. The same goes for the words on screen, the title, the description and the words for parents.
+   - Tell what happened, in order, and let the odd remark in ("I do wonder what her teacher thought about that").
+   - Join sentences up the way people talk. No strings of three-word sentences, no "not this, but that", no question answered with a scrap, no lesson polished into a slogan at the end.
+   - Use everyday words and contractions. No dashes or semicolons, no poster words, no "Imagine" and no "Meet".
+   - Run `python3 engine/plain.py films/FOLDER/script.txt films/FOLDER/card.json`. It refuses the habits it knows. Then read the script out loud, because it can't hear the rest.
 3. **Show the user the script and a sheet of stills** before the full render, unless they said to go ahead.
 4. **Record the voice**, then time it: `python3 engine/words.py voice.mp3 script.txt words.json`. The film's cues are phrases the narrator says, so nothing carries a typed time.
 5. **Draw** what's missing with `engine/draw.py`, paper-theatre style, one style line for the whole film. Reuse pictures from other films first: `art="../origins-of-the-bee/art"`.

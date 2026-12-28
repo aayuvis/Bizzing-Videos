@@ -13,10 +13,10 @@ RULES = [
     (r"\?\s+(\S+\s?){1,4}[.!](?=\s|$)", "a question answered with a scrap ('And spelling? Exactly the same way.')"),
     (r"(?i)\b(here's the thing|here's the (puzzle|twist|catch)|turns out|little did|but that's not all|the rest is history|and that made all the difference|what happened next|the best part|plot twist)\b", "a stock storytelling phrase"),
     (r"(?i)\b(unlock|journey|testament|delve|tapestry|embark|remarkable|incredible|extraordinary|truly|simply|quietly|game[- ]chang\w+|spark(ed|s)? (a|an|his|her|the)|dream big|believe in yourself|the power of|never give up)\b", "a poster word"),
-    (r"(?i)\b(imagine|picture this|meet [A-Z])", "'Imagine...' or 'Meet...'"),
+    (r"\b([Ii]magine|[Pp]icture this|Meet [A-Z])", "'Imagine...' or 'Meet...'"),
 ]
 def faults(text):
-    out = [f"{why}: “{m.group(0).strip()[:70]}”" for rx, why in RULES for m in re.finditer(rx, text)]; S = [s.strip() for s in re.findall(r"[^.!?]+[.!?]+", re.sub(r"\b([A-Z])\.(?= )", r"\1", text)) if s.strip()]; n = [len(s.split()) for s in S]
+    out = [f"{why}: “{m.group(0).strip()[:70]}”" for rx, why in RULES for m in re.finditer(rx, text)]; S = [s.strip() for s in re.findall(r"[^.!?]+[.!?]+", re.sub(r"\b([A-Z])\.(?= )|(?<=\d)\.(?=\d)", r"\1", text)) if s.strip()]; n = [len(s.split()) for s in S]
     if S:
         q = sum(s.endswith("?") for s in S); short = [s for s, k in zip(S, n) if k <= 3]
         if q > 1: out.append(f"{q} questions: one is plenty")
@@ -30,7 +30,7 @@ def faults(text):
 def of(path):
     t = open(path, encoding="utf8").read()
     if not path.endswith(".json"): return faults(t)
-    d = json.loads(t); return [f for k in ("title", "caption") for f in faults(d[k]) if "average" not in f] + faults(re.split(r"\n\nLike the video\?", d["desc"])[0])
+    d = json.loads(t); return [f for k in ("title", "caption") for f in faults(d[k]) if "average" not in f] + faults(re.split(r"\n\n(?:Like the video\?|Aaj:|Itihaas:|Katha:)", d["desc"])[0])
 if __name__ == "__main__":
     bad = {p: of(p) for p in sys.argv[1:]}
     for p, b in bad.items(): print(p, "reads fine" if not b else "".join("\n  - " + x for x in b))

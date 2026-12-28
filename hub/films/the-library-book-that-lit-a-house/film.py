@@ -2,7 +2,7 @@
 from neonkit import *
 S, shot = shots()
 
-shot(0, "village", "in+", [rush(.5, .5), burst(.5, .52, .64), badge(at=-1), cut("william#1", .5, .765, .46, enter="none"), tag("William Kamkwamba, 14", .5, .185, px=.066, face=YEL, at="fourteen"), title("No more school", .5, .29, px=.075, at="going to school")])
+shot(0, "village", "in+", [rush(.5, .5), burst(.5, .52, .64), badge(at=-1), cut("william#1", .5, .765, .46, enter="none"), tag("William Kamkwamba, 14", .5, .185, px=.066, face=YEL, at="fourteen"), title("No more school", .5, .29, px=.075, at="had to", gap=.025)])
 shot("so he went to the library", "smalllibrary", "in", [cut("william#0", .48, .765, .42, enter="skate"), tag("The library", .5, .14, px=.085, face=YEL, at="library")], hue=ORA)
 shot("how to make electricity", "villagenight", "in+", [lit(("electricity", .5, .42, .30)), title("Electricity", .5, .16, px=.09, at="electricity")], hue=CYA)
 shot("He lived in a village", "comb", "hold", [globe([(0, 40, 20, 14, .36), ("Malawi", 33.5, -13, 14, .60)], [("Malawi", "Malawi", 33.5, -13.0)], y=.44, px=.075)], hue=CYA)
