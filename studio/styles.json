@@ -1,0 +1,168 @@
+{
+ "subjects": [
+  {
+   "id": "bee",
+   "name": "Bee",
+   "styles": [
+    {
+     "name": "Paper",
+     "when": "Where words come from",
+     "pic": "paper"
+    },
+    {
+     "name": "Comic",
+     "when": "Contests and showdowns",
+     "pic": "comic"
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "name": "English",
+   "styles": [
+    {
+     "name": "Scrapbook",
+     "when": "Writers and books",
+     "pic": "scrapbook"
+    },
+    {
+     "name": "Shadow",
+     "when": "Stories and legends",
+     "pic": "shadow"
+    },
+    {
+     "name": "Felt",
+     "when": "Funny sayings",
+     "pic": "felt"
+    }
+   ]
+  },
+  {
+   "id": "maths",
+   "name": "Maths",
+   "styles": [
+    {
+     "name": "Chalk",
+     "when": "Working it out",
+     "pic": "chalk"
+    },
+    {
+     "name": "Clay",
+     "when": "Shapes and counting",
+     "pic": "clay"
+    }
+   ]
+  },
+  {
+   "id": "geography",
+   "name": "Geography",
+   "styles": [
+    {
+     "name": "Travel Camera",
+     "when": "Real places",
+     "pic": "travel"
+    },
+    {
+     "name": "Postcard",
+     "when": "Long journeys",
+     "pic": "postcard"
+    }
+   ]
+  },
+  {
+   "id": "india",
+   "name": "India",
+   "styles": [
+    {
+     "name": "Indian folk art",
+     "when": "Stories and history",
+     "pic": "madhubani"
+    },
+    {
+     "name": "Travel Camera",
+     "when": "India today",
+     "pic": "travel"
+    },
+    {
+     "name": "Paper",
+     "when": "Festivals",
+     "pic": "paper"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Money",
+   "styles": [
+    {
+     "name": "Bubble",
+     "when": "Coins and jars",
+     "pic": "bubble"
+    },
+    {
+     "name": "Clay",
+     "when": "Shops and makers",
+     "pic": "clay"
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "name": "A kid did that",
+   "styles": [
+    {
+     "name": "Neon",
+     "when": "Big ideas",
+     "pic": "neon"
+    },
+    {
+     "name": "Spray",
+     "when": "Sport and challenges",
+     "pic": "spray"
+    }
+   ]
+  }
+ ],
+ "arts": [
+  {
+   "name": "Warli",
+   "place": "Maharashtra",
+   "pic": "warli"
+  },
+  {
+   "name": "Madhubani",
+   "place": "Bihar",
+   "pic": "madhubani"
+  },
+  {
+   "name": "Gond",
+   "place": "Madhya Pradesh",
+   "pic": "gond"
+  },
+  {
+   "name": "Pattachitra",
+   "place": "Odisha",
+   "pic": "pattachitra"
+  },
+  {
+   "name": "Kalamkari",
+   "place": "Andhra Pradesh",
+   "pic": "kalamkari"
+  },
+  {
+   "name": "Phulkari",
+   "place": "Punjab",
+   "pic": "phulkari"
+  },
+  {
+   "name": "Kolam",
+   "place": "Tamil Nadu",
+   "pic": "kolam"
+  },
+  {
+   "name": "Block print",
+   "place": "Rajasthan (Bagru and Sanganer)",
+   "pic": "blockprint"
+  }
+ ]
+}
