@@ -2,6 +2,7 @@
 """Checks a finished film and hands it to the Studio page.
 
     pack.py FOLDER          checks it, then puts it in git on the branch hub-videos, where the page finds it
+    pack.py FOLDER FOLDER   several at once: all are checked first, then they go in one send
     pack.py FOLDER --dry    checks it only
     pack.py FOLDER --words  the video is already on the page: sends only its card again (title, words, tags, day)
     pack.py --clear ID BYTES    deletes a video from git, once Drive has it. BYTES is the size Drive shows; it must match.
@@ -9,11 +10,21 @@
 Git is only the way in. The page saves the video to Drive as one file; then --clear removes it here. The branch always has a
 single commit with no history, so nothing piles up. Titles, words and covers stay in it: the page needs them.
 """
-import datetime, hashlib, json, os, re, subprocess as sp, sys, time
+import datetime, hashlib, json, os, re, subprocess as sp, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); PIECE = 45 * 1000 * 1000     # GitHub warns above 50 MB a file
 BRANCH = "hub-videos"
 
 def git(*a, data=None, env=None): return sp.run(["git", "-C", HERE, *a], input=data, capture_output=True, check=True, env={**os.environ, **(env or {})}).stdout.decode().strip()
+def place(packed):
+    """Puts checked videos on the page. packed: [(card, {file: blob})]; the first one is listed first."""
+    ids = {c["id"] for c, _ in packed}
+    def add(cards, files):
+        for n in list(files):
+            if re.sub(r"-[0-9a-f]{8}\.(jpg|\d+)$", "", n) in ids: files[n] = None
+        for _, f in packed: files.update(f)
+        return [c for c, _ in packed] + [c for c in cards if c["id"] not in ids]
+    outbox(add)
+    for c, _ in packed: print("On the Studio page now. After the page has saved it to Drive, run: pack.py --clear", c["id"], c["size"])
 def outbox(change):
     """Rewrites the branch as one new commit. change(list, files) edits the list of cards and {name: blob or None}."""
     there = git("ls-remote", "origin", "refs/heads/" + BRANCH).split("\t")[0]; files = {}
@@ -22,7 +33,7 @@ def outbox(change):
     files["list.json"] = git("hash-object", "-w", "--stdin", data=json.dumps(cards, ensure_ascii=False, indent=1).encode())
     tree = git("mktree", data="".join(f"100644 blob {b}\t{n}\n" for n, b in sorted(files.items()) if b).encode())
     done = git("commit-tree", tree, "-m", "Videos waiting for Drive\n\nCo-Authored-By: Claude <noreply@anthropic.com>")
-    sp.run(["git", "-C", HERE, "-c", "push.negotiate=false", "push", "-q", f"--force-with-lease=refs/heads/{BRANCH}:{there}", "origin", f"{done}:refs/heads/{BRANCH}"], check=True)
+    sp.run(["git", "-C", HERE, "-c", "push.negotiate=false", "-c", "core.compression=0", "-c", "core.bigFileThreshold=1m", "push", "-q", f"--force-with-lease=refs/heads/{BRANCH}:{there}", "origin", f"{done}:refs/heads/{BRANCH}"], check=True)
 
 if sys.argv[1] == "--clear":
     vid, size = sys.argv[2], int(sys.argv[3])
@@ -32,6 +43,15 @@ if sys.argv[1] == "--clear":
         for n in c["parts"]: files[n] = None
         c["parts"] = []; return cards
     outbox(drop); sys.exit(print(f"{vid} is out of git. Its title, words and cover stay."))
+many = [a for a in sys.argv[1:] if not a.startswith("--")]
+if len(many) > 1:      # each is checked by itself, two at a time; nothing is sent unless all of them pass
+    import concurrent.futures as cf
+    with tempfile.TemporaryDirectory() as d, cf.ThreadPoolExecutor(2) as ex:
+        out = [os.path.join(d, str(n)) for n in range(len(many))]; keep = [a for a in sys.argv[1:] if a.startswith("--")]
+        done = list(ex.map(lambda q: sp.run([sys.executable, __file__, q[0], *keep], env={**os.environ, "PACK_TO": q[1]}).returncode, zip(many, out)))
+        if any(done): sys.exit("Nothing was sent.")
+        if not keep: place([json.load(open(q)) for q in out])
+    sys.exit()
 folder = os.path.abspath(sys.argv[1]); card = json.load(open(os.path.join(folder, "card.json"))); name = os.path.basename(folder); KEYS = ("subject", "kind", "title", "desc", "caption", "tags", "idea", "day")
 def wrong(card):
     """What is wrong with the words. "day" is only for a video that belongs to one date, such as New Year; the rest go out on their subject's next free day."""
@@ -77,11 +97,7 @@ im = cv2.resize(im, (1280, 720) if im.shape[1] > im.shape[0] else (720, 1280), i
 data = open(src, "rb").read(); sha = hashlib.sha256(data).hexdigest(); names = [f"{name}-{sha[:8]}.{k + 1}" for k in range(-(-size // PIECE))]; pic = f"{name}-{hashlib.sha256(jpg).hexdigest()[:8]}.jpg"
 print(f"{card['title']}: {sec:.0f}s, {size / 1e6:.1f} MB. All checks pass.")
 if "--dry" in sys.argv: sys.exit()
-def add(cards, files):
-    for n in list(files):
-        if re.fullmatch(re.escape(name) + r"-[0-9a-f]{8}\.(jpg|\d+)", n): files[n] = None
-    files[pic] = git("hash-object", "-w", "--stdin", data=jpg)
-    for k, n in enumerate(names): files[n] = git("hash-object", "-w", "--stdin", data=data[k * PIECE:(k + 1) * PIECE])
-    new = {"id": name, **{k: card[k] for k in KEYS if card.get(k)}, "kids": card.get("kids", True), "ai": card.get("ai", True), "sec": round(sec), "size": size, "sha256": sha, "made": time.strftime("%Y-%m-%d"), "cover": pic, "parts": names}
-    return [new] + [c for c in cards if c["id"] != name]
-outbox(add); print("It is on the Studio page now. After the page has saved it to Drive, run: pack.py --clear", name, size)
+files = {pic: git("hash-object", "-w", "--stdin", data=jpg), **{n: git("hash-object", "-w", "--stdin", data=data[k * PIECE:(k + 1) * PIECE]) for k, n in enumerate(names)}}
+new = {"id": name, **{k: card[k] for k in KEYS if card.get(k)}, "kids": card.get("kids", True), "ai": card.get("ai", True), "sec": round(sec), "size": size, "sha256": sha, "made": time.strftime("%Y-%m-%d"), "cover": pic, "parts": names}
+if os.environ.get("PACK_TO"): json.dump([new, files], open(os.environ["PACK_TO"], "w"))
+else: place([(new, files)])
