@@ -26,11 +26,11 @@ Inherited from Bizzing Bee and Bizzing India, and it holds here:
 ## Two kinds of film live here
 
 - **Story films** (`films/`, `pipeline/`): everything below applies.
-- **Bizzing Hub marketing videos** (`hub/`): one a day across Bee, English, Maths, Geography,
+- **Bizzing Hive marketing videos** (`hub/`): one a day across Bee, English, Maths, Geography,
   India and Money, for YouTube, Facebook and Instagram. Read [hub/README.md](hub/README.md)
   first. They may use words, pictures and a narrator made for the channel, which rule 1 below
   forbids for story films. Rule 2 (no generated video), the editorial rules and the key rules
-  hold for both. A finished Hub video waits on the branch `hub-videos` until the Studio page has
+  hold for both. A finished one waits on the branch `hub-videos` until the Studio page has
   saved it to Drive, then `hub/engine/pack.py --clear` deletes it.
 
 ## Hard rules
@@ -109,7 +109,7 @@ Binding: [docs/01 §3](docs/01-look-and-feel.md), plus Bizzing India's own
   used. Synthetic-media disclosure applies, and on a children's channel so does ordinary
   honesty.
 - **Publishing is a human action.** Nothing here posts on its own except as the owner set it up:
-  the Bizzing Hub page (`hub/studio/`) sends only after the owner taps twice, and the Instagram
+  the Bizzing Hive page (`hub/studio/`) sends only after the owner taps twice, and the Instagram
   helper copies only what the owner already scheduled on Facebook.
 
 ### The voices

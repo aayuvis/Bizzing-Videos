@@ -43,7 +43,7 @@ export async function fake(page, o = {}) {
     }
     if (p.endsWith("/thumbnails/set")) { log.thumbs.push(u.searchParams.get("videoId")); return json({}); }
     if (p.includes("/upload/youtube")) { if (q.method() === "PUT") return chunk(); if (o.quota) return json({ error: { code: 403, message: "x", errors: [{ reason: "quotaExceeded" }] } }, 403); log.yt.push(q.postDataJSON()); session = "yt"; return json({}, 200, { Location: "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=1" }); }
-    if (p.endsWith("/channels")) return json({ items: o.noChannel ? [] : [{ id: "UC1", snippet: { title: "Bizzing Hub", customUrl: "@another-handle" }, contentDetails: { relatedPlaylists: { uploads: "UU1" } } }] });
+    if (p.endsWith("/channels")) return json({ items: o.noChannel ? [] : [{ id: "UC1", snippet: { title: "Bizzing Hive", customUrl: "@another-handle" }, contentDetails: { relatedPlaylists: { uploads: "UU1" } } }] });
     if (p.endsWith("/playlists")) { if (post) { log.lists.push(q.postDataJSON()); return json({ id: "PL" + log.lists.length }); } return json({ items: o.lists ?? [] }); }
     if (p.endsWith("/channelSections")) { log.shelves.push(q.postDataJSON()); return json({}); }
     if (p.endsWith("/playlistItems")) { if (post) { log.items.push(q.postDataJSON()); return json({}); } return json({ items: (o.have ?? []).map((h) => ({ contentDetails: { videoId: h.id } })) }); }
@@ -54,7 +54,7 @@ export async function fake(page, o = {}) {
   await page.context().route("https://www.facebook.com/**", (r) => { const u = new URL(r.request().url()); log.dialog = Object.fromEntries(u.searchParams); return r.fulfill({ status: 302, headers: { Location: `${u.searchParams.get("redirect_uri")}#access_token=U&state=${o.badState ? "nope" : u.searchParams.get("state")}` } }); });
   await page.context().route(/https:\/\/graph(-video)?\.facebook\.com\//, async (r) => {
     const q = r.request(), u = new URL(q.url()), p = u.pathname, json = (b, status = 200) => r.fulfill({ status, json: b, headers: cors }); if (q.method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
-    if (p.endsWith("/me/accounts")) return json({ data: o.pages ?? [{ id: "P1", name: "Bizzing Hub", access_token: "PT", instagram_business_account: { id: "I1", username: "bizzinghub" } }] });
+    if (p.endsWith("/me/accounts")) return json({ data: o.pages ?? [{ id: "P1", name: "Bizzing Hive", access_token: "PT", instagram_business_account: { id: "I1", username: "bizzinghive" } }] });
     if (p.endsWith("/media")) return json({ data: o.gram ?? [] });
     if (q.method() === "GET" && p.endsWith("/videos")) return u.searchParams.get("fields").includes("views") && o.noViews ? json({ error: { code: 100, message: "views" } }, 400) : json({ data: o.fbHave ?? [] });
     const raw = q.postDataBuffer(), t = raw.toString("latin1"), f = (n) => t.match(new RegExp(`name="${n}"\\r\\n\\r\\n([\\s\\S]*?)\\r\\n--`))?.[1], phase = f("upload_phase"); if (f("access_token") !== "PT") return json({ error: { code: 190, message: "bad" } }, 400);

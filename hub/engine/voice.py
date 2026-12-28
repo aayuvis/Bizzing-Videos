@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Records the narrator: the same voice in every Bizzing Hub video.
+"""Records the narrator: the same voice in every Bizzing Hive video.
 
     voice.py script.txt voice.mp3        VOICE and VOICE_MODEL can be set in the environment
 """

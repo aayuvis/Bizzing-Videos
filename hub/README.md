@@ -1,4 +1,4 @@
-# Bizzing Hub: one video a day
+# Bizzing Hive: one video a day
 
 Marketing videos for the six Bizzing apps, made in a Claude chat, and sent to YouTube, Facebook and Instagram from one page. Google Drive keeps the finished videos, one file each, and nothing else.
 

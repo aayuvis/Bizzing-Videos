@@ -10,7 +10,7 @@ rules apply to [Bizzing Bee](https://github.com/aayuvis/Bizzing-Bee) when it sta
 channel.
 
 **Looking for the daily marketing videos?** They have their own folder and guide:
-[hub/README.md](hub/README.md). It holds the Bizzing Hub Studio page, which sends finished
+[hub/README.md](hub/README.md). It holds the Bizzing Hive Studio page, which sends finished
 videos to YouTube, Facebook and Instagram, and saves each one in Google Drive.
 
 ## Read these two things first

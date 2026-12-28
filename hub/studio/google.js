@@ -1,12 +1,12 @@
 /* YouTube and Google Drive. They are two separate sign-ins on purpose: a channel can have its own identity, and that identity has no Drive. */
 "use strict";
 const G = "https://www.googleapis.com/", SCOPE = { yt: [G + "auth/youtube", G + "auth/yt-analytics.readonly"], drive: [G + "auth/drive.file"] };
-const FOLDER = "bizzinghub", MARK = "bizz-";
+const FOLDER = "Bizzing Hive", MARK = "bizz-";
 const token = { yt: "", drive: "" }; let channel = null, lists = {}, tube = [], folder = null, saved = {};
 
 const PLAIN = {
   quotaExceeded: "YouTube’s daily limit for this tool is reached. Come back tomorrow and tap Send again.", rateLimitExceeded: "Google asked us to slow down. Wait a minute and try again.", RATE_LIMIT_EXCEEDED: "Google asked us to slow down. Wait a minute and try again.",
-  uploadLimitExceeded: "Your channel has reached YouTube’s upload limit for today. Come back tomorrow and tap Send again.", youtubeSignupRequired: "This Google account has no YouTube channel. Make the Bizzing Hub channel first, then connect again.",
+  uploadLimitExceeded: "Your channel has reached YouTube’s upload limit for today. Come back tomorrow and tap Send again.", youtubeSignupRequired: "This Google account has no YouTube channel. Make the Bizzing Hive channel first, then connect again.",
   accessNotConfigured: "One Google service isn’t switched on yet. Open Set up, do “Switch on the free services”, then wait five minutes.", SERVICE_DISABLED: "One Google service isn’t switched on yet. Open Set up, do “Switch on the free services”, then wait five minutes.",
   insufficientPermissions: "Google didn’t give this tool permission. Connect again and tick every box Google shows you.", ACCESS_TOKEN_SCOPE_INSUFFICIENT: "Google didn’t give this tool permission. Connect again and tick every box Google shows you.",
   invalidPublishAt: "That date and time has passed. Pick a later one.", authError: "Your Google sign-in has ended. Connect again; nothing is lost.", storageQuotaExceeded: "Your Google Drive is full.",

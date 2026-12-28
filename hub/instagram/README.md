@@ -6,7 +6,7 @@ It copies a video only if all of these are true: it went public on the Page in t
 
 ## Switch it on (once)
 
-1. **Make a key.** In [Meta business settings, System users](https://business.facebook.com/settings/system-users), add a system user. Give it the Bizzing Hub Page, the Instagram account and the Bizzing Hub Studio app, all with full control. Press **Generate token**, choose the app, choose **Never** expires, and tick `instagram_basic`, `instagram_content_publish`, `pages_show_list` and `pages_read_engagement`.
+1. **Make a key.** In [Meta business settings, System users](https://business.facebook.com/settings/system-users), add a system user. Give it the Bizzing Hive Page, the Instagram account and the Bizzing Hive Studio app, all with full control. Press **Generate token**, choose the app, choose **Never** expires, and tick `instagram_basic`, `instagram_content_publish`, `pages_show_list` and `pages_read_engagement`.
 2. **Give it to GitHub.** Add it as a [repository secret](https://github.com/aayuvis/Bizzing-Videos/settings/secrets/actions/new) called `META_TOKEN`. Never paste it in a chat, a file or the Studio page.
 3. **Try it.** Open [Actions, Instagram helper](https://github.com/aayuvis/Bizzing-Videos/actions/workflows/instagram.yml) and press **Run workflow**.
 

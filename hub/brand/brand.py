@@ -26,7 +26,7 @@ def banner():
     W, HH = 2560, 1440; f = stage.Film(os.path.join(H, "../films/origins-of-the-bee"), (W, HH)); s = skia.Surface(W, HH); c = s.getCanvas(); c.drawImage(pic(cv2.resize(load("hive"), (2580, HH), interpolation=cv2.INTER_AREA)[:, 10:2570]), 0, 0)
     trail = skia.Path(); trail.moveTo(560, 640); trail.cubicTo(640, 560, 730, 560, 742, 606); trail.cubicTo(750, 648, 690, 652, 700, 606); trail.cubicTo(716, 540, 850, 560, 960, 590); q = stage.line(CREAM, 5, .85); q.setPathEffect(skia.DashPathEffect.Make([1, 17], 0)); c.drawPath(trail, q)
     c.save(); c.translate(1050, 588); c.scale(-1, 1); bee(c, f, 0, 0, 138, -5); c.restore()
-    for t, y0, px, wide, face in (("Bizzing Hub", .5050, .125, .310, GOLD), ("For kids who want more", .5930, .054, .295, CREAM)): c.save(); f.d_title(c, dict(t=t, x=950 / W, y=y0, px=px, wide=wide, face=face, back=INK), 99, 99, (0,), CAM, 0); c.restore()
+    for t, y0, px, wide, face in (("Bizzing Hive", .5050, .125, .310, GOLD), ("For kids who want more", .5930, .054, .295, CREAM)): c.save(); f.d_title(c, dict(t=t, x=950 / W, y=y0, px=px, wide=wide, face=face, back=INK), 99, 99, (0,), CAM, 0); c.restore()
     for name, x, y in ROOMS: carve(c, f, name, x, y, 32, 118); assert SAFE[0] < x - 70 and x + 70 < SAFE[2] and SAFE[1] < y - 20 and y + 18 < SAFE[3], f"{name} would be cut off on a phone"
     return s.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3]
 def picture():
