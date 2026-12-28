@@ -1,0 +1,43 @@
+{
+ "style": "",
+ "sprite_style": "",
+ "slots": {
+  "post-face": {
+   "ar": "1:1",
+   "size": "1K",
+   "ref": [
+    "art/postA-crop.jpg"
+   ],
+   "p": "The attached picture shows the painting style only: use the same thick gouache brush strokes, light and colours. Head and shoulders of a cheerful nine-year-old boy with brown skin, wavy black hair and round glasses in a striped T-shirt, looking out over a sunset sea with islands and a sailing boat, face painted very simply with small dark eyes and a small smile, one round friendly honeybee on his shoulder. The painting fills the whole picture and runs off all four edges: no border, no frame, no margin.\n\nSTYLE: a grand hand-painted travel poster in thick gouache: bold sculpted shapes with visible dry-brush strokes, strong raking sunset light, long blue shadows, glowing rims of light, tiny foreground figure against an enormous landscape for a feeling of awe, many clear layers of distance fading into warm haze, rich deep colour with a paper grain. Palette: deep teal, ultramarine, burnt orange, coral, golden yellow, cream. Entirely original. No text, letters, numbers, signs or writing anywhere. No logo or brand name anywhere, also not on the camera. Nobody may look like any real or famous person."
+  },
+  "post-flat": {
+   "ar": "4:3",
+   "size": "1K",
+   "ref": [
+    "art/postA-crop.jpg"
+   ],
+   "p": "The attached picture shows the painting style only: use the same thick gouache brush strokes, light and colours. Six small picture postcards scattered on a dark teal table, slightly overlapping, seen from straight above, each with a thin cream border and its own painted scene: a desert with camels, an icy coast with penguins, a rainforest with a macaw, a coral reef with a turtle, a snowy mountain with a cable car, a savanna with a giraffe at sunset. No writing on them. The table fills the rest. The painting fills the whole picture and runs off all four edges: no border, no frame, no margin.\n\nSTYLE: a grand hand-painted travel poster in thick gouache: bold sculpted shapes with visible dry-brush strokes, strong raking sunset light, long blue shadows, glowing rims of light, tiny foreground figure against an enormous landscape for a feeling of awe, many clear layers of distance fading into warm haze, rich deep colour with a paper grain. Palette: deep teal, ultramarine, burnt orange, coral, golden yellow, cream. Entirely original. No text, letters, numbers, signs or writing anywhere. No logo or brand name anywhere, also not on the camera. Nobody may look like any real or famous person."
+  },
+  "post-plate": {
+   "ar": "9:16",
+   "size": "2K",
+   "ref": [
+    "art/postA-crop.jpg"
+   ],
+   "p": "Make exactly the same picture as the attached one again, with the same view, light, colours and way of making, but with these things taken away completely, as if they had never been there, and the landscape behind them filled in naturally: the girl, her shadow, the pinwheel, the bee, and the whole big light-coloured rock she stands on in the foreground. The dark teal valley and its hills run on down to the bottom edge. No people. No text, letters or numbers anywhere. The picture fills the whole frame with square corners, no border."
+  },
+  "s-pgirl": {
+   "ar": "9:16",
+   "size": "2K",
+   "p": "Hand-painted gouache illustration with bold sculpted shapes and visible dry-brush strokes, on a green screen: a small nine-year-old girl with warm brown skin and a dark ponytail, seen from directly behind, yellow jacket, brown backpack, blue shorts, white socks, brown boots. She stands on the top of one big craggy rock and raises her right arm, holding a coral paper pinwheel on a stick. The rock has cream and burnt orange sunlit faces and ultramarine blue shadows; it is as wide as the picture at the bottom and runs out of the lower edge. The girl is a third of the picture's height and the rock fills the lower half. Strong low sunset light, glowing orange rims. Nothing else at all. The background is one perfectly flat, even, pure chroma green (#00FF00) colour from edge to edge, like a green screen. No shadow on the green. No green anywhere on the subject. No text, letters or logo."
+  },
+  "s-pbee": {
+   "ar": "1:1",
+   "size": "1K",
+   "ref": [
+    "art/postA-crop.jpg"
+   ],
+   "p": "From the attached painting, show only this one thing by itself, in the same thick gouache brush strokes, light and colours: the honeybee, flying to the left. It is shown whole, not cut off, standing free. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, no shadow on the green, and no green anywhere on the subject. No text, letters or logo."
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "style": "",
+ "sprite_style": "",
+ "slots": {
+  "travel-hero": {
+   "ar": "9:16",
+   "size": "2K",
+   "p": "Seen from directly behind, a nine-year-old girl with warm brown skin and a dark ponytail, in a yellow jacket with a small canvas backpack, stands on a grassy ridge at sunrise and holds a paper pinwheel windmill on a wooden stick up into the wind; her face is not visible. Far below, out of focus, a wide green valley with a winding river, a tiny white house and layers of blue mountains. One real honeybee flies near the pinwheel, sharp. Tall portrait photograph, girl in the middle half of the height.\n\nSTYLE: a real-looking travel photograph taken on a full-frame rangefinder camera with a fast 50 mm lens wide open at f/1.4: a very thin plane of focus, creamy soft background with round glowing light discs, low golden sunlight from the top left, true rich colours, fine film-like grain, gentle fall-off in the corners, honest natural textures, documentary travel feeling, nothing polished or plastic. Entirely original. No text, letters, numbers, signs or writing anywhere. No logo or brand name anywhere, also not on the camera. Nobody may look like any real or famous person."
+  },
+  "travel-face": {
+   "ar": "1:1",
+   "size": "1K",
+   "p": "Close view from the side of a traveller's two hands with brown skin holding an old silver and black film camera without any markings, a worn leather strap, a busy evening harbour with small boats far out of focus behind, full of big round light discs. No face visible.\n\nSTYLE: a real-looking travel photograph taken on a full-frame rangefinder camera with a fast 50 mm lens wide open at f/1.4: a very thin plane of focus, creamy soft background with round glowing light discs, low golden sunlight from the top left, true rich colours, fine film-like grain, gentle fall-off in the corners, honest natural textures, documentary travel feeling, nothing polished or plastic. Entirely original. No text, letters, numbers, signs or writing anywhere. No logo or brand name anywhere, also not on the camera. Nobody may look like any real or famous person."
+  },
+  "travel-flat": {
+   "ar": "4:3",
+   "size": "1K",
+   "p": "A traveller's table by a window seen from above at an angle: an open blank notebook, a brass compass, a small globe, a plain blank paper map with only blue rivers and green hills, a pencil, a key, a paper plane, a plain old coin, a pressed flower and a small jar of honey with one bee on its rim. The compass is sharp, the rest falls softly out of focus.\n\nSTYLE: a real-looking travel photograph taken on a full-frame rangefinder camera with a fast 50 mm lens wide open at f/1.4: a very thin plane of focus, creamy soft background with round glowing light discs, low golden sunlight from the top left, true rich colours, fine film-like grain, gentle fall-off in the corners, honest natural textures, documentary travel feeling, nothing polished or plastic. Entirely original. No text, letters, numbers, signs or writing anywhere. No logo or brand name anywhere, also not on the camera. Nobody may look like any real or famous person."
+  },
+  "road-deep": {
+   "ar": "9:16",
+   "size": "2K",
+   "p": "A small red-and-cream mountain train comes round a high stone bridge with tall arches above a green tea valley with morning mist at golden hour; big wet fern leaves very close to the camera fill the lower left corner, dark mountains far behind. Tall photograph, no people.\n\nSTYLE: a real-looking travel photograph taken on a full-frame camera with a 35 mm lens at f/11: everything from the very near things to the far mountains is perfectly sharp, low golden sunlight from the top left, true rich colours, honest natural textures, documentary travel feeling. The photograph fills the whole frame with square corners: no border, no black edge, no lens flare. Entirely original. No text, letters, numbers or writing anywhere. No logo."
+  },
+  "hero-plate": {
+   "ar": "9:16",
+   "size": "2K",
+   "ref": [
+    "art/hero-deep.jpg"
+   ],
+   "p": "Make exactly the same picture as the attached one again, with the same view, light, colours and way of making, but with these things taken away completely, as if they had never been there, and the landscape behind them filled in naturally: the girl, her shadow, the pinwheel with its stick, and the bee. No people. No text, letters or numbers anywhere. The picture fills the whole frame with square corners, no border."
+  },
+  "boat-plate": {
+   "ar": "9:16",
+   "size": "2K",
+   "ref": [
+    "art/boat-deep.jpg"
+   ],
+   "p": "Make exactly the same picture as the attached one again, with the same view, light, colours and way of making, but with these things taken away completely, as if they had never been there, and the landscape behind them filled in naturally: the wooden post with its rope, and the boat with the man and their reflection. Only the calm lake, the mist and the mountains are left. No people. No text, letters or numbers anywhere. The picture fills the whole frame with square corners, no border."
+  },
+  "s-tgirl": {
+   "ar": "9:16",
+   "size": "2K",
+   "p": "Studio photograph on a green screen: a nine-year-old girl with warm brown skin and a dark ponytail, seen from directly behind, whole from head to boots with space all round. Yellow cotton jacket with a hood, canvas backpack, plain dark leggings, brown boots. She stands straight and raises her right arm high with a closed empty fist. Her face is not visible. Warm golden sunlight from the left lights her hair and shoulder, honest natural textures, perfectly sharp. Nothing else at all. The background is one perfectly flat, even, pure chroma green (#00FF00) colour from edge to edge, like a green screen. No shadow on the green. No green anywhere on the subject. No text, letters or logo."
+  },
+  "s-twheel": {
+   "ar": "1:1",
+   "size": "1K",
+   "ref": [
+    "art/hero-deep.jpg"
+   ],
+   "p": "From the attached photograph, show only this one thing by itself, with the same light, colours and real-photograph look, everything sharp: only the four-bladed paper pinwheel seen exactly from the front, flat to the camera, in red, blue, yellow and white paper with a small pin in the middle, no stick. It is shown whole, not cut off, standing free. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, no shadow on the green, and no green anywhere on the subject. No text, letters or logo."
+  },
+  "s-tpost": {
+   "ar": "3:4",
+   "size": "2K",
+   "ref": [
+    "art/boat-deep.jpg"
+   ],
+   "p": "From the attached photograph, show only this one thing by itself, with the same light, colours and real-photograph look, everything sharp: the old wooden mooring post with the thick rope wound round it and one hanging loop of rope at the left, dew drops on it. The bottom of the post runs straight out of the lower edge of the picture. It is shown whole, not cut off, standing free. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, no shadow on the green, and no green anywhere on the subject. No text, letters or logo."
+  },
+  "s-tboat": {
+   "ar": "16:9",
+   "size": "1K",
+   "ref": [
+    "art/boat-deep.jpg"
+   ],
+   "p": "From the attached photograph, show only this one thing by itself, with the same light, colours and real-photograph look, everything sharp: the wooden rowing boat with the man in a straw hat seen from behind, seen from the side at water level, cut off cleanly along the waterline, no water and no reflection. It is shown whole, not cut off, standing free. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, no shadow on the green, and no green anywhere on the subject. No text, letters or logo."
+  }
+ }
+}

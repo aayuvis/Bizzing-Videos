@@ -14,7 +14,7 @@
    "ref": [
     "../styles/neon-hero.webp"
    ],
-   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A cosy farmhouse parlour in 1873: a round table with a sewing basket, spools of thread and a coil of wire, a black iron stove with a bright glow, a window with snow and violet evening light outside, a rag rug. Nobody in it, no animals. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel, bee or hill. A cosy farmhouse parlour in 1873, everything indoors: a round wooden table with a sewing basket, spools of thread and a coil of wire on it, a black iron stove with a bright glow, a window with snow and violet evening light outside, wooden floorboards that run right down to the bottom edge of the picture, and a striped rag rug on them. No grass, no ground, no hill, no plants. Nobody in it, no animals. Tall portrait picture. Keep every important thing in the middle half of the height."
   },
   "works": {
    "ar": "9:16",
@@ -69,6 +69,61 @@
    ],
    "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. One old official certificate, a big upright sheet of thick cream paper with a magenta wax seal and a short blue ribbon at the bottom, completely blank, seen from the front. It is an ordinary object: no face, no eyes, no mouth.",
    "sprite": true
+  },
+  "s-chester2": {
+   "ar": "16:9",
+   "sprite": true,
+   "ref": [
+    "s-chester.jpg"
+   ],
+   "p": "The first attached picture shows the boy: draw exactly the same boy, same face, hair, blue jacket, trousers, skates, colours and way of drawing. Three times in a row with a very wide clear gap between each. First skating fast and happily on one skate, arms out, big smile, wearing nothing at all on his head and ears, his ears bare. Second with a thick itchy grey wool scarf wound round his head and over his ears, scratching it with both hands, one eye shut, a funny uncomfortable grimace. Third three years older, a proud young man of eighteen, a little taller, in brown trousers, plain brown boots without skates, a white shirt and a navy waistcoat, one fist raised in the air, a wide smile, fluffy brown earmuffs hanging round his neck."
+  },
+  "s-covered": {
+   "ar": "16:9",
+   "sprite": true,
+   "ref": [
+    "s-gran.jpg"
+   ],
+   "p": "The attached picture shows the drawing style and the time only: do not copy its woman or chair. Three cheerful grown-ups of the 1700s and 1800s standing in a row with a very wide clear gap between each, in old-fashioned handmade clothes with buttons, wool and leather, each keeping their ears warm in a different way: first a farmer with pale skin and a ginger beard in a thick knitted wool hat pulled down over his ears, a long brown wool coat with wooden buttons and tall boots; second an old woman with light brown skin with a big violet wool shawl wound over her head and ears, and a long blue dress; third a man with dark brown skin in a long hand-sewn deerskin coat with a big fluffy fur hood up. No zips, no modern coats, no headbands, no earmuffs."
+  },
+  "court": {
+   "ar": "9:16",
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A big indoor basketball court at night seen from the half-way line, low camera: shiny wooden floor with glowing reflections, one basketball hoop with a plain backboard in the middle of the picture, dark empty seats behind, beams of magenta and cyan light from above. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground.",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ]
+  },
+  "beestage": {
+   "ar": "9:16",
+   "p": "The attached picture shows the drawing style only: do not copy its girl, pinwheel or bee. A grand modern stage for a children's spelling contest seen from the audience, low camera: a round shiny stage floor, tall curtains at both sides in violet and magenta, a back wall of big glowing honeycomb shapes, one tall microphone on a stand in the centre, beams of cyan and yellow light. Nobody on it, nobody in the audience. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground.",
+   "ref": [
+    "../styles/neon-hero.webp"
+   ]
+  },
+  "s-zaila": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "The same present-day fourteen-year-old Black girl with dark brown skin three times in a row with a very wide clear gap between each, every time seen from directly behind so no face is seen at all: dark curly hair in a high ponytail, a loose sunny yellow plain T-shirt, long navy tracksuit trousers, white trainers. First standing with knees bent and both arms out low to the sides, palms down, as if bouncing two balls, but no balls in the picture. Second standing straight and still, arms by her sides, a blank white card on a string round her neck seen only as the string. Third leaping high in the air, both arms thrown up, one knee bent, ponytail flying."
+  },
+  "s-ball": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One orange basketball with dark curved seams, perfectly round, seen from the front. It is an ordinary object: no face, no eyes, no mouth."
+  },
+  "s-murraya": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One leafy sprig of the orange jasmine plant standing upright: small shiny dark green oval leaves in pairs along the stem, and a cluster of small white flowers, each with five narrow petals bent back, and a few buds. It is an ordinary plant: no face, no eyes, no pot."
+  },
+  "s-trophy": {
+   "ar": "1:1",
+   "sprite": true,
+   "p": "One big shiny golden trophy cup with two handles on a dark base, no writing. It is an ordinary object: no face, no eyes, no mouth, no little figures on it anywhere."
+  },
+  "s-spell": {
+   "ar": "16:9",
+   "sprite": true,
+   "p": "Four different present-day children aged ten to thirteen standing in a row with a clear gap between each, facing us, spelling a word: a girl with deep brown skin and long dark hair, eyes shut, thinking hard; a boy with pale rosy skin and short fair hair writing with one finger on his palm; a girl with very dark brown skin and short black curls, one finger in the air, a big smile; a boy with light rosy-beige skin, short black hair and glasses, waving. Everyday clothes in different colours, each with a plain blank white card on a string round the neck. Simple cartoon faces."
   }
  }
 }
