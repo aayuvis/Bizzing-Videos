@@ -13,7 +13,7 @@ shot("Nine point nine five", "mat", "in", [board((.1, 9.95), y=.42), tag("9.95 f
 shot("but ten point zero zero", "mat", "in", [board((.1, 10), digits=4, box=.205, y=.42), tag("10.00 needs 4", .5, .20, px=.090, face=YEL, at="needs four")])
 shot("The people who did the scoring", "arena", "right", [cut("grown#1", .27, .765, .42, enter="skate"), cut("grown#3", .72, .765, .46, enter="skate", side="right"), tag("Is 3 enough?", .5, .14, px=.085, face=YEL, at="asked")], hue=ORA)
 shot("they were told three", "arena", "in", [cut("grown#0", .5, .765, .48, enter="slam"), title("Plenty", .5, .15, px=.11, at="plenty")])
-shot("because nobody was ever", "mat", "in+", [burst(.5, .48, .70, hues=(VIO, CYA, YEL)), title("10", .5, .44, px=.30, at="a ten"), tag("Nobody gets one", .5, .18, px=.08, at="nobody")])
+shot("because nobody was ever", "mat", "in+", [burst(.5, .48, .70, hues=(VIO, CYA, YEL)), title("10", .5, .44, px=.30, at="nobody", late=.35), tag("Nobody gets one", .5, .18, px=.08, at="nobody")])
 shot("So the board showed", "arena", "in", [board((.1, 10), y=.40), call("The point is here", .5, .60, .383, .458, at="with the point", px=.070, face=YEL)], hue=CYA)
 shot("Move that point along", "mat", "in+", [board((-5, 10), y=.42, go="by one"), title("Ten!", .5, .19, px=.12, at="your ten")])
 shot("Then a voice came", "arena", "left", [cut("horn", .30, .80, .56, enter="slam", hop=1.6), tag("A perfect ten", .62, .20, px=.075, face=YEL, at="explain")], hue=ORA)

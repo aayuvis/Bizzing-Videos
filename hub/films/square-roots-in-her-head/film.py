@@ -3,7 +3,7 @@ from neonkit import *
 S, shot = shots()
 
 shot(0, "contesthall", "in+", [rush(.5, .5), burst(.5, .52, .62), badge(at=-1), bounce(("7", .14, .1, .20, .60), ("4", .86, .3, .20, .60), ("9", .70, .6, .24, .66), y=.74, px=.11), cut("pri#0", .46, .765, .40, enter="none"), title("A world cup|for sums", .5, .22, px=.070, at="world cup")])
-shot("in twenty ten it was won", "contesthall", "in", [burst(.5, .50, .72), cut("pri#2", .5, .765, .46, enter="leap", at="eleven-year-old"), tag("2010", .5, .11, px=.09, at="twenty ten"), tag("Priyanshi Somani, 11", .5, .20, px=.072, face=YEL, at="Priyanshi", side="right"), flash("pri#2", .5, .765, .46, at="Priyanshi")])
+shot("in twenty ten it was won", "contesthall", "in", [burst(.5, .50, .72), cut("pri#2", .5, .765, .46, enter="leap", at="it was won"), tag("2010", .5, .11, px=.09, at="twenty ten"), tag("Priyanshi Somani, 11", .5, .20, px=.072, face=YEL, at="Priyanshi", side="right"), flash("pri#2", .5, .765, .46, at="Priyanshi")])
 shot("She's from Surat", "suratroom", "out", [tag("Surat, India", .5, .14, px=.085, face=YEL, at="Surat")], hue=ORA)
 shot("and she used to practise", "suratroom", "in", [cut("abacus", .5, .66, .30, enter="slam", hop=2), title("2 or 3 hours|a day", .5, .16, px=.080, at="two or three")], hue=CYA)
 shot("That June she went", "comb", "hold", [globe([(0, 72.8, 21.2, 14, .46), (.5, 72.8, 21.2, 14, .46), ("Germany", 11.6, 50, 14, .62)], [(.1, "Surat", 72.83, 21.17), ("Germany", "Magdeburg, Germany", 11.63, 52.13)], y=.44)], hue=CYA)

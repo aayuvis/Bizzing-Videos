@@ -13,7 +13,7 @@ shot("Then the school heard", "parisschool", "in", [cut("louis#2", .5, .765, .46
 shot("That was a much better", "mat", "in", [braille((.05, 12), r=.050, y=.47, names=False), title("Up to 12 dots", .5, .155, px=.085, at="twelve")])
 shot("and that's too many", "mat", "in+", [braille((-9, 12), r=.050, y=.47, names=False), cut("finger", .70, .72, .38, enter="slam"), title("Too many", .5, .155, px=.10, face=MAG, at="too many")])
 shot("Louis worked on it", "parisschool", "left", [cut("louis#1", .5, .765, .46, enter="skate"), tag("About three years", .5, .15, px=.08, face=YEL, at="three years")], hue=ORA)
-shot("and he got it down", "mat", "in+", [rush(.5, .45, at="six"), burst(.5, .47, .70, at="six"), braille(("six", 6), r=.068, y=.47, names=False), title("6 dots", .5, .16, px=.12, at="six")])
+shot("and he got it down", "mat", "in+", [rush(.5, .45, at="six"), burst(.5, .47, .70, at="six"), braille((-9, 12), r=.050, y=.47, names=False, out="six"), braille(("six", 6), r=.068, y=.47, names=False), title("6 dots", .5, .16, px=.12, at="six")])
 shot("The letter A is", "mat", "in", [braille(("A is", "a"), r=.066, y=.40)], hue=CYA)
 shot("B is two dots", "mat", "in", [braille((.0, "b"), r=.066, y=.40)], hue=ORA)
 shot("E is two dots", "mat", "in", [braille((.0, "e"), r=.066, y=.40)], hue=CYA)
