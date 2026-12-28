@@ -1,6 +1,6 @@
 {
  "style": "STYLE: a full-bleed photograph of a premium stop-motion animation set: everything is hand-modelled from soft matte modelling clay, chunky rounded simple shapes, visible thumbprints and tool marks, clean edges, bright soft daylight, gentle soft shadows, slightly shallow focus at the very back. Palette: sky blue, warm cream, tangerine, raspberry pink, butter yellow, peach, touches of mint and navy. Cheerful, clean, tactile, beautifully lit, strong foreground, middle and background. The scene itself fills the whole picture and runs off all four edges. Never a frame, border, window or margin around it. Never dark, never paper. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page and board is blank. Any people are chunky clay figures with kind simple faces, two dot eyes, a small nose and a smile, various in age and looks, dignified, never caricatured. Nobody may look like any real or famous person.",
- "sprite_style": " STYLE: hand-modelled from soft matte modelling clay for a premium stop-motion film, chunky rounded simple shapes, visible thumbprints, clean edges, bright even soft light. Kind simple faces with two dot eyes, a small nose and a smile. Palette: sky blue, cream, tangerine, raspberry pink, butter yellow, navy, brown. No text, letters or numbers. ONLY the subject itself, whole, not cut off, standing free: no scenery, no floor, no cast shadow, no frame. Nobody may look like any real or famous person. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, and no green anywhere on the subject.",
+ "sprite_style": " STYLE: hand-modelled from soft matte modelling clay for a premium stop-motion film, chunky rounded simple shapes, visible thumbprints, clean edges, bright even soft light. Kind simple faces with two dot eyes, a small nose and a smile. Skin is always a natural human tone, from pale rosy beige to deep brown, never yellow, and hair a natural black, brown or fair. No green light falls on the subject. Palette: sky blue, cream, tangerine, raspberry pink, butter yellow, navy, brown. No text, letters or numbers. ONLY the subject itself, whole, not cut off, standing free: no scenery, no floor, no cast shadow, no frame. Nobody may look like any real or famous person. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, and no green anywhere on the subject.",
  "slots": {
   "sky": {
    "ar": "9:16",
@@ -61,7 +61,7 @@
   },
   "s-spell": {
    "ar": "16:9",
-   "p": "Four different present-day children aged twelve to fourteen standing in a row, well apart from each other, facing us: two girls and two boys of South Asian, white, Black and East Asian looks, everyday clothes, each wearing a blank cream number card on a string, hands at their sides, confident smiles.",
+   "p": "Four different present-day children aged twelve to fourteen standing in a row, well apart from each other, facing us: a girl with deep brown skin and long dark hair, a boy with pale rosy skin and short fair hair, a girl with very dark brown skin and short black curls, and a boy with light rosy-beige skin and short black hair. Everyday clothes in blue, cream, orange and raspberry, each wearing a blank cream number card on a string, hands at their sides, confident smiles.",
    "sprite": true
   },
   "s-spellb": {
@@ -166,7 +166,7 @@
   },
   "s-prof": {
    "ar": "3:4",
-   "p": "A professor of 1913 sitting in a big leather armchair seen from directly behind, so his face is never seen: only the top of a head with neat dark hair over the back of the chair, one arm out at the side holding up a letter of blank paper.",
+   "p": "A professor of 1913 sitting in a big leather armchair seen from directly behind, so his face is never seen: only the top of a head with neat dark hair over the back of the chair, one arm in a navy sleeve out at the side, and a pale rosy-beige hand holding up a letter of blank cream paper.",
    "sprite": true
   },
   "s-notebooks": {

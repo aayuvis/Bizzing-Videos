@@ -165,7 +165,7 @@ class Film:
             f = os.path.join(self.build, "cut", f"{n}.{part or 0}.png")
             if not os.path.exists(f):
                 os.makedirs(os.path.dirname(f), exist_ok=True)
-                for i, a in enumerate(cutout(find(self.art, "s-" + n))): t = f"{f}.{os.getpid()}.png"; cv2.imwrite(t, cv2.cvtColor(a, cv2.COLOR_RGBA2BGRA)); os.replace(t, os.path.join(self.build, "cut", f"{n}.{i}.png"))
+                for i, a in enumerate(cutout(find(self.art, "s-" + n))): a = self.look["clean"](a) if "clean" in self.look else a; t = f"{f}.{os.getpid()}.png"; cv2.imwrite(t, cv2.cvtColor(a, cv2.COLOR_RGBA2BGRA)); os.replace(t, os.path.join(self.build, "cut", f"{n}.{i}.png"))
             a = cv2.cvtColor(cv2.imread(f, cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype(np.float32); w = max(4, int(a.shape[1] * px / a.shape[0])); a[..., :3] *= a[..., 3:] / 255
             a = cv2.resize(a, (w, px), interpolation=cv2.INTER_AREA if px < a.shape[0] else cv2.INTER_CUBIC).clip(0, 255); a[..., :3] = np.minimum(a[..., :3], a[..., 3:]); m = int(px * .12) + 8; s = np.zeros((px + 2 * m, w + 2 * m, 4), np.float32)
             s[m:m + px, m:m + w, 3] = a[..., 3] * .55; s[..., 3] = cv2.GaussianBlur(s[..., 3], (0, 0), max(2, px * .018)); s[..., 2] = s[..., 3] * .1

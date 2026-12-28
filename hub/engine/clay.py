@@ -72,8 +72,11 @@ def d_tag(f, c, x, t, T, key, cam, now):
     W, H = f.W, f.H; px = x.get("px", .042) * W; ft = stage.font("hanken-700", px); s = x["t"]; w = ft.measureText(s); pad = px * .62; hh = px * 1.62; ww = w + 2 * pad; q = clamp(t / .38); g = f.gone(x, t)
     if q <= 0 or g >= 1: return
     al = x.get("align", "mid"); X = x.get("x", .5) * W + {"mid": 0, "left": ww / 2, "right": -ww / 2}[al]; Y = x.get("y", .85) * H + hh / 2; k = max(.02, back(q, 2.2)) * (1 - g); c.translate(X, Y); c.rotate(x.get("rot", -1.2)); c.scale(k, k); im, m = slab(ww, hh, x.get("face", CREAM)); c.drawImage(im, -ww / 2 - m, -hh / 2 - m, LIN); c.drawString(s, -w / 2, px * .335, ft, skia.Paint(AntiAlias=True, Color=col(x.get("ink", NAVY))))
+def clean(a):
+    """Takes the green light of the drawing's background off skin, cream and brown, and stops yellow going lime. Blues are left alone."""
+    r, g, b = (a[..., i].astype(np.float32) for i in range(3)); hi, lo = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b); sat = (hi - lo) / np.maximum(hi, 1); k = np.clip((.66 - sat) / .14, 0, 1); cap = (.56 * r + .44 * b + 2) * k + .84 * r * (1 - k); o = a.copy(); o[..., 1] = np.where(r >= b, np.minimum(g, cap), g).astype(a.dtype); return o
 def dress(f):
-    f.look = LOOK; stage.FACES.clear(); stage.FACES.update(FACES); stage.GRAIN = np.clip(1 + .022 * BUMP[:768, :768], .85, 1.12); stage._paper.clear(); import functools
+    f.look = {**LOOK, "clean": clean}; stage.FACES.clear(); stage.FACES.update(FACES); stage.GRAIN = np.clip(1 + .022 * BUMP[:768, :768], .85, 1.12); stage._paper.clear(); import functools
     for n, fn in (("letter", letter), ("hang", hang), ("d_tag", d_tag)): setattr(f, n, functools.partial(fn, f))
     f.props = [__import__("clay"), __import__("props")]
 

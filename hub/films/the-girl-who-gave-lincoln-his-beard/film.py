@@ -15,5 +15,5 @@ shot("But the very next month", "mat", "in", [photo("lincoln-1860-bearded.png", 
 shot("That winter", "station", "in", [tag("February 1861", .5, .13, px=.06), air("snow", n=60, colors=[WHITE])])
 shot("He asked for Grace", "station", "in+", [cut("tallman", .68, .765, .48, enter="walk", side="right"), cut("grace#2", .30, .765, .30), air("snow", n=60, colors=[WHITE])])
 shot("So if you want to change", "mat", "in", [title("Want to change|somebody's mind?", .5, .17, px=.075), step("1. Write to them", .33, at="write to them"), step("2. Give a reason", .45, at="Give a reason", face=BUTTER), step("3. Make an offer", .57, at="Make an offer", face=RASP, ink=CREAM)])
-shot("You might end up", "sky", "in", [title("$5", .5, .24, px=.30, at="five-dollar"), cut("beard", .5, .72, .30, enter="drop", floor=False, at="Well, your idea")])
+shot("You might end up", "sky", "in", [title("$5", .5, .24, px=.30, at="end up on"), cut("beard", .5, .72, .30, enter="drop", floor=False, at="Well, your idea")])
 FILM = film("the-girl-who-gave-lincoln-his-beard", "The girl who gave Lincoln his beard", S, 65.0, "letter.mp3", last="Who will you|write to?")
