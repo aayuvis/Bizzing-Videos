@@ -101,7 +101,25 @@ async function toYouTube(v, s, blob, at, onPct) {
    Claude then deletes it from git. Titles, words and covers stay in git; Drive holds only finished videos. ---------- */
 const GIT = "https://raw.githubusercontent.com/aayuvis/Bizzing-Videos/hub-videos/", MP4 = "video/mp4";
 const drive = async (path, q) => JSON.parse((await gcall("drive", "GET", G + "drive/v3/" + path + "?" + new URLSearchParams(q))).responseText);
-async function gitFile(name) { let r; try { r = await fetch(GIT + name); } catch { throw new Error("The connection dropped. Check your internet and try again."); } if (!r.ok) throw Object.assign(new Error("That file isn’t in git any more. Reload the page."), { status: r.status }); return r.blob(); }
+/** GitHub’s second address for the same files. It allows only about 60 requests an hour, so it’s the backup. */
+const GIT2 = (name) => "https://api.github.com/repos/aayuvis/Bizzing-Videos/contents/" + name.split("?")[0] + "?ref=hub-videos";
+/** Gets one file, and stops waiting if nothing arrives for 30 seconds. */
+async function getOnce(url, headers, onBytes) {
+  const stop = new AbortController(); let t; const wait = () => { clearTimeout(t); t = setTimeout(() => stop.abort(), 30000); };
+  try {
+    wait(); const r = await fetch(url, { headers, signal: stop.signal }); if (!r.ok) throw Object.assign(new Error("GitHub answered " + r.status), { status: r.status });
+    const got = [], from = r.body.getReader(); let n = 0; while (true) { const { done, value } = await from.read(); if (done) break; got.push(value); n += value.length; onBytes(n); wait(); } return new Blob(got);
+  } finally { clearTimeout(t); }
+}
+/** A busy GitHub is not a missing file. It tries again, then the second address, and says “gone” only if both say so. */
+async function gitFile(name, onBytes = () => {}) {
+  const said = []; for (const second of [false, false, true, false, true]) {
+    if (said.length) await nap(1000 * 2 ** (said.length - 1));
+    try { return await getOnce(second ? GIT2(name) : GIT + name, second ? { Accept: "application/vnd.github.raw+json" } : {}, onBytes); } catch (e) { said.push({ second, status: e.status ?? 0 }); }
+    if ([false, true].every((s) => said.some((x) => x.second === s && x.status === 404))) throw Object.assign(new Error("That file isn’t in git any more. Reload the page."), { status: 404 });
+  }
+  const last = said.map((x) => x.status).filter(Boolean).at(-1); throw new Error(last ? `GitHub is busy just now (it answered ${last}). Nothing is lost. Wait a few minutes, then try again.` : "The connection dropped. Check your internet, keep this page open, and try again.");
+}
 async function driveFile(id) { let r; try { r = await fetch(G + "drive/v3/files/" + encodeURIComponent(id) + "?alt=media", { headers: { Authorization: "Bearer " + token.drive } }); } catch { throw googleProblem("drive", { status: 0, text: "" }); } if (!r.ok) throw googleProblem("drive", { status: r.status, text: await r.text() }); return r.blob(); }
 async function loadList() { try { return JSON.parse(await (await gitFile("list.json?" + Date.now())).text()); } catch (e) { if (e.status === 404) return []; throw e; } }
 /** Whose Drive this is, so a video can never land in the wrong account. */
@@ -116,8 +134,8 @@ const inDrive = (v) => (token.drive && saved[v.id] && right(saved[v.id], v) ? sa
 /** The whole video, kept for this visit, so saving it, watching it and sending it is one download. */
 async function film(v, onPct = () => {}) {
   if (v.blob) return v.blob; if (!can(v)) throw new Error("This video isn’t in this Drive, and it’s no longer in git.");
-  const d = inDrive(v), from = d ? [() => driveFile(d.id)] : v.parts.map((n) => () => gitFile(n)), got = []; let next = 0, done = 0;
-  await Promise.all(Array.from({ length: Math.min(3, from.length) }, async () => { while (next < from.length) { const i = next++; got[i] = await from[i](); onPct(++done / from.length * 100); } }));
+  const d = inDrive(v), from = d ? [() => driveFile(d.id)] : v.parts.map((n, i) => () => gitFile(n, (b) => { at[i] = b; if (v.size && !over) onPct(Math.min(100, at.reduce((x, y) => x + y, 0) / v.size * 100)); })), at = from.map(() => 0), got = []; let next = 0, over = false;
+  try { await Promise.all(Array.from({ length: Math.min(2, from.length) }, async () => { while (next < from.length && !over) { const i = next++; got[i] = await from[i](); } })); } finally { over = true; }   // nothing moves the bar after it has stopped
   const b = new Blob(got, { type: MP4 }); if (v.size && b.size !== v.size) throw new Error("The video didn’t arrive whole. Try again."); return (v.blob = b);
 }
 /** Saves the finished video to Drive as one normal file, then checks Google has every byte. */
