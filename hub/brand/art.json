@@ -2,27 +2,6 @@
  "style": "STYLE: a hand-cut layered paper diorama, a miniature paper theatre lit from within: many flat layers of thick textured cotton paper with real gaps between them, crisp scissor-cut edges, soft true shadows cast by each layer on the one behind, warm light glowing between the layers. Palette: deep indigo, plum, warm honey gold, paper cream, small accents of coral. Rich, cinematic, premium picture-book craft, strong foreground, middle and background layers. Period-accurate American detail. The camera is INSIDE the diorama: the paper layers run off all four edges of the picture. No outer box, no frame, no border, no margin. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page, poster and banner is blank paper. Any people are natural in proportion, dignified, simple cut-paper figures with simple kind faces, never faceless, never caricatured.",
  "sprite_style": "",
  "slots": {
-  "banner-a": {
-   "p": "A very wide wall of honeycomb cut from layered deep indigo paper, seen exactly straight on, small regular hexagon cells running off all four edges. The whole middle half of the picture is calm: plain dark empty cells, no lights and no objects there. At mid-height on the far LEFT edge, a tight cluster of three neighbouring cells glows warm honey gold from inside, and each holds one small paper object: an open book with blank pages; a gold medal on a coral ribbon with a blank face; a wooden abacus with coral, gold and cream beads. At mid-height on the far RIGHT edge, a matching cluster of three neighbouring cells glows the same way, and each holds one small paper object: a small globe on a stand with simple plain cream land shapes, no borders and no lines; a peacock with its tail open in indigo, teal and gold; a neat stack of blank gold coins. Both clusters sit exactly halfway between the top and the bottom of the picture and are no taller than a quarter of its height. A few other small cells high up and low down glow very faintly. Nothing else.",
-   "ar": "16:9",
-   "size": "4K",
-   "ref": [
-    "../films/origins-of-the-bee/art/comb.webp"
-   ]
-  },
-  "banner-b": {
-   "p": "A very wide wall of honeycomb cut from layered deep indigo paper, seen exactly straight on, small regular hexagon cells running off all four edges. The whole middle half of the picture is calm: plain dark empty cells, no lights and no objects there. At mid-height on the far LEFT edge, a tight cluster of three neighbouring cells glows warm honey gold from inside, and each holds one small paper object: an open book with blank pages; a gold medal on a coral ribbon with a blank face; a wooden abacus with coral, gold and cream beads. At mid-height on the far RIGHT edge, a matching cluster of three neighbouring cells glows the same way, and each holds one small paper object: a small globe on a stand with simple plain cream land shapes, no borders and no lines; a peacock with its tail open in indigo, teal and gold; a neat stack of blank gold coins. Both clusters sit exactly halfway between the top and the bottom of the picture and are no taller than a quarter of its height. A few other small cells high up and low down glow very faintly. Nothing else. The clusters are larger and closer to the left and right edges, the objects clear and simple enough to read at a small size.",
-   "ar": "16:9",
-   "size": "4K"
-  },
-  "wall": {
-   "p": "Redraw this same honeycomb wall with every glowing cell and every object gone. Only dark, empty, evenly sized indigo and plum paper cells from edge to edge, the same size as the dark ones in the reference, regular and unbroken, with a very soft warm honey glow on the paper rims in the middle of the picture, fading to deep indigo at the corners. No lit cells, no objects.",
-   "ar": "16:9",
-   "size": "4K",
-   "ref": [
-    "art/cells.webp"
-   ]
-  },
   "cell-a": {
    "p": "One single large regular hexagon honeycomb cell seen exactly straight on, centred, filling most of the picture: a thick ring of layered deep indigo, plum, coral and cream paper around a smooth, plain, glowing honey gold back wall. The glow is brightest in the middle. Around it only the edges of neighbouring dark indigo cells. The cell is completely empty: no bee, no insect, no object.",
    "ar": "1:1"
@@ -87,6 +66,24 @@
     "refs/finance.png"
    ],
    "sprite": true
+  },
+  "hive-1": {
+   "p": "The six reference pictures are six paper characters, in this order: a honey bee, a red fox in a teal waistcoat with a quill behind its ear, a coral octopus with a pale blue neckerchief, a green turtle whose blue shell is marked like a globe, a blue baby peacock, a russet squirrel in a green waistcoat. Use exactly these six characters, each once: same faces, colours and accessories, same layered paper. SCENE: a very wide picture seen straight on. On the RIGHT half, a big round wild beehive hanging from a paper branch has been cut open like a doll's house, so we see six snug little rooms inside it, rounded and uneven like real honeycomb that bees built, no two the same shape, joined by tiny ladders and glowing with warm honey light. One friend is at home in each room: Each is busy with something it loves: the bee hovers just above the ground carrying a small gold medal on a coral ribbon; the fox reads a big open book with blank pages; the octopus plays with a wooden bead abacus; the turtle looks at a small plain globe on a stand; the peacock holds up a little glowing clay lamp; the squirrel drops a gold coin into a glass jar of coins. The hive with its six rooms sits in the middle third of the picture's height, wide rather than tall, about one third of the picture's height, two rows of three rooms. The LEFT half is calm deep indigo dusk with a few tiny paper stars and soft far hills, nothing else: empty space for a title. Around the edges: layered paper leaves and branches, darker and out of focus.",
+   "ar": "16:9",
+   "size": "4K",
+   "made": "first: the hive, from the six paper characters"
+  },
+  "hive-2": {
+   "p": "The picture is an unfinished very wide banner: the painted part sits inside a flat grey border. Paint the whole grey border so the scene simply continues to all four edges as one seamless layered-paper diorama: more deep indigo dusk sky with a few tiny paper stars, more far hills, more dark paper leaves framing the outer corners, the branch running on to the right edge. The hive with its six rooms and six characters must stay EXACTLY as it is: same place, same size, same drawing. Remove the leaves that stand in the middle of the scene at the old left edge, so the left half is one calm open sky above the hills, with nothing in it: a title goes there. No grey left anywhere, no visible seam or frame.",
+   "ar": "16:9",
+   "size": "4K",
+   "made": "second: the same hive at 60 percent, so all six rooms fit the phone strip, with the night painted round it"
+  },
+  "hive-3": {
+   "p": "Edit this picture and change only one thing. Across the front of EACH of the six rooms, along its bottom edge, build a small balcony front cut from thick pale honey-cream paper: one low, smooth, slightly curved panel with a softly wavy top edge, as wide as the whole room from beam to beam and about one sixth of the room's height, fixed to the hive's own beams so it clearly belongs to the hive, with a real soft shadow. The friends stand behind it, so it hides only their feet. All six panels are the same size and shape, each a single flat blank piece of paper, completely EMPTY: no text, no letters, no pattern, no holes, no railing bars. Everything else stays exactly as it is: the same framing, the same six rooms, the same six characters in the same places and sizes with all their props, the same faces, the ladders, the light and the paper texture.",
+   "ar": "3:2",
+   "size": "4K",
+   "made": "third: the blank paper fronts, which brand.py carves the names into. The result is art/hive.webp"
   }
  }
 }
