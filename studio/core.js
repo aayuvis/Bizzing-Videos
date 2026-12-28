@@ -1,4 +1,4 @@
-/* Bizzing Hub Studio: the shared bits. No server, no tracking. Sign-ins live in memory only. */
+/* Bizzing Hive Studio: the shared bits. No server, no tracking. Sign-ins live in memory only. */
 "use strict";
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const { data, aria, ...p } = props, e = Object.assign(document.createElement(tag), p); for (const k in data) e.dataset[k] = data[k]; for (const k in aria) e.setAttribute("aria-" + k, aria[k]); e.append(...kids.filter((x) => x !== null && x !== undefined && x !== false)); return e; };

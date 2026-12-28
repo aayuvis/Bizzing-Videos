@@ -25,7 +25,7 @@ function metaSignIn() {
 }
 async function loadPages(t) {
   const all = (await meta("GET", "me/accounts", { fields: "id,name,access_token,picture{url},instagram_business_account{id,username}", limit: "100" }, t)).data ?? [];
-  if (!all.length) throw new Error("Facebook shows no Page for this account. Make the Bizzing Hub Page first, or connect again and tick it.");
+  if (!all.length) throw new Error("Facebook shows no Page for this account. Make the Bizzing Hive Page first, or connect again and tick it.");
   return all.map((p) => ({ id: p.id, name: p.name, token: p.access_token, pic: p.picture?.data?.url ?? "", ig: p.instagram_business_account ?? null }));
 }
 async function loadMeta() {
