@@ -20,6 +20,8 @@ def film(folder):
 
 def check(f):
     import stage; bad = []
+    v = os.path.join(f.dir, f.spec.get("voice", "voice.mp3")); n = float(sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", v], capture_output=True, text=True, check=True).stdout); last = f.words[-1]["t"]
+    if not -.1 < n - last < 3.5: bad.append(f"words.json is from another recording: its last word is at {last:.1f}s and voice.mp3 ends at {n:.1f}s. Run words.py again")
     for s in f.shots:
         L = s["t1"] - s["t0"]
         if L < .9: bad.append(f"shot {s['n']} is only {L:.2f}s long")

@@ -53,7 +53,9 @@ plan = json.load(open(os.path.join(HERE, "..", "studio", "plan.json")))
 if card["subject"] not in plan["subjects"]: bad.append("the subject must be one of " + ", ".join(plan["subjects"]))
 if "https://bizzinghive.com" not in card["desc"]: bad.append("the description must end with: Like the video? Visit https://bizzinghive.com")
 if bad: sys.exit("Not packed:\n- " + "\n- ".join(bad))
-import cv2, make
+import cv2, make, sync
+bad = sync.check(folder, src)      # the last thing before it can be posted: do the pictures follow the voice?
+if bad: sys.exit("Not packed, the voice and the pictures do not line up:\n- " + "\n- ".join(bad[:5]))
 own = os.path.join(folder, "cover.jpg"); im = cv2.imread(own) if os.path.exists(own) else cv2.cvtColor(make.film(folder).draw(card["cover"]), cv2.COLOR_RGB2BGR)
 im = cv2.resize(im, (1280, 720) if im.shape[1] > im.shape[0] else (720, 1280), interpolation=cv2.INTER_AREA); jpg = cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tobytes()
 data = open(src, "rb").read(); sha = hashlib.sha256(data).hexdigest(); names = [f"{name}-{sha[:8]}.{k + 1}" for k in range(-(-size // PIECE))]; pic = f"{name}-{hashlib.sha256(jpg).hexdigest()[:8]}.jpg"

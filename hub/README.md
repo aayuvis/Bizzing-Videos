@@ -52,7 +52,7 @@ A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of t
 |---|---|
 | `studio/` | the page: Plan, Videos, Results, Set up. No server; sign-ins live in memory only. Tests: `node --test studio/tests/studio.test.mjs` |
 | `instagram/` | the hourly helper that copies Facebook videos to Instagram. Tests: `node --test instagram/mirror.test.mjs` |
-| `engine/` | `stage.py` draws, `make.py` renders and mixes, `props.py` holds things that must be true (a cookie-sharer that does the division, a globe with real coastlines, a jar where a coin is a dollar), `captions.py` adds spoken words, `pause.py` gives the narrator a breath, `draw.py` and `music.py` call the picture and music models, `cut.py` makes a Short from a longer film's voice, `pack.py` checks a finished video, hands it to the page, and clears it from git afterwards |
+| `engine/` | `stage.py` draws, `make.py` renders and mixes, `props.py` holds things that must be true (a cookie-sharer that does the division, a globe with real coastlines, a jar where a coin is a dollar), `captions.py` adds spoken words, `pause.py` gives the narrator a breath, `sync.py` listens to the finished video and refuses one whose pictures drift from the voice (`pack.py` runs it every time), `draw.py` and `music.py` call the picture and music models, `cut.py` makes a Short from a longer film's voice, `pack.py` checks a finished video, hands it to the page, and clears it from git afterwards |
 | `art/` | pictures shared by every film: present-day homes, streets and children |
 | `films/` | one folder per video |
 | `brand/` | the YouTube banner and channel picture. `python3 brand/brand.py` rebuilds both |

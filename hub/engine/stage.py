@@ -135,7 +135,7 @@ class Film:
                 if x.get("leave") and x["k"] == "jar": x["leave"] = (x["leave"][0], say(x["leave"][1]))
                 for k in ("line", "hop"):
                     if k in x: x[k] = say(x[k])
-                for k in ("at", "out", "wrong_at", "right_at", "turn"):
+                for k in ("at", "out", "wrong_at", "right_at", "hot_at", "turn"):
                     if isinstance(x.get(k), str): x[k] = self.cue(x[k], s["t0"] - .05) - s["t0"] + (x.get("late", 0) if k == "at" else 0)
                 if x.get("sync"):
                     w = x["w"]; i0 = next(j for j, q in enumerate(self.words) if q["t"] >= s["t0"] - .1); hit = []
@@ -266,7 +266,7 @@ class Film:
                 if t > lv + .6: continue
                 y["out"], y["exit"] = lv - i * x.get("gap", .07), "fall"
             c.save(); self.d_cut(c, y, tt, T, key + (i,), cam, now); c.restore()
-    def glyphs(self, w, f): p = f.getPath; W = f.getWidths(f.textToGlyphs(w)); return [(f.getPath(g), a) for g, a in zip(f.textToGlyphs(w), W)]
+    def glyphs(self, w, f): p = f.getPath; W = f.getWidths(f.textToGlyphs(w)); return [((q := f.getPath(g)) and skia.Simplify(q) or q, a) for g, a in zip(f.textToGlyphs(w), W)]      # one outline a letter: the font draws some in overlapping parts
     def letter(self, c, path, px, face, backing, a=1.0):
         """One letter cut from two sheets of paper: a shadow, the sheet behind, the sheet in front, a lit edge."""
         c.save(); c.translate(px * .045, px * .075); c.drawPath(path, shade(.55 * a, px * .055)); c.restore()
@@ -275,12 +275,12 @@ class Film:
             c.save(); c.translate(px * .010, px * .018); c.drawPath(path, shade(.45 * a, px * .014)); c.restore()
         c.drawPath(path, fill(face, a)); c.save(); c.clipPath(path, True); c.translate(px * .006, px * .009); c.drawPath(path, line("#ffffff", px * .012, .30 * a)); c.restore()
     def d_letters(self, c, x, t, T, key, cam, now):
-        """A word lowered letter by letter on strings. each: when each letter lands. wrong=(index, letter): it lands, its string snaps, it falls."""
+        """A word lowered letter by letter on strings. each: when each letter lands. wrong=(index, letter): it lands, its string snaps, it falls. hot=(6, 7), hot_at="T I": those letters turn gold when the words are said."""
         W, H, u = self.W, self.H, self.u; w = x["w"]; px = x.get("px", .2) * H; f = font("fraunces-800", px); gs = self.glyphs(w, f); gap = px * .07; tot = sum(a for _, a in gs) + gap * (len(w) - 1); mx = W * .9
         if tot > mx: px *= mx / tot; f = font("fraunces-800", px); gs = self.glyphs(w, f); gap = px * .07; tot = sum(a for _, a in gs) + gap * (len(w) - 1)
         X = x.get("x", .5) * W - tot / 2; Y = x.get("y", .5) * H; each = x.get("each"); g = self.gone(x, t); t += x.get("at", 0) if each else 0
         for i, (path, adv) in enumerate(gs):
-            t0 = each[i] if each else i * x.get("gap", .09); face, bk = x.get("face", CREAM), x.get("back", PLUM); r = rng("L", *key, i); self.hang(c, path, adv, px, X + adv / 2, Y, t - t0, r.uniform(-1, 1), x.get("gold") and t > x["gold"] and GOLD or face, bk, now, g, i, wrong=x.get("wrong"), w=w, x=x, tt=t if each else t + x.get("at", 0), fall=x.get("exit") == "fall" and x.get("out") is not None and (t if each else t + x.get("at", 0)) - x["out"] - i * .06); X += adv + gap
+            t0 = each[i] if each else i * x.get("gap", .09); face, bk = x.get("face", CREAM), x.get("back", PLUM); r = rng("L", *key, i); self.hang(c, path, adv, px, X + adv / 2, Y, t - t0, r.uniform(-1, 1), x.get("gold") and t > x["gold"] and GOLD or i in x.get("hot", ()) and t + (0 if each else x.get("at", 0)) > x["hot_at"] and GOLD or face, bk, now, g, i, wrong=x.get("wrong"), w=w, x=x, tt=t if each else t + x.get("at", 0), fall=x.get("exit") == "fall" and x.get("out") is not None and (t if each else t + x.get("at", 0)) - x["out"] - i * .06); X += adv + gap
     def hang(self, c, path, adv, px, X, Y, t, seed, face, bk, now, g, i, wrong=None, w="", x=None, tt=0, _sub=False, fall=None):
         if t < -.42: return
         L = Y + px * 1.2; idle = min(1.1, math.degrees(.010 * px / L) / (.8 * (px / 260) ** .3)) if self.tall else 1.1    # long strings, small letters: a word must still read as one word

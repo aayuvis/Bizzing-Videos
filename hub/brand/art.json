@@ -1,6 +1,6 @@
 {
  "style": "STYLE: a hand-cut layered paper diorama, a miniature paper theatre lit from within: many flat layers of thick textured cotton paper with real gaps between them, crisp scissor-cut edges, soft true shadows cast by each layer on the one behind, warm light glowing between the layers. Palette: deep indigo, plum, warm honey gold, paper cream, small accents of coral. Rich, cinematic, premium picture-book craft, strong foreground, middle and background layers. Period-accurate American detail. The camera is INSIDE the diorama: the paper layers run off all four edges of the picture. No outer box, no frame, no border, no margin. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page, poster and banner is blank paper. Any people are natural in proportion, dignified, simple cut-paper figures with simple kind faces, never faceless, never caricatured.",
- "sprite_style": "STYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. Palette: indigo, plum, honey gold, cream, coral. No text or letters. ONLY the subject itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, and no green anywhere on the subject.",
+ "sprite_style": "",
  "slots": {
   "banner-a": {
    "p": "A very wide wall of honeycomb cut from layered deep indigo paper, seen exactly straight on, small regular hexagon cells running off all four edges. The whole middle half of the picture is calm: plain dark empty cells, no lights and no objects there. At mid-height on the far LEFT edge, a tight cluster of three neighbouring cells glows warm honey gold from inside, and each holds one small paper object: an open book with blank pages; a gold medal on a coral ribbon with a blank face; a wooden abacus with coral, gold and cream beads. At mid-height on the far RIGHT edge, a matching cluster of three neighbouring cells glows the same way, and each holds one small paper object: a small globe on a stand with simple plain cream land shapes, no borders and no lines; a peacock with its tail open in indigo, teal and gold; a neat stack of blank gold coins. Both clusters sit exactly halfway between the top and the bottom of the picture and are no taller than a quarter of its height. A few other small cells high up and low down glow very faintly. Nothing else.",
@@ -33,6 +33,60 @@
    "ref": [
     "../films/origins-of-the-bee/art/comb.webp"
    ]
+  },
+  "s-bee": {
+   "p": "The reference picture is the mascot of a children's learning app: a honey-gold bumblebee child: round head, two black curled antennae, big brown eyes, pink cheeks, small smile, brown and gold striped tummy, two pairs of pale blue wings. Rebuild this very same character as a hand-cut paper figure. Keep exactly the same character: the same face, the same expression, the same pose, the same proportions, the same colours and the same accessories, so a child who knows it recognises it at once. Only the material changes: every colour area becomes its own layer of thick textured cotton paper with a crisp scissor-cut edge and a soft shadow on the layer below. No dark drawn outline and no white sticker edge around the figure. Whole figure, seen from the front, filling most of the picture.\n\nSTYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. No text or letters. ONLY the character itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure magenta (#FF00FF) background filling the whole picture, with clear magenta space on every side, and no magenta anywhere on the character.",
+   "ar": "1:1",
+   "size": "2K",
+   "ref": [
+    "refs/bee.png"
+   ],
+   "sprite": true
+  },
+  "s-english": {
+   "p": "The reference picture is the mascot of a children's learning app: a red-orange fox: cream cheeks and chest, big amber eyes, open happy smile, teal waistcoat with two gold buttons, a white quill feather tucked behind one ear, one paw waving, thick tail with a cream tip. Rebuild this very same character as a hand-cut paper figure. Keep exactly the same character: the same face, the same expression, the same pose, the same proportions, the same colours and the same accessories, so a child who knows it recognises it at once. Only the material changes: every colour area becomes its own layer of thick textured cotton paper with a crisp scissor-cut edge and a soft shadow on the layer below. No dark drawn outline and no white sticker edge around the figure. Whole figure, seen from the front, filling most of the picture.\n\nSTYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. No text or letters. ONLY the character itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure magenta (#FF00FF) background filling the whole picture, with clear magenta space on every side, and no magenta anywhere on the character.",
+   "ar": "1:1",
+   "size": "2K",
+   "ref": [
+    "refs/english.png"
+   ],
+   "sprite": true
+  },
+  "s-maths": {
+   "p": "The reference picture is the mascot of a children's learning app: a coral-orange octopus: big round head, big dark eyes, small open smile, pink cheeks, a pale blue checked neckerchief, one arm raised to wave, curled arms below. Rebuild this very same character as a hand-cut paper figure. Keep exactly the same character: the same face, the same expression, the same pose, the same proportions, the same colours and the same accessories, so a child who knows it recognises it at once. Only the material changes: every colour area becomes its own layer of thick textured cotton paper with a crisp scissor-cut edge and a soft shadow on the layer below. No dark drawn outline and no white sticker edge around the figure. Whole figure, seen from the front, filling most of the picture.\n\nSTYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. No text or letters. ONLY the character itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure magenta (#FF00FF) background filling the whole picture, with clear magenta space on every side, and no magenta anywhere on the character.",
+   "ar": "1:1",
+   "size": "2K",
+   "ref": [
+    "refs/maths.png"
+   ],
+   "sprite": true
+  },
+  "s-geography": {
+   "p": "The reference picture is the mascot of a children's learning app: a green turtle standing upright: big dark eyes, pink cheeks, open smile, a blue shell marked with thin cream lines like a globe, a brown strap, a brown neckerchief, one arm raised to wave. Rebuild this very same character as a hand-cut paper figure. Keep exactly the same character: the same face, the same expression, the same pose, the same proportions, the same colours and the same accessories, so a child who knows it recognises it at once. Only the material changes: every colour area becomes its own layer of thick textured cotton paper with a crisp scissor-cut edge and a soft shadow on the layer below. No dark drawn outline and no white sticker edge around the figure. Whole figure, seen from the front, filling most of the picture.\n\nSTYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. No text or letters. ONLY the character itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure magenta (#FF00FF) background filling the whole picture, with clear magenta space on every side, and no magenta anywhere on the character.",
+   "ar": "1:1",
+   "size": "2K",
+   "ref": [
+    "refs/geography.png"
+   ],
+   "sprite": true
+  },
+  "s-india": {
+   "p": "The reference picture is the mascot of a children's learning app: a royal-blue baby peacock: big round head, big brown eyes in pale blue patches, small orange beak, pink cheeks, three gold-tipped crest feathers, six open tail feathers in teal and gold with blue eyes, small orange feet. Rebuild this very same character as a hand-cut paper figure. Keep exactly the same character: the same face, the same expression, the same pose, the same proportions, the same colours and the same accessories, so a child who knows it recognises it at once. Only the material changes: every colour area becomes its own layer of thick textured cotton paper with a crisp scissor-cut edge and a soft shadow on the layer below. No dark drawn outline and no white sticker edge around the figure. Whole figure, seen from the front, filling most of the picture.\n\nSTYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. No text or letters. ONLY the character itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure magenta (#FF00FF) background filling the whole picture, with clear magenta space on every side, and no magenta anywhere on the character.",
+   "ar": "1:1",
+   "size": "2K",
+   "ref": [
+    "refs/india.png"
+   ],
+   "sprite": true
+  },
+  "s-finance": {
+   "p": "The reference picture is the mascot of a children's learning app: a russet-red squirrel: big dark eyes, cream face and tummy, small smile, green waistcoat, holding a shining golden acorn, one paw waving, big curled tail. Rebuild this very same character as a hand-cut paper figure. Keep exactly the same character: the same face, the same expression, the same pose, the same proportions, the same colours and the same accessories, so a child who knows it recognises it at once. Only the material changes: every colour area becomes its own layer of thick textured cotton paper with a crisp scissor-cut edge and a soft shadow on the layer below. No dark drawn outline and no white sticker edge around the figure. Whole figure, seen from the front, filling most of the picture.\n\nSTYLE: hand-cut from layers of thick textured cotton paper, crisp scissor-cut edges, soft shading between the paper layers. No text or letters. ONLY the character itself, standing free: no diorama box, no frame, no scenery, no floor, no cast shadow. Isolated on a perfectly flat, even, pure magenta (#FF00FF) background filling the whole picture, with clear magenta space on every side, and no magenta anywhere on the character.",
+   "ar": "1:1",
+   "size": "2K",
+   "ref": [
+    "refs/finance.png"
+   ],
+   "sprite": true
   }
  }
 }

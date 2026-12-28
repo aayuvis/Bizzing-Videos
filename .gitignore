@@ -32,3 +32,6 @@ studio/lib/
 
 # Bizzing Hub: rendered films, depth maps and cut-outs are remade by hub/engine/make.py
 hub/films/*/build/
+
+# The apps own mascots, copied in only while the banner is being drawn.
+hub/brand/refs/
