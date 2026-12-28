@@ -20,6 +20,8 @@ def draw(f, a, t, spec):
     font = stage.font("hanken-700", px); sp = font.measureText(" ") * 1.15; tot = sum(font.measureText(w) for w in ws) + sp * (len(ws) - 1)
     if tot > W * .86: px *= W * .86 / tot; font = stage.font("hanken-700", px); sp = font.measureText(" ") * 1.15; tot = sum(font.measureText(w) for w in ws) + sp * (len(ws) - 1)
     x, y = W / 2 - tot / 2, spec.get("y", .775) * H; now = max((k for k, w in enumerate(line) if w["t"] - .05 <= t), default=0); q = stage.out3(stage.clamp((t - line[0]["t"] + .06) / .16)); c.translate(W / 2, y); c.scale(.92 + .08 * q, .92 + .08 * q); c.translate(-W / 2, -y)
-    r = skia.RRect.MakeRectXY(skia.Rect(x - px * .5, y - px * 1.02, x + tot + px * .5, y + px * .42), px * .28, px * .28); c.drawRRect(r, stage.shade(.5, px * .22)); c.drawRRect(r, skia.Paint(AntiAlias=True, Color=skia.Color(30, 24, 72, 235)))
-    for k, w in enumerate(ws): c.drawString(w, x, y, font, skia.Paint(AntiAlias=True, Color=stage.col(stage.GOLD if k == now else stage.CREAM))); x += font.measureText(w) + sp
+    r = skia.RRect.MakeRectXY(skia.Rect(x - px * .5, y - px * 1.02, x + tot + px * .5, y + px * .42), px * .28, px * .28)
+    if f.look["pill"]: import clay; im, m = clay.slab(tot + px, px * 1.44, f.look["pill"]); c.drawImage(im, x - px * .5 - m, y - px * 1.02 - m)
+    else: c.drawRRect(r, stage.shade(.5, px * .22)); c.drawRRect(r, skia.Paint(AntiAlias=True, Color=skia.Color(30, 24, 72, 235)))
+    for k, w in enumerate(ws): c.drawString(w, x, y, font, skia.Paint(AntiAlias=True, Color=stage.col(f.look["cap_now"] if k == now else f.look["cap"]))); x += font.measureText(w) + sp
     return f.done(c)

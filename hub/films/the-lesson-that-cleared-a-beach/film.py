@@ -1,0 +1,20 @@
+"""The geography lesson that cleared a beach. No wave reaches anybody on screen: the sea is seen cut open, and the people are safe upstairs."""
+from claykit import *
+S, shot = shots()
+
+shot(0, "beach", "in", [badge(at=-1), title("The lesson|that cleared|a beach", .5, .285, px=.082, at=-1), cut("girl#1", .5, .775, .33, enter="none")])
+shot("Tilly Smith was ten", "class", "in", [tag("Tilly Smith, 10", .5, .15, px=.07), cut("teacher", .5, .775, .40)])
+shot("The sea floor jumps", "sky", "hold", [prop("quake", y=.40, jump="jumps", arrow=True), title("The sea floor|jumps", .5, .16, px=.08)])
+shot("He taught them", "class", "in+", [title("Warning|signs", .5, .435, px=.075, at="warning signs"), cut("teacher", .30, .775, .34, enter="none")])
+shot("Two weeks later", "beach", "in", [tag("Thailand, December 2004", .5, .13, px=.058, at="on a beach"), cut("girl#2", .5, .775, .32, enter="walk")])
+shot("And the sea looked wrong", "beach", "in", [prop("fizz", x0=.0, x1=.60, y0=.518, y1=.585, n=190), title("Fizzing?", .5, .20, px=.11, at="fizzing"), cut("girl#0", .74, .775, .32, enter="none")])
+shot("Tilly had seen that", "class", "in", [title("In class!", .5, .20, px=.12, at="In class"), cut("teacher", .5, .775, .38, enter="none")])
+shot("She told her mum", "beach", "in", [cut("parents#0", .62, .775, .32, enter="none"), cut("parents#1", .85, .775, .33, enter="none"), cut("girl#1", .27, .775, .27, hop="And she kept"), tag("There's going to be a tsunami", .5, .20, at="There's going", px=.056, face=RASP, ink=CREAM)])
+shot("So her dad told", "beach", "in", [cut("parents#1", .28, .775, .34, enter="walk"), cut("guard", .70, .775, .37)])
+shot("And everybody hurried", "beach", "in+", [*[cut(f"guests#{i}", .72 - .25 * i, .775 - .012 * (i % 2), h, enter="none", to=(1.62 - .25 * i, .765), over=4.6, hop=2.2) for i, h in enumerate((.25, .28, .26, .22))], tag("Up into the hotel!", .5, .18, at="up into", px=.07)])
+shot("Then the wave came", "sky", "in", [], quiet=True)
+shot("But on Tilly's beach", "hotel", "in", [title("Everyone|was safe", .5, .15, px=.09, at=.5)], quiet=True)
+shot("So remember what", "mat", "in", [title("What Tilly knew", .5, .14, px=.085), tag("The sea drains away", .5, .27, at="suddenly drains", px=.068), tag("The sea fizzes", .5, .39, at="fizzes", px=.068, face=BUTTER), tag("The sea roars", .5, .51, at="roars", px=.068, face=TANG, ink=CREAM)])
+shot("don't stay to look", "hotel", "in", [title("Go up high.|Tell everyone.", .5, .15, px=.085, at="Go up high")])
+shot("You never know", "class", "in", [cut("girl#2", .5, .775, .38)])
+FILM = film("the-lesson-that-cleared-a-beach", "The geography lesson that cleared a beach", S, 67.1, "beach.mp3", last="What did you|learn today?")

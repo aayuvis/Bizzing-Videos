@@ -21,8 +21,9 @@ def back(x, s=1.9): x = clamp(x) - 1; return 1 + (s + 1) * x ** 3 + s * x ** 2
 def rng(*k): return np.random.default_rng(abs(hash(tuple(map(str, k)))) % 2 ** 32 if False else int.from_bytes(__import__("hashlib").md5("|".join(map(str, k)).encode()).digest()[:4], "little"))
 toks = lambda s: [x for x in (re.sub(r"[^a-z0-9]", "", w.lower()) for w in str(s).split()) if x]
 
-_face = {}
+_face, FACES = {}, {}          # a theme can swap one typeface for another
 def font(name, px):
+    name = FACES.get(name, name)
     if name not in _face: _face[name] = skia.Typeface.MakeFromFile(os.path.join(HERE, "fonts", name + ".ttf"))
     f = skia.Font(_face[name], px); f.setSubpixel(True); f.setEdging(skia.Font.Edging.kAntiAlias); return f
 
@@ -118,6 +119,8 @@ class Film:
         import importlib.util as iu
         self.dir = os.path.abspath(folder); s = iu.spec_from_file_location("film_spec", os.path.join(self.dir, "film.py")); m = iu.module_from_spec(s); s.loader.exec_module(m)
         self.spec = m.FILM; self.W, self.H = size or self.spec.get("size", (1920, 1080)); self.fps = self.spec.get("fps", 24); self.u = min(self.W, self.H) / 1080
+        self.look, self.props = dict(step=0, glow=.8, edge=.5, dim=(22, 16, 56), strings=True, curtain=(GOLD, CORAL, PLUM, INK), pill=None, cap=CREAM, cap_now=GOLD), [__import__("props")]
+        if self.spec.get("theme"): __import__(self.spec["theme"]).dress(self)
         self.tall = self.H > self.W; a = self.spec.get("art", "art"); self.art = [os.path.join(self.dir, q) for q in ([a] if isinstance(a, str) else a)]; self.build = build or os.path.join(self.dir, "build")
         self.words = json.load(open(os.path.join(self.dir, "words.json"))); self._w = ["".join(toks(w["w"])) for w in self.words]
         self.shots = [dict(s) for s in self.spec["shots"]]; self.end = self.spec["length"]; self.sets, self.cuts = {}, {}; at = 0
@@ -133,7 +136,7 @@ class Film:
                 for k in ("path", "pins", "steps"):       # lists whose entries each begin with a moment
                     if k in x and x["k"] != "map": x[k] = [(say(q[0]), *q[1:]) for q in x[k]]
                 if x.get("leave") and x["k"] == "jar": x["leave"] = (x["leave"][0], say(x["leave"][1]))
-                for k in ("line", "hop"):
+                for k in ("line", "hop", "small", "mid", "go", "jump", "wipe"):
                     if k in x: x[k] = say(x[k])
                 for k in ("at", "out", "wrong_at", "right_at", "hot_at", "turn"):
                     if isinstance(x.get(k), str): x[k] = self.cue(x[k], s["t0"] - .05) - s["t0"] + (x.get("late", 0) if k == "at" else 0)
@@ -187,7 +190,7 @@ class Film:
     def curtain(self, a, x):
         """Sheets of coloured paper sweep across: how one act gives way to the next. x runs 0 to 1.1, covered at .55."""
         c = self.canvas(a); W, H = self.W, self.H
-        for i, h in enumerate((GOLD, CORAL, PLUM, INK)):
+        for i, h in enumerate(self.look["curtain"]):
             p = (x - i * .055) / .55; q = ((x - .55) - (3 - i) * .055) / .5; L = W * (1.12 - 1.3 * io(p)) if x < .56 else -W * .2; R = W * 1.2 if x < .56 else W * (1.15 - 1.4 * io(q))
             if x >= .56: L, R = -W * .3, R
             if L > W * 1.1 or R < -W * .1: continue
@@ -210,20 +213,21 @@ class Film:
         a = self.set(s["set"], s.get("crop")).frame(max(1.03, z0), clamp(g("x") * k + fx, -1, 1), clamp(g("y") * k + fy, -1, 1), g("dolly") * k, g("slide") * k, g("rise") * k, now=t, alive=s.get("alive", 0) * self.u)
         # lamps breathe: bright paper blooms, and the bloom flickers a little
         sm = cv2.resize(a, (W // 6, H // 6), interpolation=cv2.INTER_AREA).astype(np.float32); warm = np.clip(sm - [172, 160, 120], 0, 255) * (sm[..., :1] > sm[..., 2:] + 12)
-        fl = 1 + .16 * math.sin(t * 7.1 + s["n"]) * math.sin(t * 3.3) + .08 * math.sin(t * 13.7); calm = clamp(1.35 - float(sm.mean()) / 105, .12, 1); gl = cv2.resize(cv2.GaussianBlur(warm, (0, 0), 7) * (s.get("glow", .8) * calm * fl), (W, H)); a = cv2.add(a, gl.clip(0, 255).astype(np.uint8))
+        fl = 1 + .16 * math.sin(t * 7.1 + s["n"]) * math.sin(t * 3.3) + .08 * math.sin(t * 13.7); calm = clamp(1.35 - float(sm.mean()) / 105, .12, 1); gl = cv2.resize(cv2.GaussianBlur(warm, (0, 0), 7) * (s.get("glow", self.look["glow"]) * calm * fl), (W, H)); a = cv2.add(a, gl.clip(0, 255).astype(np.uint8))
         d = s.get("dim", 0)
-        if d: d *= io(lt / .8 + .3) if s["n"] else 1; a = cv2.addWeighted(a, 1 - d, np.full_like(a, (22, 16, 56)), d, 0)
+        if d: d *= io(lt / .8 + .3) if s["n"] else 1; a = cv2.addWeighted(a, 1 - d, np.full_like(a, self.look["dim"]), d, 0)
         c = self.canvas(a); self.k = s; cam = (z0 / (mv.get("z", (1, 1))[0] * s.get("zoom", 1.0)), g("x") * k)
+        if self.look["step"]: k = self.look["step"]; lt, t = math.floor(lt * k + 1e-6) / k, math.floor(t * k + 1e-6) / k     # stop-motion: the camera glides, the clay is moved by hand
         for i, x in enumerate(s["items"]):
             if lt < x.get("at", 0) - .02 and x["k"] not in ("letters", "row"): continue
             if x.get("out") is not None and lt > x["out"] + .6: continue
             c.save(); self.item(x["k"])(c, x, lt - x.get("at", 0), T - x.get("at", 0), (s["n"], i), cam, t); c.restore()
-        v = skia.Paint(Shader=skia.GradientShader.MakeRadial((W / 2, H / 2), math.hypot(W, H) * .56, [skia.Color(10, 6, 34, 0), skia.Color(10, 6, 34, 0), skia.Color(10, 6, 34, int(255 * s.get("edge", .5)))], [0, .55, 1])); c.drawRect(skia.Rect(0, 0, W, H), v)
+        v = skia.Paint(Shader=skia.GradientShader.MakeRadial((W / 2, H / 2), math.hypot(W, H) * .56, [skia.Color(10, 6, 34, 0), skia.Color(10, 6, 34, 0), skia.Color(10, 6, 34, int(255 * s.get("edge", self.look["edge"])))], [0, .55, 1])); c.drawRect(skia.Rect(0, 0, W, H), v)
         return self.done(c)
 
     def item(self, k):
         if hasattr(self, "d_" + k): return getattr(self, "d_" + k)
-        import functools, props; return functools.partial(getattr(props, "d_" + k), self)
+        import functools; return functools.partial(getattr(next(m for m in self.props if hasattr(m, "d_" + k)), "d_" + k), self)
 
     # ---------------------------------------------------------------- things on the stage
     def gone(self, x, t): o = x.get("out"); return 0 if o is None else clamp((t + x.get("at", 0) - o) / .5)
@@ -246,7 +250,8 @@ class Film:
             elif x.get("exit") == "up": dy -= g ** 2 * H * 1.1
             elif x.get("exit") == "walk": dx += (1 if x.get("side") == "right" else -1) * g * W * .5
             else: al *= 1 - g
-        hang = x.get("hang") or en == "drop"; c.translate(X + dx, Y + dy)
+        if self.look["step"]: j = rng("jog", *key, int(now * self.look["step"] + .5)); rot += j.uniform(-.4, .4); X += j.uniform(-1.3, 1.3) * u; Y += j.uniform(-1, 1) * u
+        hang = (x.get("hang") or en == "drop") and self.look["strings"]; c.translate(X + dx, Y + dy)
         if hang: c.translate(0, -h); c.rotate(rot); c.drawLine(0, -H * 1.5, 0, h * .03, line(CREAM, 2.2 * u, .75 * al)); c.translate(0, h)
         else:
             if x.get("floor", True): c.save(); c.scale(1, .16); c.drawCircle(0, 0, w * .46, shade(.5 * al, w * .09)); c.restore()
@@ -341,7 +346,8 @@ class Film:
         if h > H * x.get("maxh", .78): h = H * x.get("maxh", .78); w = h * ar
         q = clamp(t / .7); g = self.gone(x, t); c.translate(x.get("x", .5) * W, x.get("y", .47) * H - (1 - back(q, 1.1)) * H * 1.0 - g ** 2 * H * 1.2); c.rotate(x.get("rot", -1.4) + 4 * (1 - q) + .35 * math.sin(now * .9)); s = 1 + .035 * clamp(t / T); c.scale(s, s); m = 20 * u; R = skia.Rect(-w / 2 - m, -h / 2 - m, w / 2 + m, h / 2 + m)
         c.save(); c.translate(12 * u, 20 * u); c.drawRect(R, shade(.6, 24 * u)); c.restore(); c.drawRect(R, fill(CREAM)); c.drawImageRect(im, src, skia.Rect(-w / 2, -h / 2, w / 2, h / 2), skia.SamplingOptions(skia.CubicResampler.Mitchell())); c.drawRect(skia.Rect(-w / 2, -h / 2, w / 2, h / 2), line(INK, 1.4 * u, .35))
-        for sx in (-1, 1): c.drawLine(sx * w * .36, -h / 2 - m, sx * w * .36, -H * 1.6, line(CREAM, 2.2 * u, .75))
+        if self.look["strings"]: [c.drawLine(sx * w * .36, -h / 2 - m, sx * w * .36, -H * 1.6, line(CREAM, 2.2 * u, .75)) for sx in (-1, 1)]
+        else: [(c.drawCircle(sx * w * .42 + 4 * u, -h / 2 - m * .2 + 7 * u, 19 * u, shade(.35, 6 * u)), c.drawCircle(sx * w * .42, -h / 2 - m * .2, 19 * u, fill(self.look["curtain"][2])), c.drawCircle(sx * w * .42 - 6 * u, -h / 2 - m * .2 - 6 * u, 5 * u, fill("#ffffff", .5))) for sx in (-1, 1)]
     def d_bits(self, c, x, t, T, key, cam, now):
         """Small things in the air: dust, snow, confetti, sheets (blank newspaper), coins, petals, sparks."""
         W, H, u = self.W, self.H, self.u; kind = x.get("of", "dust"); n = x.get("n", {"dust": 46, "snow": 110, "confetti": 120, "sheets": 16, "petals": 26, "sparks": 40, "steam": 14}.get(kind, 40)); g = 1 - self.gone(x, t); f = clamp(t / .6) * g; pal = x.get("colors", [GOLD, CORAL, CREAM, PLUM, "#7d6bd6"])

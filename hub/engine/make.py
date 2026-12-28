@@ -41,7 +41,7 @@ def check(f):
 
 def digest(f, s):
     parts = [f.shots[i] for i in (s["n"] - 1, s["n"], s["n"] + 1) if 0 <= i < len(f.shots)]; h = hashlib.sha1(json.dumps([parts, f.W, f.H, f.fps], sort_keys=True, default=str).encode())
-    [h.update(open(os.path.join(HERE, n), "rb").read()) for n in ("stage.py", "props.py")]
+    [h.update(open(os.path.join(HERE, n), "rb").read()) for n in ("stage.py", "props.py") + ((f.spec["theme"] + ".py",) if f.spec.get("theme") else ())]
     if f.spec.get("captions"): h.update(open(os.path.join(HERE, "captions.py"), "rb").read() + json.dumps(f.spec["captions"]).encode())
     import stage
     for q in parts:
@@ -121,6 +121,11 @@ def effects(f, N):
             elif k == "photo": put("thud", a + .4, .24)
             elif k == "count": [put("tick", a + i * .075, .13) for i in range(int(x.get("over", 1.6) / .075))]; put("thud", a + x.get("over", 1.6), .15)
             elif k == "coins": [put("coin", a + i * x.get("gap", .045) * 2 + .62, .16, r.uniform(-.5, .5)) for i in range(x.get("n", 60) // 2) if a + i * .09 < s["t1"]]
+            elif k == "cells": [put("tap", a + i * x.get("over", 3.0) / x["n"], .10, r.uniform(-.5, .5)) for i in range(x["n"])]
+            elif k == "tiles" and x["small"] > 0: [put("tap", t0 + x["small"] + i * .05, .10, -.4) for i in range(9)]; [put("tap", t0 + x["mid"] + i * .035, .09, .3) for i in range(16)]; [put("tap", t0 + x["go"] + i * .055 + .72, .11, r.uniform(-.2, .5)) for i in range(25)]
+            elif k == "waffle" and x.get("gap", .42): [put("pop", a + sum(x.get("gap", .42) * max(.22, .86 ** j) for j in range(i)) + .2, .15 * .9 ** i, .05 * i) for i in range(11)]
+            elif k == "quake": put("thud", t0 + x["jump"], .5)
+            elif k == "fizz": [put("tick", t0 + q, .05, r.uniform(-.8, .2)) for q in np.arange(0, s["t1"] - t0, .06)]
             elif k == "ghost" and x.get("at"): put("shine", a, .12)
             if k == "globe": [put("pop", t0 + q[0], .16) for q in x.get("pins", [])]
             if k == "share": [put("tick", t0 + q[0] + i * .045, .12, r.uniform(-.6, .6)) for q in x.get("steps", []) for i in range(16)]; [put("tap", t0 + q[0] + .75, .14) for q in x.get("steps", [])]

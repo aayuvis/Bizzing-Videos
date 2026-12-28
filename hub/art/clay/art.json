@@ -1,0 +1,178 @@
+{
+ "style": "STYLE: a full-bleed photograph of a premium stop-motion animation set: everything is hand-modelled from soft matte modelling clay, chunky rounded simple shapes, visible thumbprints and tool marks, clean edges, bright soft daylight, gentle soft shadows, slightly shallow focus at the very back. Palette: sky blue, warm cream, tangerine, raspberry pink, butter yellow, peach, touches of mint and navy. Cheerful, clean, tactile, beautifully lit, strong foreground, middle and background. The scene itself fills the whole picture and runs off all four edges. Never a frame, border, window or margin around it. Never dark, never paper. Absolutely no text, letters, numbers, signs or writing anywhere: every sign, page and board is blank. Any people are chunky clay figures with kind simple faces, two dot eyes, a small nose and a smile, various in age and looks, dignified, never caricatured. Nobody may look like any real or famous person.",
+ "sprite_style": " STYLE: hand-modelled from soft matte modelling clay for a premium stop-motion film, chunky rounded simple shapes, visible thumbprints, clean edges, bright even soft light. Kind simple faces with two dot eyes, a small nose and a smile. Palette: sky blue, cream, tangerine, raspberry pink, butter yellow, navy, brown. No text, letters or numbers. ONLY the subject itself, whole, not cut off, standing free: no scenery, no floor, no cast shadow, no frame. Nobody may look like any real or famous person. Isolated on a perfectly flat, even, pure chroma green (#00FF00) background filling the whole picture, with clear green space on every side, and no green anywhere on the subject.",
+ "slots": {
+  "sky": {
+   "ar": "9:16",
+   "p": "A cheerful open landscape: a big sky-blue clay sky with a few puffy cream clay clouds, and low rounded hills in warm peach and mint along the bottom. Nobody in it, nothing else. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "comb": {
+   "ar": "9:16",
+   "p": "A close straight-on photograph of a wall of very big rounded honeycomb cells in butter-yellow and tangerine clay that fills the entire picture from edge to edge, about five cells across, a few cells filled with shiny honey. Nothing else, no sand, no floor, no sky."
+  },
+  "beestage": {
+   "ar": "9:16",
+   "p": "A bright modern stage for a children's spelling contest: a round butter-yellow stage floor, raspberry-pink curtains at both sides, a sky-blue back wall with big rounded honeycomb shapes, one tall microphone on a stand in the centre, warm round lamps above. Nobody on the stage. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "town": {
+   "ar": "9:16",
+   "p": "A small American town in the autumn of 1860: a dirt main street, little wooden houses in cream, coral and pale blue with porches and picket fences, orange trees, a white church in the distance. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "desk": {
+   "ar": "9:16",
+   "p": "A cosy 1860 bedroom corner: in the middle of the picture a small wooden writing desk under a sunny window, with one sheet of blank cream paper, an ink bottle, a feather pen and an oil lamp, and a bed with a patchwork quilt behind it. Above, a plain pale blue wall. Below, a plain wooden floor. Nobody in it. Tall portrait picture, the desk between the middle and the lower third. One single continuous scene in one single picture, never split into panels or strips."
+  },
+  "station": {
+   "ar": "9:16",
+   "p": "A small American country railway station in February 1861: a wooden platform with a little snow, a raspberry-red and black steam locomotive with a tall chimney standing at the platform puffing cream clay steam, pale blue winter sky. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "class": {
+   "ar": "9:16",
+   "p": "A bright present-day school classroom seen from the back of the room: in the middle of the picture a very big blank dark-teal chalkboard on a pale blue wall, below it two rows of small wooden desks and coloured chairs, a round globe on a shelf at the right, plants, sunlight from a window at the left, and one even, plain cream floor from wall to wall. Nobody in it. Tall portrait picture. One single continuous scene in one single picture, one floor in one colour, never split into panels, blocks or strips."
+  },
+  "beach": {
+   "ar": "9:16",
+   "p": "A wide sunny beach in southern Thailand: pale sand, calm turquoise sea with a soft line of white foam, two wooden long-tail boats, tall palms, a low cream hotel with a tiled roof among trees up on the right. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "hotel": {
+   "ar": "9:16",
+   "p": "The upper balcony of a cream seaside hotel in Thailand on a sunny day, high above the treetops: families of many kinds, children and grandparents standing close together on the balcony, safe, holding hands, a few hugging. Only palms, sky and hotel are seen, no sea. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "kumbakonam": {
+   "ar": "9:16",
+   "p": "A street in a south Indian temple town around 1900: tiled-roof houses with raised verandas and wooden pillars painted cream, coral and blue, a bullock cart standing empty, coconut palms, and far away one tall stepped temple gateway tower, plain, with no figures or statues on it, golden morning light. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "veranda": {
+   "ar": "9:16",
+   "p": "The raised veranda of a traditional Tamil house around 1900: polished red floor, two carved wooden pillars, a tiled roof edge above, a brass water pot, a plain cream wall, a palm tree outside, warm morning light. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "study": {
+   "ar": "9:16",
+   "p": "A Cambridge professor's study in 1913: in the middle of the picture an old wooden desk that is completely bare except for one brass oil lamp and one small ink pot, behind it tall bookshelves up to the ceiling and a tall window with grey-blue sky and old college towers. Below, a plain raspberry carpet on a wooden floor. Nobody in it. Nothing modern: no computer, no screen. Tall portrait picture. One single continuous scene in one single picture, never split into panels or strips."
+  },
+  "port": {
+   "ar": "9:16",
+   "p": "A harbour in 1914 on a bright morning: a big cream and raspberry steamship with one tall funnel at sea, calm turquoise water, a stone quay in front, seagulls, puffy clouds. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-bee": {
+   "ar": "1:1",
+   "p": "One cute round honeybee in side view, flying to the right: butter-yellow and dark-brown stripes, cream wings, a friendly smile.",
+   "sprite": true
+  },
+  "s-spell": {
+   "ar": "16:9",
+   "p": "Four different present-day children aged twelve to fourteen standing in a row, well apart from each other, facing us: two girls and two boys of South Asian, white, Black and East Asian looks, everyday clothes, each wearing a blank cream number card on a string, hands at their sides, confident smiles.",
+   "sprite": true
+  },
+  "s-spellb": {
+   "ar": "16:9",
+   "p": "Four different present-day children aged twelve to fourteen standing in a row, well apart from each other, facing us: two boys and two girls of South Asian and Latin American looks, one with glasses, everyday clothes in coral, blue and yellow, each wearing a blank cream number card on a string, one waving, all smiling.",
+   "sprite": true
+  },
+  "s-dict": {
+   "ar": "16:9",
+   "p": "The same very fat dictionary book as a funny character with little arms and legs, three times in a row, well apart from each other: first proud, huge and thick, arms folded, smug smile; second worried, half as thick, sweating; third completely worn out, very thin, sitting down with its tongue out and a sticking plaster. Raspberry-red cover, cream pages, no writing.",
+   "sprite": true
+  },
+  "s-trophy": {
+   "ar": "1:1",
+   "p": "One big shiny golden trophy cup with two handles, no writing. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-grace": {
+   "ar": "16:9",
+   "p": "The same eleven-year-old American girl of 1860 three times in a row, well apart from each other: brown hair in two short braids, a simple coral-pink long dress with a cream apron, little boots. First with a finger on her chin, thinking; second proudly holding up one sealed cream envelope; third waving, delighted.",
+   "sprite": true
+  },
+  "s-brothers": {
+   "ar": "16:9",
+   "p": "Four brothers in 1860 American country clothes standing in a row, well apart from each other, from tall and grown-up to small: shirts, waistcoats, braces, boots and caps in blue, tangerine and brown, friendly faces, clean-shaven.",
+   "sprite": true
+  },
+  "s-beard": {
+   "ar": "1:1",
+   "p": "Only a big funny dark-brown beard without a moustache, by itself, like a costume beard, seen from the front. No face, no head.",
+   "sprite": true
+  },
+  "s-tallman": {
+   "ar": "3:4",
+   "p": "One very tall thin man of 1861, alone, seen from directly behind, so nothing of his face is seen: long black coat, tall black stovepipe hat, standing and bending forward a little. Nobody and nothing else in the picture.",
+   "sprite": true
+  },
+  "s-envelope": {
+   "ar": "1:1",
+   "p": "One big sealed cream envelope with a raspberry wax seal, seen from the front, no writing. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-pair": {
+   "ar": "3:4",
+   "p": "Two present-day Black teenage schoolgirls, both with dark brown skin, standing side by side and well apart from each other, seen from directly behind, so no faces are seen: short dark curls in one, long dark braids in the other, white shirts, navy skirts, one raspberry and one orange backpack, each raising one arm with a piece of white chalk as if writing on a board in front of them.",
+   "sprite": true
+  },
+  "s-cone": {
+   "ar": "3:4",
+   "p": "One big waffle ice-cream cone with a clear crisscross waffle pattern and one scoop of cream-coloured ice cream. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-journal": {
+   "ar": "1:1",
+   "p": "One thick closed grown-up journal with a plain navy cover and gold edges, standing upright at a slight angle, no writing. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-girl": {
+   "ar": "16:9",
+   "p": "The same ten-year-old girl on holiday three times in a row, well apart from each other: dark brown bobbed hair, a yellow sundress, sandals. First looking puzzled with her head on one side; second pointing firmly to one side and calling out; third smiling, relieved, with one hand on her heart.",
+   "sprite": true
+  },
+  "s-parents": {
+   "ar": "4:3",
+   "p": "A mother and a father on a beach holiday, two whole figures from hat to sandals, small in the picture with lots of space above and below, standing side by side, well apart from each other: sun hats, light shirt and shorts, blue dress, kind and a little surprised faces.",
+   "sprite": true
+  },
+  "s-guard": {
+   "ar": "3:4",
+   "p": "A Thai hotel security guard in a neat navy uniform and cap, blowing a whistle and holding one arm out to show people the way.",
+   "sprite": true
+  },
+  "s-guests": {
+   "ar": "16:9",
+   "p": "A calm line of six beach guests of many ages and looks walking quickly to the right in side view, close together: a grandmother, a father carrying a small child, a couple, a teenager, towels and sun hats.",
+   "sprite": true
+  },
+  "s-teacher": {
+   "ar": "3:4",
+   "p": "A friendly schoolteacher, a man in a navy jumper and tie with a kind smile, holding a round globe in one hand, a globe with bright blue sea and butter-yellow land and nothing green on it, and raising the other hand to explain.",
+   "sprite": true
+  },
+  "s-boy": {
+   "ar": "16:9",
+   "p": "The same fifteen-year-old Tamil schoolboy of about 1903 three times in a row, well apart from each other: short black hair, brown skin, a cream cotton shirt and a white veshti. First sitting cross-legged reading a thick old book; second sitting cross-legged writing with chalk on a dark slate on his lap; third standing, holding a tall stack of notebooks, smiling. No marks on his forehead.",
+   "sprite": true
+  },
+  "s-oldbook": {
+   "ar": "1:1",
+   "p": "One very thick old book with a worn brown leather cover, closed, standing at a slight angle, no writing. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-slate": {
+   "ar": "1:1",
+   "p": "One school slate: a flat dark grey-blue slate in a wooden frame, seen exactly from the front, completely blank, filling most of the picture. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-elbow": {
+   "ar": "4:3",
+   "sprite": true,
+   "p": "One arm all by itself, bent at the elbow like a letter V, lying sideways: a cream cotton sleeve rolled up above the elbow, brown skin, a closed relaxed hand at the end, and a big dusty smudge of white chalk on the elbow, which points down. Only the arm: no body, no head, no shoulder."
+  },
+  "s-prof": {
+   "ar": "3:4",
+   "p": "A professor of 1913 sitting in a big leather armchair seen from directly behind, so his face is never seen: only the top of a head with neat dark hair over the back of the chair, one arm out at the side holding up a letter of blank paper.",
+   "sprite": true
+  },
+  "s-notebooks": {
+   "ar": "1:1",
+   "p": "A tall, slightly leaning stack of five old thin school notebooks with plain soft covers in raspberry, blue, tangerine and cream, no writing. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  }
+ }
+}

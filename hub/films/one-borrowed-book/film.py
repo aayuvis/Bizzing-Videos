@@ -1,0 +1,21 @@
+"""One borrowed book. Itihaas: what the records show. The sum on the slate is Ramanujan's own, and engine/clay.py checks that it really makes 3."""
+from claykit import *
+S, shot = shots(); slate = lambda **k: cut("slate", .5, .69, .50, floor=False, **k)
+
+shot(0, "veranda", "in", [badge(at=-1), title("One|borrowed|book", .5, .29, px=.09, at=-1), cut("boy#0", .5, .775, .33, enter="none")])
+shot("and a very dirty elbow", "mat", "in", [cut("elbow", .5, .60, .30, enter="pop", floor=False)])
+shot("The boy was Ramanujan", "mat", "in", [photo("ramanujan.jpg", .5, .37, w=.54), tag("Srinivasa Ramanujan", .5, .645, px=.06)])
+shot("He lived in Kumbakonam", "kumbakonam", "in", [tag("Itihaas: it really happened", .5, .10, px=.048, face=BUTTER), tag("Kumbakonam, Tamil Nadu", .5, .19, px=.062)])
+shot("When he was about fifteen", "veranda", "in", [cut("oldbook", .5, .73, .34, enter="drop")])
+shot("Thousands of maths results", "veranda", "in+", [cut("oldbook", .5, .73, .36, enter="none", hop=1.2), title("Why?", .26, .14, px=.07, at="hardly ever"), title("Why?", .70, .20, px=.085, at="ever said"), title("Why?", .34, .28, px=.075, at="said why")])
+shot("So Ramanujan worked", "veranda", "in", [cut("boy#1", .5, .775, .38, enter="none")])
+shot("Paper cost too much", "mat", "hold", [slate(enter="pop"), prop("chalk", lines=["root"], x0=.155, wide=.685, y=.45, over=2.6, at="a slate and chalk", wipe="He wiped it", rub=1.7, by="elbow", h=.24)])
+shot("Soon he was finding", "veranda", "in", [cut("boy#2", .5, .775, .44)])
+shot("He filled whole notebooks", "mat", "in", [cut("notebooks", .5, .70, .38, enter="drop")])
+shot("In nineteen thirteen", "sky", "in", [tag("1913", .5, .14, px=.09, face=BUTTER), cut("envelope", .22, .55, .20, enter="none", to=(.62, .42), over=2.6, floor=False), tag("To Professor Hardy, Cambridge", .5, .62, at="posted it to England", px=.055)])
+shot("To a professor", "study", "in", [cut("prof", .5, .775, .46, enter="none")])
+shot("It must be true", "study", "in+", [cut("prof", .5, .775, .46, enter="none"), title("It must|be true!", .5, .19, px=.11)])
+shot("The next year", "port", "in", [tag("1914", .5, .13, px=.09, face=BUTTER)])
+shot("And people are still", "mat", "in", [cut("notebooks", .5, .70, .38, enter="none"), tag("Still working on them", .5, .17, px=.066)])
+shot("So be careful", "veranda", "in", [cut("oldbook", .5, .73, .34, enter="pop"), title("Careful what|you borrow!", .5, .22, px=.09, at="what you borrow")])
+FILM = film("one-borrowed-book", "One borrowed book", S, 68.2, "book.mp3", last="What will you|borrow?")

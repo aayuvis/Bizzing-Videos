@@ -1,0 +1,8 @@
+This idea is more than two thousand years old. And two teenagers found something new in it.
+Take a triangle with one square corner. Put a square on each side. Nine tiles. Sixteen tiles. Now watch. Together, they fill the big one exactly. Twenty-five!
+It's called the Pythagorean theorem. But why does it always work? For that, you need a proof.
+There was one way that people thought was impossible. It's called trigonometry.
+Then a school in New Orleans set it as a bonus question. And two students, Ne'Kiya Jackson and Calcea Johnson, gave it a try.
+They put triangles inside a triangle, smaller and smaller, forever. It's called the waffle cone.
+And it worked! Later, a famous journal printed their proofs. Five new ones, and a way to find five more.
+So when somebody says it can't be done, ask them. Has anybody tried it this way?

@@ -21,6 +21,8 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 3. **Show the user the script and a sheet of stills** before the full render, unless they said to go ahead.
 4. **Record the voice**, then time it: `python3 engine/words.py voice.mp3 script.txt words.json`. The film's cues are phrases the narrator says, so nothing carries a typed time.
 5. **Draw** what's missing with `engine/draw.py`, paper-theatre style, one style line for the whole film. Reuse pictures from other films first: `art="../origins-of-the-bee/art"`.
+   **Two looks.** Paper theatre (`from kit import *`, pictures in `art/`) and clay (`from claykit import *`, pictures in `art/clay/`, all drawn from the one style line in `art/clay/art.json`). Same words in both; a film has one look from start to end. In clay everything on the set moves twelve times a second, like stop-motion. A picture with several people is one sprite each: `pair#0`, `pair#1`. `cut("pair")` shows only the first.
+   **A real person who is named must not be drawn wrong.** Keep them generic and from behind, and look at skin and hair against the real person before rendering.
 6. **Shorts from a big film cost nothing to record or draw.** `engine/cut.py` re-cuts the narration, `art=` reuses the pictures. Cut only in silence, open on the hook, and give each Short one story of its own.
 7. **Write `film.py`** (copy the nearest one; `kit.py` has the short names and puts the last card on for you) and run `engine/make.py FOLDER check`, then `still`, then `film`. Look at a still from every shot.
 8. **Write `card.json`** (title, YouTube description, words for parents, tags) and run `python3 engine/pack.py FOLDER`. If the video belongs to one date (New Year, Diwali), add `"day": "2026-12-31"`: it goes out that day and never slides to another. To change only the words or the day later, `pack.py FOLDER --words` does it without uploading the video again.
@@ -54,6 +56,7 @@ A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of t
 |---|---|
 | `studio/` | the page: Plan, Videos, Results, Set up. No server; sign-ins live in memory only. Tests: `node --test studio/tests/studio.test.mjs` |
 | `instagram/` | the hourly helper that copies Facebook videos to Instagram. Tests: `node --test instagram/mirror.test.mjs` |
+| `engine/clay.py` | the clay look, and its things that must be true: honey cells that count, 9 + 16 tiles that fill 25, the waffle cone, the sea cut open, a sum on a slate |
 | `engine/` | `stage.py` draws, `make.py` renders and mixes, `props.py` holds things that must be true (a cookie-sharer that does the division, a globe with real coastlines, a jar where a coin is a dollar), `captions.py` adds spoken words, `pause.py` gives the narrator a breath, `sync.py` listens to the finished video and refuses one whose pictures drift from the voice (`pack.py` runs it every time), `draw.py` and `music.py` call the picture and music models, `cut.py` makes a Short from a longer film's voice, `pack.py` checks a finished video, hands it to the page, and clears it from git afterwards |
 | `art/` | pictures shared by every film: present-day homes, streets and children |
 | `films/` | one folder per video |
