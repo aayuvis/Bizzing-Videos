@@ -1,5 +1,5 @@
 {
- "note": "How each look is drawn. Which subject uses which look, and when, is in studio/styles.json: the Studio page shows it. Waiting for the owner's approval of the whole plan.",
+ "note": "How each look is drawn. Which subject uses which look, and when, is in studio/styles.json: the Studio page shows it. The owner approved the plan on 28 December 2026: change it only when the owner asks.",
  "styles": [
   {
    "name": "Neon",
