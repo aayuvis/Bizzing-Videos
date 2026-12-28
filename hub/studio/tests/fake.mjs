@@ -43,7 +43,7 @@ export async function fake(page, o = {}) {
     }
     if (p.endsWith("/thumbnails/set")) { log.thumbs.push(u.searchParams.get("videoId")); return json({}); }
     if (p.includes("/upload/youtube")) { if (q.method() === "PUT") return chunk(); if (o.quota) return json({ error: { code: 403, message: "x", errors: [{ reason: "quotaExceeded" }] } }, 403); log.yt.push(q.postDataJSON()); session = "yt"; return json({}, 200, { Location: "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=1" }); }
-    if (p.endsWith("/channels")) return json({ items: o.noChannel ? [] : [{ id: "UC1", snippet: { title: "Bizzing Hub" }, contentDetails: { relatedPlaylists: { uploads: "UU1" } } }] });
+    if (p.endsWith("/channels")) return json({ items: o.noChannel ? [] : [{ id: "UC1", snippet: { title: "Bizzing Hub", customUrl: "@another-handle" }, contentDetails: { relatedPlaylists: { uploads: "UU1" } } }] });
     if (p.endsWith("/playlists")) { if (post) { log.lists.push(q.postDataJSON()); return json({ id: "PL" + log.lists.length }); } return json({ items: o.lists ?? [] }); }
     if (p.endsWith("/channelSections")) { log.shelves.push(q.postDataJSON()); return json({}); }
     if (p.endsWith("/playlistItems")) { if (post) { log.items.push(q.postDataJSON()); return json({}); } return json({ items: (o.have ?? []).map((h) => ({ contentDetails: { videoId: h.id } })) }); }

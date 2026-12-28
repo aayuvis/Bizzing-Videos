@@ -39,7 +39,7 @@ async function signIn(who, change) {
 /* ---------- YouTube ---------- */
 async function loadChannel() {
   const c = (await ytGet("channels", { part: "snippet,contentDetails", mine: "true" })).items?.[0]; if (!c) { token.yt = ""; throw new Error(PLAIN.youtubeSignupRequired); }
-  channel = { id: c.id, name: c.snippet.title, pic: c.snippet.thumbnails?.default?.url ?? "", uploads: c.contentDetails.relatedPlaylists.uploads };
+  channel = { id: c.id, name: c.snippet.title, handle: c.snippet.customUrl ?? "", pic: c.snippet.thumbnails?.default?.url ?? "", uploads: c.contentDetails.relatedPlaylists.uploads };
   lists = Object.fromEntries((await pages("playlists", { part: "snippet", mine: "true" }, 4)).map((p) => [same(p.snippet.title), p.id])); await loadTube();
 }
 /** What is on the channel already, whoever put it there: so nothing goes up twice, from any device. */
