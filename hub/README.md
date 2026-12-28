@@ -7,8 +7,8 @@ Marketing videos for the six Bizzing apps, made in a Claude chat, and sent to Yo
 | 1. Ask for a video | You | Copy a request from the page's **Plan** tab and paste it into the chat |
 | 2. Script, pictures, sound, film | Claude | this folder |
 | 3. Hand it over | Claude | the branch `hub-videos`, where the page finds it |
-| 4. Save it | You | the page: one tap puts each video in your Drive as one file |
-| 5. Send it | You | the page: one tap, then one tap to confirm |
+| 4. Connect | You | the page: Google Drive and YouTube, one tap each |
+| 5. Send it | You | the page: one tap, then one tap to confirm. Each video is saved to Drive as one file, then posted |
 | 6. Tidy up | Claude | deletes the video from git once Drive has it |
 | 7. Go live | YouTube, Facebook, the Instagram helper | on the day, by themselves |
 
@@ -28,6 +28,8 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 10. **Tidy up, at the start of every chat.** For each video that still has `parts` in `list.json` on `hub-videos`, look for it in the owner's Drive. If Drive has it, run `pack.py --clear ID BYTES` with the size Drive shows. It refuses if the size is different.
 
 **Never put pieces, covers or working files in Drive.** The chat's own Drive connection takes only about 7 MB a file, which is why the page does the saving.
+
+**If Google refuses the sign-in**, the page only learns that the window closed. It then lists what Google's window can say and the fix for each (`REFUSALS` in `studio/google.js`). Until Google lets the owner in, every video still has **Post it on YouTube yourself**: the file, the words and YouTube's upload page, with nothing to set up.
 
 **Which Drive:** the owner's own Gmail, never a work account. The page asks once, shows the address, and refuses any other account. Don't write the address in this repository: it is public.
 

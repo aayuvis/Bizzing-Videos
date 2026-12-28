@@ -5,7 +5,7 @@ let P = null, videos = [], busy = "", sure = false, view = "all", tab = "plan", 
 const subject = (k) => P.subjects[k] ?? P.subjects.film;
 
 /* ---------- where each video is ---------- */
-const sent = (v, k) => keep.json("sent")[v.id]?.[k], remember = (v, k, id) => { const s = keep.json("sent"); (s[v.id] ??= {})[k] = id; keep.put("sent", s); };
+const sent = (v, k) => keep.json("sent")[v.id]?.[k], BY_HAND = "by-hand", remember = (v, k, id) => { const s = keep.json("sent"); (s[v.id] ??= {})[k] = id; keep.put("sent", s); };
 const firstLine = (t) => same((t ?? "").split("\n")[0]);
 function on(v, k) {
   if (k === "yt") { const o = tube.find((x) => x.id === sent(v, "yt") || x.snippet.tags?.includes(MARK + v.id)) ?? tube.find((x) => same(x.snippet.title) === same(v.title)); if (!o) return channel ? null : sent(v, "yt") ? { state: "sent" } : null; const at = Date.parse(o.status.publishAt ?? "") || 0; return { state: at > Date.now() ? "planned" : o.status.privacyStatus === "public" || at ? "live" : "private", at, url: "https://studio.youtube.com/video/" + encodeURIComponent(o.id) + "/edit", o }; }
@@ -55,7 +55,7 @@ const save = (v) => { const a = el("a", { href: URL.createObjectURL(v.blob), dow
 const chip = (k) => { const c = el("span", { className: "chip", textContent: subject(k).name }); c.style.setProperty("--c", subject(k).colour); return c; };
 const STATE = { live: "posted", planned: "scheduled", private: "private", sent: "sent" };
 function places(v, date) {
-  return el("ul", { className: "places" }, el("li", { className: inDrive(v) ? "ok" : "" }, "Drive" + (v.doing ? "" : inDrive(v) ? ": saved" : token.drive ? ": not saved yet" : ": not connected")), ...PLACES.filter(([k]) => wants(v, k) || on(v, k)).map(([k, n]) => {
+  return el("ul", { className: "places" }, el("li", { className: inDrive(v) ? "ok" : "" }, "Drive" + (v.doing ? "" : inDrive(v) ? ": saved" : token.drive ? ": saves when you send" : ": not connected")), ...PLACES.filter(([k]) => wants(v, k) || on(v, k)).map(([k, n]) => {
     const o = on(v, k), out = v.doing ? "" : o ? STATE[o.state] : k === "ig" ? "follows Facebook" : !(k === "yt" ? channel : fb) ? "not connected" : v.pick === "no" ? "not picked" : late(v) ? "needs a new day" : date === null ? "goes out now" : "ready";
     return el("li", { className: o ? "ok" : "" }, n + (out ? ": " + out : ""));
   }));
@@ -69,10 +69,10 @@ function nextStep(d) {
   const w = [...d.plan.keys()], now = w.filter((v) => d.plan.get(v) === null), later = w.filter((v) => d.plan.get(v)), dates = later.map((v) => +d.plan.get(v)).sort((a, b) => a - b), u = unsaved();
   if (busy) return ["Working on it", "Keep this page open until it says Done. " + busy, null];
   const toDrive = !token.drive ? ["Connect Google Drive", () => quick("drive")] : u.length ? [`Save ${count(u.length)} to Drive`, saveAll] : null;
-  if (!channel && !fb) return ["Connect YouTube to post", `${count(w.length)} ready. Post one now, or schedule them all.`, ["Connect YouTube", () => quick("yt")], toDrive];
+  if (!channel && !fb) return ["Connect YouTube to post", `${count(w.length)} ready. Connect once and this page posts them all. To post one without connecting, open Videos.`, ["Connect YouTube", () => quick("yt")], toDrive];
   if (w.length) {
     const [to, where] = goesTo(w);
-    return [[now.length && `Post ${count(now.length)} now`, later.length && `${now.length ? "schedule" : "Schedule"} ${count(later.length)}`].filter(Boolean).join(", "), [`Goes to ${where}.`, now.length && `${count(now.length)} will be public straight away.`, later.length && (later.length === 1 ? `Goes out ${when(dates[0])}.` : `One a day, ${when(dates[0])} to ${when(dates.at(-1))}.`)].filter(Boolean).join(" "), [sure === true ? `Yes, send to ${to}` : "Send", () => send()], toDrive];
+    return [[now.length && `Post ${count(now.length)} now`, later.length && `${now.length ? "schedule" : "Schedule"} ${count(later.length)}`].filter(Boolean).join(", "), [`Goes to ${token.drive ? "your Drive, then " : ""}${where}.`, now.length && `${count(now.length)} will be public straight away.`, later.length && (later.length === 1 ? `Goes out ${when(dates[0])}.` : `One a day, ${when(dates[0])} to ${when(dates.at(-1))}.`)].concat(token.drive ? "" : "Connect Drive first to keep a copy there too.").filter(Boolean).join(" "), [sure === true ? `Yes, send to ${to}` : "Send", () => send()], toDrive];
   }
   if (toDrive) return token.drive ? [`Save ${count(u.length)} to your Drive`, `One file each, in “${FOLDER}”, in the Drive of ${keep.get("drive-home")}.`, ["Save", saveAll]] : ["Connect Google Drive", "Each finished video is saved there as one file.", ["Connect", () => quick("drive")]];
   const gap = gaps(d)[0]; if (gap) return [`Next to make: ${subject(gap.k).name}`, `${gap.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })} has no video yet.`, ["Copy the request for Claude", () => copy(request(gap.k, ...gap.idea), "Copied. Paste it into the Bizzing Videos chat.")]];
@@ -116,7 +116,7 @@ function card(v, d) {
   const body = el("div", {}, chip(v.subject), el("h3", { textContent: v.title }), el("p", { className: "st", textContent: line }), places(v, date)); if (v.pct != null) body.append(el("progress", { max: 100, value: v.pct, aria: { label: v.doing || "Progress" } }));
   if (!busy && can(v)) {
     if (!locked) body.append(el("div", { className: "seg", role: "group", aria: { label: "When to post " + v.title } }, ...[["now", "Post now"], ["plan", "Schedule"], ["no", "Not yet"]].map(([k, t]) => el("button", { textContent: t, data: { f: v.id + k }, aria: { pressed: v.pick === k }, onclick: () => { v.pick = k; sure = false; saveEdits(v); if (k === "now" && (channel || fb)) return ask(v); paint(); } }))), v.pick !== "no" && date !== undefined ? one(v, date) : "");
-    const more = [!v.src && el("button", { textContent: "Watch", data: { f: v.id + "w" }, onclick: () => play(v) }), wants(v, "ig") && on(v, "ig")?.state !== "live" && el("button", { textContent: "Share to Instagram", data: { f: v.id + "ig" }, onclick: () => share(v) }), v.src && el("button", { textContent: "Save to this device", data: { f: v.id + "s" }, onclick: () => save(v) }), inDrive(v) && link("https://drive.google.com/file/d/" + encodeURIComponent(inDrive(v).id) + "/view", "Open in Drive"), ...PLACES.map(([k, n]) => { const o = on(v, k); return o?.url && link(o.url, "Open in " + (k === "yt" ? "YouTube Studio" : n)); })].filter(Boolean);
+    const more = [!v.src && el("button", { textContent: "Watch", data: { f: v.id + "w" }, onclick: () => play(v) }), wants(v, "ig") && on(v, "ig")?.state !== "live" && el("button", { textContent: "Share to Instagram", data: { f: v.id + "ig" }, onclick: () => share(v) }), v.src && el("button", { textContent: "Save to this device", data: { f: v.id + "s" }, onclick: () => save(v) }), wants(v, "yt") && !on(v, "yt") && el("button", { textContent: "Post it on YouTube yourself", data: { f: v.id + "hand" }, onclick: () => byHand(v) }), inDrive(v) && link("https://drive.google.com/file/d/" + encodeURIComponent(inDrive(v).id) + "/view", "Open in Drive"), ...PLACES.map(([k, n]) => { const o = on(v, k); return o?.url && link(o.url, "Open in " + (k === "yt" ? "YouTube Studio" : n)); })].filter(Boolean);
     body.append(el("div", { className: "row" }, ...more), details(v, s, locked));
   }
   box.append(v.src ? el("video", { src: v.src, controls: true, playsInline: true, className: v.kind === "film" ? "wide" : "tall" }) : cover(v), body); return box;
@@ -131,11 +131,14 @@ function details(v, s, locked) {
 }
 async function saveAll() {
   if (busy) return; const w = unsaved(); let done = 0, trouble = ""; busy = `0 of ${w.length} saved.`;
-  for (const v of w) { v.doing = "Saving to your Drive"; v.pct = 0; paint(); try { await saveToDrive(v, (p) => bar(v, p)); busy = `${++done} of ${w.length} saved.`; } catch (e) { trouble = e.message; } v.doing = ""; v.pct = null; if (trouble) break; }
+  for (const v of w) { v.doing = "Saving to your Drive"; v.pct = 0; paint(); try { await saveToDrive(v, (p) => bar(v, p)); busy = `${++done} of ${w.length} saved.`; letGo(v); } catch (e) { trouble = e.message; } v.doing = ""; v.pct = null; if (trouble) break; }
   busy = ""; paint(); say(trouble ? `${count(done)} saved, then it stopped. ${trouble}` : `Done. ${count(done)} saved in “${FOLDER}”.`, !!trouble);
 }
 
 /* ---------- send ---------- */
+/** Nine videos are half a gigabyte: too much for a phone to hold at once. A video that can be fetched again isn’t kept. */
+const letGo = (v) => { if (!v.own && !v.src && (inDrive(v) || v.parts?.length)) v.blob = null; };
+/** For each video: fetch it once, save it to Drive if Drive is connected, then post it. */
 async function send(only) {
   if (busy) return; const d = diary(), w = [...d.plan.entries()].filter(([v]) => !only || v === only).sort((a, b) => (a[1] ?? 0) - (b[1] ?? 0)); if (!w.length) return;
   if (!only && sure !== true) { sure = true; paint(); setTimeout(() => { if (!busy && sure === true) { sure = false; paint(); } }, 9000); return say("Tap once more to confirm."); }
@@ -143,14 +146,34 @@ async function send(only) {
   for (const [v, date] of w) {
     try {
       v.pct = 0; v.doing = "Getting the video"; paint(); const b = await film(v, (p) => bar(v, p)); if (!v.coverBlob && v.cover) v.coverBlob = await gitFile(v.cover).catch(() => null);
+      if (token.drive && !inDrive(v)) { v.pct = 0; v.doing = "Saving to your Drive"; paint(); try { await saveToDrive(v, (p) => bar(v, p)); } catch (e) { notes.push(`“${v.title}” isn’t in Drive yet: ${e.message}`); } }
       for (const k of missing(v)) { v.pct = 0; v.doing = "Sending to " + (k === "yt" ? "YouTube" : "Facebook"); paint(); const r = await (k === "yt" ? toYouTube : toFacebook)(v, subject(v.subject), b, date, (p) => bar(v, p)); remember(v, k, r.id); notes.push(...r.notes.map((n) => `“${v.title}”: ${n}.`)); }
-      done++; busy = `${done} of ${w.length} done.`;
+      done++; busy = `${done} of ${w.length} done.`; letGo(v);
     } catch (e) { trouble = e.message; }
     v.pct = null; v.doing = ""; if (trouble) break;
   }
-  busy = ""; paint(); say(trouble ? (w.length > 1 ? `${count(done)} sent, then it stopped. ` : "It wasn’t sent. ") + trouble : ["Done. " + count(done) + " sent.", ...notes].join(" "), !!trouble || !!notes.length);
+  busy = ""; paint(); say(trouble ? (w.length > 1 ? `${count(done)} sent, then it stopped. ` : "It wasn’t sent. ") + trouble : ["Done. " + count(done) + (token.drive && w.every(([v]) => inDrive(v)) ? " saved in Drive and sent." : " sent."), ...notes].join(" "), !!trouble || !!notes.length);
 }
 window.addEventListener("beforeunload", (e) => { if (busy) e.preventDefault(); });
+
+/* ---------- two windows: sign-in refused, and posting without connecting ---------- */
+function sheet(title, ...kids) { document.querySelector("dialog")?.remove(); const d = el("dialog", { onclose: () => d.remove() }, el("h2", { textContent: title }), ...kids, el("div", { className: "row" }, el("button", { textContent: "Close", onclick: () => d.close() }))); document.body.append(d); d.showModal(); return d; }
+function whyNot(k, e) {
+  hush(); const d = sheet("Google didn’t let this page in", el("p", { textContent: e.message + " What did Google’s window say? Tap the line that matches to see the fix." }),
+    ...REFUSALS.map(([t, fix, to, addr]) => el("details", {}, el("summary", { textContent: t }), el("p", { textContent: fix }), addr ? address(location.origin) : "", to ? link(...to) : "")),
+    el("p", { className: "hint", textContent: "Something else? Copy what the window said and paste it into the Bizzing Videos chat." }),
+    el("div", { className: "row" }, el("button", { className: "go", textContent: "Try again", onclick: () => { d.close(); go(k, true); } }), k === "yt" && videos.some(can) ? el("button", { textContent: "Post without connecting", onclick: () => { d.close(); view = "all"; show("videos"); } }) : ""));
+}
+/** Needs no Google set-up: the file, the words and YouTube’s own upload page. */
+function byHand(v) {
+  const date = diary().plan.get(v), got = el("button", { className: "go", textContent: "Save the video", onclick: async () => { got.disabled = true; got.textContent = "Getting the video"; try { await film(v, (p) => { got.textContent = `Getting the video, ${Math.round(p)}%`; }); save(v); got.textContent = "Saved. Save again"; } catch (e) { got.textContent = "Save the video"; oops(e); } got.disabled = false; } });
+  const d = sheet(`Post “${v.title}” yourself`, el("ol", {},
+    el("li", {}, el("p", { textContent: "Save the video to this device." }), got),
+    el("li", {}, el("p", { textContent: "Open YouTube, check it’s the Bizzing Hive channel, and choose the file you saved." }), link("https://www.youtube.com/upload", "Open YouTube")),
+    el("li", {}, el("p", { textContent: "Paste the words. For the audience, pick " + (v.kids ? "“Yes, it’s made for kids”." : "“No, it’s not made for kids”.") }), el("div", { className: "row" }, el("button", { textContent: "Copy the title", onclick: () => copy(tidy(v.title), "Title copied.") }), el("button", { textContent: "Copy the description", onclick: () => copy(tidy(v.desc), "Description copied.") }))),
+    el("li", {}, el("p", { textContent: date ? `Under Visibility pick Schedule, ${when(date)}. Or pick Public to post it now.` : "Under Visibility pick Public." }))),
+    el("div", { className: "row" }, el("button", { textContent: "I’ve posted it", onclick: () => { remember(v, "yt", BY_HAND); d.close(); paint(); say("Marked as posted."); } })));
+}
 
 /* ---------- set up ---------- */
 const step = (title, how, ...links) => el("li", {}, el("h3", { textContent: title }), el("p", { textContent: how }), el("div", { className: "row" }, ...links));
@@ -165,7 +188,7 @@ async function go(k, change) {
   try {
     if (k === "fb") { const t = await metaSignIn(), l = await loadPages(t); if (l.length > 1) { choose = l; paint(); return $("acc-fb").scrollIntoView({ block: "start" }); } fb = l[0]; await loadMeta(); } else if (k === "yt") { await signIn(k, change); await loadChannel(); } else if (!(await pickDrive(change))) return;
     paint(); say(k === "fb" ? `Connected to ${fb.name}.` : k === "yt" ? `Connected to ${channel.name}${channel.handle ? ", " + channel.handle : ""}.` : `Connected to the Drive of ${keep.get("drive-home")}.`);
-  } catch (e) { oops(e); paint(); }
+  } catch (e) { paint(); if (e.refused) whyNot(k, e); else oops(e); }
 }
 /** The first time, and whenever the account changes, it asks before anything is saved. After that, no other account gets in. */
 async function pickDrive(change) {

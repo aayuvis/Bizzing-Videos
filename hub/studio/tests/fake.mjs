@@ -18,7 +18,7 @@ export async function fake(page, o = {}) {
   git["list.json"] = Buffer.from(JSON.stringify(list)); if (o.lose) delete git[o.lose];
   await page.context().route("https://raw.githubusercontent.com/**", (r) => { const n = new URL(r.request().url()).pathname.split("/hub-videos/")[1]; return git[n] ? r.fulfill({ body: git[n], contentType: n.endsWith(".jpg") ? "image/jpeg" : "application/octet-stream", headers: cors }) : r.fulfill({ status: 404, body: "", headers: cors }); });
   page.on("request", (r) => { if (!/^(http:\/\/localhost|blob:|data:)/.test(r.url()) && !/^https:\/\/(accounts\.google\.com|[a-z]+\.googleapis\.com|graph(-video)?\.facebook\.com|www\.facebook\.com|raw\.githubusercontent\.com)\//.test(r.url())) log.strangers.push(r.url()); });
-  await page.context().route("https://accounts.google.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:()=>setTimeout(()=>c.callback({access_token:/drive/.test(c.scope)?"D":"Y",scope:${o.scope ? JSON.stringify(o.scope) : "c.scope"}}),5)})}}}` }));
+  await page.context().route("https://accounts.google.com/**", (r) => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{oauth2:{initTokenClient:(c)=>({requestAccessToken:()=>setTimeout(()=>${o.refuse ? "1?c.error_callback({type:'popup_closed'}):" : ""}c.callback({access_token:/drive/.test(c.scope)?"D":"Y",scope:${o.scope ? JSON.stringify(o.scope) : "c.scope"}}),5)})}}}` }));
   await page.context().route("https://*.googleapis.com/**", async (r) => {
     const q = r.request(), u = new URL(q.url()), p = u.pathname, json = (b, status = 200, headers = {}) => r.fulfill({ status, json: b, headers: { ...cors, ...headers } }), post = q.method() === "POST";
     if (q.method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
@@ -39,6 +39,7 @@ export async function fake(page, o = {}) {
       if (slip > 0 && +a > 0) { slip--; return r.abort("connectionreset"); }
       if (+a === 0) list.push(b); else { if (list.at(-1).length !== +a) return json({ error: { message: "wrong place" } }, 400); list[list.length - 1] = Buffer.concat([list.at(-1), b]); }
       if (+z + 1 < +all) return r.fulfill({ status: 308, headers: { ...cors, Range: "bytes=0-" + z } });
+      if (session === "drive" && !o.badCopy) disk["new" + log.saved.length] = { id: "new" + log.saved.length, size: String(list.at(-1).length), sha256Checksum: sha(list.at(-1)), appProperties: log.saved.at(-1).appProperties, b: list.at(-1) };
       return json(session === "drive" ? { id: "new" + log.saved.length, size: String(list.at(-1).length), sha256Checksum: o.badCopy ? "0" : sha(list.at(-1)) } : { id: "yt" + log.yt.length, status: log.yt.at(-1).status });
     }
     if (p.endsWith("/thumbnails/set")) { log.thumbs.push(u.searchParams.get("videoId")); return json({}); }
