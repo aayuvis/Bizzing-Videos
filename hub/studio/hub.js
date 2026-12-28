@@ -21,6 +21,8 @@ const waiting = () => videos.filter((v) => can(v) && v.pick !== "no" && (missing
 /* ---------- the week: every weekday has its subject ---------- */
 const clock = () => (keep.get("time") || "16:00").split(":").map(Number), startDay = () => { const [y, m, d] = ($("from").value || ymd(new Date())).split("-").map(Number), a = new Date(y, m - 1, d), now = new Date(); now.setHours(0, 0, 0, 0); return a < now ? now : a; };
 const at = (day) => { const [h, n] = clock(), d = new Date(day); d.setHours(h, n, 0, 0); return d; };
+/** A video with its own day (New Year, say) whose day has gone. It never slides to another day by itself: a person picks. */
+const late = (v) => v.pick === "plan" && !!v.day && !setDay(v) && at(v.day + "T00:00") <= Date.now() + 20 * 60e3;
 /** Gives every waiting video a day: its own if it has one, else the next free day that belongs to its subject. */
 function diary() {
   const days = new Map(), day0 = startDay(), put = (d, v, state) => { const k = ymd(d); days.set(k, [...(days.get(k) ?? []), { v, state }]); };
@@ -28,7 +30,7 @@ function diary() {
   for (const o of tube) { const t = Date.parse(o.status.publishAt ?? ""); if (t > Date.now() && !videos.some((v) => on(v, "yt")?.o === o)) put(new Date(t), { title: o.snippet.title, subject: null, other: true }, "planned"); }
   const plan = new Map(), soon = Date.now() + 20 * 60e3;
   for (const v of waiting()) { if (v.pick === "now") { plan.set(v, null); continue; } const d = setDay(v); if (d) { plan.set(v, d); continue; } if (v.day && at(v.day + "T00:00") > soon) { plan.set(v, at(v.day + "T00:00")); put(at(v.day + "T00:00"), v, "next"); } }
-  for (const v of waiting()) { if (plan.has(v)) continue; for (let i = 0; i < 400; i++) { const d = at(new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i)); if (d < soon || days.has(ymd(d)) || P.week[d.getDay()] !== v.subject && !(v.kind === "film" && d.getDay() === 0)) continue; plan.set(v, d); put(d, v, "next"); break; } }
+  for (const v of waiting()) { if (plan.has(v) || late(v)) continue; for (let i = 0; i < 400; i++) { const d = at(new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i)); if (d < soon || days.has(ymd(d)) || P.week[d.getDay()] !== v.subject && !(v.kind === "film" && d.getDay() === 0)) continue; plan.set(v, d); put(d, v, "next"); break; } }
   return { days, plan };
 }
 const request = (k, title, note) => `Make a Bizzing Hub video. Subject: ${subject(k).name}. Idea: ${title}.${note ? " " + note : ""} Follow hub/README.md: check every fact, show me the script and stills, then render it and send it to the Studio page.`;
@@ -54,7 +56,7 @@ const chip = (k) => { const c = el("span", { className: "chip", textContent: sub
 const STATE = { live: "posted", planned: "scheduled", private: "private", sent: "sent" };
 function places(v, date) {
   return el("ul", { className: "places" }, el("li", { className: inDrive(v) ? "ok" : "" }, "Drive" + (v.doing ? "" : inDrive(v) ? ": saved" : token.drive ? ": not saved yet" : ": not connected")), ...PLACES.filter(([k]) => wants(v, k) || on(v, k)).map(([k, n]) => {
-    const o = on(v, k), out = v.doing ? "" : o ? STATE[o.state] : k === "ig" ? "follows Facebook" : !(k === "yt" ? channel : fb) ? "not connected" : v.pick === "no" ? "not picked" : date === null ? "goes out now" : "ready";
+    const o = on(v, k), out = v.doing ? "" : o ? STATE[o.state] : k === "ig" ? "follows Facebook" : !(k === "yt" ? channel : fb) ? "not connected" : v.pick === "no" ? "not picked" : late(v) ? "needs a new day" : date === null ? "goes out now" : "ready";
     return el("li", { className: o ? "ok" : "" }, n + (out ? ": " + out : ""));
   }));
 }
@@ -98,7 +100,7 @@ function paintVideos(d) {
   $("list").replaceChildren(...(all.length ? all.map((v) => card(v, d)) : [el("p", { className: "none", textContent: "Nothing here yet. Copy a request from Plan and paste it into the Bizzing Videos chat." })]));
 }
 function card(v, d) {
-  const s = subject(v.subject), date = d.plan.get(v), locked = started(v), box = el("article", { className: "vid", data: { id: v.id } }), line = v.doing || (!can(v) ? (token.drive ? "Not in this Drive, and no longer in git" : "Saved in your Drive. Connect it to use this video.") : setDay(v) ? "Goes out " + when(setDay(v)) : locked ? "Posted" : v.pick === "no" ? "Not picked" : date === null ? "Goes out as soon as you send" : date ? "Goes out " + when(date) : "Pick where it should go");
+  const s = subject(v.subject), date = d.plan.get(v), locked = started(v), box = el("article", { className: "vid", data: { id: v.id } }), line = v.doing || (!can(v) ? (token.drive ? "Not in this Drive, and no longer in git" : "Saved in your Drive. Connect it to use this video.") : setDay(v) ? "Goes out " + when(setDay(v)) : locked ? "Posted" : v.pick === "no" ? "Not picked" : date === null ? "Goes out as soon as you send" : date ? "Goes out " + when(date) : late(v) ? `Its day, ${new Date(v.day + "T00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}, has passed. Pick a new day below, or post it now.` : "Pick where it should go");
   const body = el("div", {}, chip(v.subject), el("h3", { textContent: v.title }), el("p", { className: "st", textContent: line }), places(v, date)); if (v.pct != null) body.append(el("progress", { max: 100, value: v.pct, aria: { label: v.doing || "Progress" } }));
   if (!busy && can(v)) {
     if (!locked) body.append(el("div", { className: "seg", role: "group", aria: { label: "When to post " + v.title } }, ...[["now", "Post now"], ["plan", "Schedule"], ["no", "Not yet"]].map(([k, t]) => el("button", { textContent: t, data: { f: v.id + k }, aria: { pressed: v.pick === k }, onclick: () => { v.pick = k; sure = false; saveEdits(v); paint(); } }))));
@@ -110,7 +112,7 @@ function card(v, d) {
 const field = (label, input) => el("label", {}, label, input);
 function details(v, s, locked) {
   const set = (k, x, again) => { v[k] = x; saveEdits(v); if (again) { sure = false; paint(); } }, box = el("details", { open: !!v.open, ontoggle: (e) => { v.open = e.target.open; } }, el("summary", { textContent: locked ? "See the words" : "See or change the words, day and places" }));
-  if (!locked) box.append(el("fieldset", {}, el("legend", { textContent: "Post it on" }), ...PLACES.map(([k, n]) => el("label", { className: "ck" }, el("input", { type: "checkbox", checked: wants(v, k), data: { f: v.id + "to" + k }, onchange: (e) => set("to", e.target.checked ? [...v.to, k] : v.to.filter((x) => x !== k), true) }), n))), v.pick === "plan" ? field("Its day (leave empty for the next free one)", el("input", { type: "date", value: v.day ?? "", min: ymd(new Date()), onchange: (e) => set("day", e.target.value, true) })) : "");
+  if (!locked) box.append(el("fieldset", {}, el("legend", { textContent: "Post it on" }), ...PLACES.map(([k, n]) => el("label", { className: "ck" }, el("input", { type: "checkbox", checked: wants(v, k), data: { f: v.id + "to" + k }, onchange: (e) => set("to", e.target.checked ? [...v.to, k] : v.to.filter((x) => x !== k), true) }), n))), v.pick === "plan" ? field(`Its day (leave empty for the next free ${v.kind === "film" ? "Sunday" : new Date(2024, 0, 7 + P.week.indexOf(v.subject)).toLocaleDateString("en-US", { weekday: "long" })})`, el("input", { type: "date", value: v.day ?? "", min: ymd(new Date()), onchange: (e) => set("day", e.target.value, true) })) : "");
   box.append(field("Title", el("input", { value: v.title, maxLength: 100, readOnly: locked, onchange: (e) => set("title", e.target.value.trim() || v.title, true) })), field("YouTube description", el("textarea", { value: v.desc, rows: 7, readOnly: locked, onchange: (e) => set("desc", e.target.value) })), field("Facebook and Instagram words, for parents", el("textarea", { value: v.caption, rows: 4, readOnly: locked, onchange: (e) => set("caption", e.target.value) })),
     locked ? "" : el("label", { className: "ck" }, el("input", { type: "checkbox", checked: v.kids, onchange: (e) => set("kids", e.target.checked) }), "Made for kids (YouTube turns off comments and personal ads)"), el("p", { className: "hint", textContent: `Playlist: ${s.list}. Ends with: Like the video? Visit bizzinghive.com.${v.kind === "film" ? "" : " Instagram shows its own small AI label, because Meta requires it for AI voices."}` }));
   return box;

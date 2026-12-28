@@ -3,12 +3,13 @@
 
     pack.py FOLDER          checks it, then puts it in git on the branch hub-videos, where the page finds it
     pack.py FOLDER --dry    checks it only
+    pack.py FOLDER --words  the video is already on the page: sends only its card again (title, words, tags, day)
     pack.py --clear ID BYTES    deletes a video from git, once Drive has it. BYTES is the size Drive shows; it must match.
 
 Git is only the way in. The page saves the video to Drive as one file; then --clear removes it here. The branch always has a
 single commit with no history, so nothing piles up. Titles, words and covers stay in it: the page needs them.
 """
-import hashlib, json, os, re, subprocess as sp, sys, time
+import datetime, hashlib, json, os, re, subprocess as sp, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); PIECE = 45 * 1000 * 1000     # GitHub warns above 50 MB a file
 BRANCH = "hub-videos"
 
@@ -31,7 +32,27 @@ if sys.argv[1] == "--clear":
         for n in c["parts"]: files[n] = None
         c["parts"] = []; return cards
     outbox(drop); sys.exit(print(f"{vid} is out of git. Its title, words and cover stay."))
-folder = os.path.abspath(sys.argv[1]); card = json.load(open(os.path.join(folder, "card.json"))); name = os.path.basename(folder)
+folder = os.path.abspath(sys.argv[1]); card = json.load(open(os.path.join(folder, "card.json"))); name = os.path.basename(folder); KEYS = ("subject", "kind", "title", "desc", "caption", "tags", "idea", "day")
+def wrong(card):
+    """What is wrong with the words. "day" is only for a video that belongs to one date, such as New Year; the rest go out on their subject's next free day."""
+    bad = []; plan = json.load(open(os.path.join(HERE, "..", "studio", "plan.json")))
+    if not 0 < len(card["title"]) <= 100: bad.append("a title is 1 to 100 letters")
+    if len(card["desc"].encode()) > 5000: bad.append("a description is up to 5,000 bytes")
+    if "<" in card["title"] + card["desc"] or ">" in card["title"] + card["desc"]: bad.append("YouTube refuses < and >")
+    if card["subject"] not in plan["subjects"]: bad.append("the subject must be one of " + ", ".join(plan["subjects"]))
+    if "https://bizzinghive.com" not in card["desc"]: bad.append("the description must end with: Like the video? Visit https://bizzinghive.com")
+    if "day" in card:
+        try: ok = datetime.date.fromisoformat(card["day"]).isoformat() == card["day"]
+        except (TypeError, ValueError): ok = False
+        if not ok: bad.append("the day must be a real date, written like 2026-12-31")
+    return bad
+if "--words" in sys.argv:
+    if wrong(card): sys.exit("Not sent:\n- " + "\n- ".join(wrong(card)))
+    def reword(cards, files):
+        c = next((c for c in cards if c["id"] == name), None) or sys.exit(f"{name} is not on the page yet. Run pack.py {sys.argv[1]} first.")
+        for k in KEYS: c.pop(k, None)
+        return [{"id": name, **{k: card[k] for k in KEYS if card.get(k)}, **{k: v for k, v in c.items() if k != "id"}, "kids": card.get("kids", True)} if x is c else x for x in cards]
+    outbox(reword); sys.exit(print(f"{card['title']}: the words on the page are up to date."))
 src = os.path.join(folder, "build", name + ".mp4"); bad = []
 if os.path.getsize(src) > 230e6:      # a long film: a lighter copy that YouTube will shrink again anyway
     lite = os.path.join(folder, "build", name + ".upload.mp4")
@@ -46,12 +67,7 @@ short = card["kind"] == "short"
 if short and not v["height"] > v["width"]: bad.append("a Short must be upright")
 if short and not 3 <= sec <= 90: bad.append(f"a Short is 3 to 90 seconds; this is {sec:.0f}")
 if short and size > 300e6: bad.append("Instagram takes up to 300 MB")
-if not 0 < len(card["title"]) <= 100: bad.append("a title is 1 to 100 letters")
-if len(card["desc"].encode()) > 5000: bad.append("a description is up to 5,000 bytes")
-if "<" in card["title"] + card["desc"] or ">" in card["title"] + card["desc"]: bad.append("YouTube refuses < and >")
-plan = json.load(open(os.path.join(HERE, "..", "studio", "plan.json")))
-if card["subject"] not in plan["subjects"]: bad.append("the subject must be one of " + ", ".join(plan["subjects"]))
-if "https://bizzinghive.com" not in card["desc"]: bad.append("the description must end with: Like the video? Visit https://bizzinghive.com")
+bad += wrong(card)
 if bad: sys.exit("Not packed:\n- " + "\n- ".join(bad))
 import cv2, make, sync
 bad = sync.check(folder, src)      # the last thing before it can be posted: do the pictures follow the voice?
@@ -66,6 +82,6 @@ def add(cards, files):
         if re.fullmatch(re.escape(name) + r"-[0-9a-f]{8}\.(jpg|\d+)", n): files[n] = None
     files[pic] = git("hash-object", "-w", "--stdin", data=jpg)
     for k, n in enumerate(names): files[n] = git("hash-object", "-w", "--stdin", data=data[k * PIECE:(k + 1) * PIECE])
-    new = {"id": name, **{k: card[k] for k in ("subject", "kind", "title", "desc", "caption", "tags", "idea") if card.get(k)}, "kids": card.get("kids", True), "ai": card.get("ai", True), "sec": round(sec), "size": size, "sha256": sha, "made": time.strftime("%Y-%m-%d"), "cover": pic, "parts": names}
+    new = {"id": name, **{k: card[k] for k in KEYS if card.get(k)}, "kids": card.get("kids", True), "ai": card.get("ai", True), "sec": round(sec), "size": size, "sha256": sha, "made": time.strftime("%Y-%m-%d"), "cover": pic, "parts": names}
     return [new] + [c for c in cards if c["id"] != name]
 outbox(add); print("It is on the Studio page now. After the page has saved it to Drive, run: pack.py --clear", name, size)

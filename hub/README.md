@@ -23,7 +23,7 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 5. **Draw** what's missing with `engine/draw.py`, paper-theatre style, one style line for the whole film. Reuse pictures from other films first: `art="../origins-of-the-bee/art"`.
 6. **Shorts from a big film cost nothing to record or draw.** `engine/cut.py` re-cuts the narration, `art=` reuses the pictures. Cut only in silence, open on the hook, and give each Short one story of its own.
 7. **Write `film.py`** (copy the nearest one; `kit.py` has the short names and puts the last card on for you) and run `engine/make.py FOLDER check`, then `still`, then `film`. Look at a still from every shot.
-8. **Write `card.json`** (title, YouTube description, words for parents, tags) and run `python3 engine/pack.py FOLDER`.
+8. **Write `card.json`** (title, YouTube description, words for parents, tags) and run `python3 engine/pack.py FOLDER`. If the video belongs to one date (New Year, Diwali), add `"day": "2026-12-31"`: it goes out that day and never slides to another. To change only the words or the day later, `pack.py FOLDER --words` does it without uploading the video again.
 9. That puts the video on the Studio page. Tell the user it's ready to save and send.
 10. **Tidy up, at the start of every chat.** For each video that still has `parts` in `list.json` on `hub-videos`, look for it in the owner's Drive. If Drive has it, run `pack.py --clear ID BYTES` with the size Drive shows. It refuses if the size is different.
 
