@@ -46,6 +46,11 @@ test("a refused sign-in lists what Google can say, with the fix for each, and le
   await d.getByRole("button", { name: "I’ve posted it" }).click(); assert.match(await p.locator("[data-id=gladiolus] .places").textContent(), /YouTube: sent/); assert.equal(await p.locator("[data-id=gladiolus]").getByRole("button", { name: "Post it on YouTube yourself" }).count(), 0); assert.equal(r.log.yt.length, 0); clean(r); await r.c.close();
   assert.deepEqual(await (async () => { const q = await open(); const x = await q.page.evaluate(() => ["Mozilla/5.0 (iPhone) AppleWebKit/605 Mobile/15E148", "Mozilla/5.0 (Linux; Android 15; wv) Chrome/140", "Mozilla/5.0 (iPhone) AppleWebKit/605 Version/19 Mobile Safari/604.1", "Mozilla/5.0 (Macintosh) Chrome/140 Safari/537"].map(insideAnApp)); await q.c.close(); return x; })(), [true, true, false, false]);
 });
+test("a busy GitHub is tried again, then the second address; it never says a file is gone when it isn’t", async () => {
+  let r = await open({ busy: 2 }), p = r.page; await connect(p, ["YouTube"]); const send1 = async () => { await tab(p, "Videos"); const g = p.locator("[data-id=origins]"); await g.getByRole("button", { name: "Post now" }).click(); await g.getByRole("button", { name: /^Yes, post/ }).click(); return g; };
+  await send1(); await said(p, /^Done. 1 video sent/, 25000); assert.equal(r.log.ytBytes[0].length, 256 * 1024 * 80 + 777); assert.deepEqual(r.log.second, ["origins-1.2"]); clean(r); await r.c.close();
+  r = await open({ busy: 99, noSecond: true }); p = r.page; await connect(p, ["YouTube"]); const g = await send1(); await said(p, /^It wasn’t sent\. GitHub is busy just now \(it answered 4\d\d\)/, 28000); await p.waitForTimeout(400); assert.equal(await g.locator("progress").count(), 0, "no bar is left behind"); assert.equal(r.log.yt.length, 0); await r.c.close();
+});
 test("a problem stays on the screen until you tap it", async () => {
   const r = await open({ quota: true }), { page: p } = r; await connect(p, ["YouTube"]); await tab(p, "Plan"); await sendAll(p); await said(p, /daily limit for this tool/); await p.waitForTimeout(8600); assert.match(await p.locator("#say").textContent(), /daily limit/); await p.locator("#say").click(); assert.equal(await p.locator("#say").textContent(), ""); await r.c.close();
 });
