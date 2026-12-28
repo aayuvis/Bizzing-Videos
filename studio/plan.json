@@ -87,6 +87,14 @@
   ],
   "english": [
    [
+    "The secret rule you already know",
+    "You say “big red ball”, never “red big ball”. Nobody ever taught you why."
+   ],
+   [
+    "Four letters, six sounds",
+    "Though, through, cough, rough, bough, thought. Same o-u-g-h every time."
+   ],
+   [
     "The comma that saves Grandma",
     "“Let’s eat, Grandma” and “Let’s eat Grandma” are not the same dinner."
    ],
@@ -104,6 +112,14 @@
    ]
   ],
   "maths": [
+   [
+    "23 children, one shared birthday",
+    "In a group of 23, it’s more likely than not that two people share a birthday."
+   ],
+   [
+    "The paper with only one side",
+    "One strip, one twist. Then cut it down the middle and see what happens."
+   ],
    [
     "The nine times table on your fingers",
     "Fold one finger down and read the answer."
@@ -123,6 +139,14 @@
   ],
   "geography": [
    [
+    "Closest to the Sun, and freezing",
+    "Earth was nearest the Sun at the start of January. So why the coats?"
+   ],
+   [
+    "The desert that feeds a rainforest",
+    "Dust from the Sahara crosses an ocean and feeds the Amazon."
+   ],
+   [
     "Why the map makes Greenland huge",
     "Slide it down to Africa and see its real size."
    ],
@@ -140,6 +164,14 @@
    ]
   ],
   "india": [
+   [
+    "The Hindi hiding in your English",
+    "Shampoo, bungalow, pyjamas. In time for World Hindi Day on 10 January."
+   ],
+   [
+    "One harvest, many names",
+    "15 January: Pongal, Makar Sankranti, Magh Bihu, Uttarayan. One turning of the year, kept in many ways."
+   ],
    [
     "The goose, the stick and the tortoise who talked",
     "A Panchatantra story about staying quiet."
@@ -159,6 +191,14 @@
   ],
   "money": [
    [
+    "Why does everything cost $9.99?",
+    "One cent less, and your brain reads a much smaller number."
+   ],
+   [
+    "Water or a diamond?",
+    "You can’t live without one of them. So why does the other cost more?"
+   ],
+   [
     "Need or want?",
     "A jacket in winter. A second jacket in winter."
    ],
@@ -177,16 +217,16 @@
   ],
   "film": [
    [
+    "The day the world agreed on time",
+    "1884, and the line through Greenwich."
+   ],
+   [
     "How the alphabet got its order",
     "A longer story for a weekend, from Phoenician traders to your keyboard."
    ],
    [
     "The survey that measured India",
     "Fifty years of triangles, told with paper maps."
-   ],
-   [
-    "The day the world agreed on time",
-    "1884, and the line through Greenwich."
    ]
   ]
  }

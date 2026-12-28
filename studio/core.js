@@ -6,7 +6,8 @@ const keep = {
   get: (k) => { try { return localStorage.getItem("bizzing-hub-" + k) ?? ""; } catch { return ""; } }, set: (k, v) => { try { localStorage.setItem("bizzing-hub-" + k, v); } catch { /* private window */ } },
   json: (k) => { try { return JSON.parse(keep.get(k) || "{}"); } catch { return {}; } }, put: (k, v) => keep.set(k, JSON.stringify(v)),
 };
-let timer; const say = (t) => { $("say").textContent = t; clearTimeout(timer); timer = setTimeout(() => { $("say").textContent = ""; }, 8000); };
+let timer; const hush = () => { $("say").textContent = ""; };
+const say = (t, stay) => { $("say").textContent = t; $("say").className = stay ? "stay" : ""; $("say").onclick = hush; clearTimeout(timer); if (!stay) timer = setTimeout(hush, 8000); }, oops = (e) => say(e.message ?? e, true);   // a problem stays until you tap it
 const pad = (n) => String(n).padStart(2, "0"), ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const when = (d) => new Date(d).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const length = (s) => (s ? `${Math.floor(s / 60)}:${pad(Math.round(s) % 60)}` : ""), count = (n, w = "video") => `${n} ${w}${n === 1 ? "" : "s"}`;
