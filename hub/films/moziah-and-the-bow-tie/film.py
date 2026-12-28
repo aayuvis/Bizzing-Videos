@@ -16,7 +16,7 @@ shot("Say the cloth and thread", "mat", "hold", [cut("cloth", .5, .66, .34, ente
 shot("The fifteen dollars", "mat", "hold", [profit(5, 20, (-9, "cost"), (-8, "price"), (.05, "left"), y=.28, ty=.16), tag("Profit", .5, .675, px=.085, face=YEL, at="profit")], hue=CYA)
 shot("and you can use some", "sewroom", "in+", [cut("cloth", .5, .74, .42, enter="slam"), tag("More cloth", .5, .15, px=.085, face=YEL, at="more cloth")])
 shot("By the time he was fifteen", "tieshop", "in", [rush(.5, .5), burst(.5, .50, .70), cut("moz#2", .5, .765, .50, enter="leap"), tag("Aged 15", .5, .13, px=.09, face=YEL, at="fifteen"), flash("moz#2", .5, .765, .50, at=.3)])
-shot("he had a deal", "mat", "in", [heap("ties#1", 30, 1, at="every team", over=1.6, per=6, y0=.25, y1=.65, y=.16), tag("One for every NBA team", .5, .695, px=.055, at="NBA", side="right")], dim=.35)
+shot("he had a deal", "mat", "in", [cut("ties#1", .5, .62, .28, enter="slam", at=.1, out="every team"), heap("ties#1", 30, 1, at="every team", over=1.6, per=6, y0=.25, y1=.65, y=.16), tag("One for every NBA team", .5, .695, px=.055, at="NBA", side="right")], dim=.35)
 shot("He tells people to take", "sewroom", "in", [cut("moz#0", .5, .765, .46, enter="slam"), title("Take your time", .5, .16, px=.08, at="their time")], hue=ORA)
 shot("It's good advice for", "tieshop", "right", [cut("moz#2", .5, .765, .48, enter="skate")], hue=CYA)
 shot("and it's very good advice", "mat", "in+", [burst(.5, .50, .72, hues=(VIO, MAG, YEL)), cut("ties#0", .5, .64, .34, enter="slam", hop=2.6)])
