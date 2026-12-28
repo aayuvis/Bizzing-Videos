@@ -26,13 +26,27 @@ const gsi = () => window.google?.accounts?.oauth2 ? Promise.resolve() : new Prom
 /** The Client ID made for Uprooters Studio works here too: both pages are on the same site. */
 const clientId = () => { let old = ""; try { old = localStorage.getItem("studio-client") ?? ""; } catch { /* none */ } return keep.get("client") || old; };
 const goodId = (id) => /^[\w-]+\.apps\.googleusercontent\.com$/.test(id);
+/** Google shows a refusal only in its own window, and tells this page no more than “closed”. So the page lists what that window can say, and what fixes each. */
+const refused = (t) => Object.assign(new Error(t), { refused: true });
+const AUDIENCE = ["https://console.cloud.google.com/auth/audience", "Open Audience"], CLIENTS = ["https://console.cloud.google.com/auth/clients", "Open Google clients"];
+const REFUSALS = [
+  ["Google hasn’t verified this app", "This one is normal: it’s your own app. Press Continue. If you only see “Back to safety”, press Advanced first, then the link to go on.", null],
+  ["Error 403: access_denied", "Your Gmail isn’t on the guest list yet. Open Audience, find Test users, press Add users, type the Gmail address you use for YouTube, and save.", AUDIENCE],
+  ["Error 403: org_internal", "The Google project belongs to a work account and lets in only that company. Open Audience and press Make external. Then add your Gmail under Test users on the same page.", AUDIENCE],
+  ["Error 400: origin_mismatch", "Google doesn’t know this page’s address. Open the client, and under Authorized JavaScript origins add the address below. Save, then wait five minutes.", CLIENTS, true],
+  ["Error 401: invalid_client", "The Client ID on this page is wrong, or was deleted. Copy it again from Google and paste it in Set up.", CLIENTS],
+  ["Error 403: disallowed_useragent", "Google doesn’t allow sign-in inside another app. Open this page in Safari or Chrome itself.", null],
+];
+/** Pages opened inside another app (a chat, Instagram, Gmail) can’t use Google’s sign-in. */
+const insideAnApp = (ua = navigator.userAgent) => /; wv\)|FBAN|FBAV|Instagram|\bLine\/|GSA\//.test(ua) || (/iPhone|iPad/.test(ua) && !/Safari\//.test(ua));
 async function signIn(who, change) {
   const id = clientId(); if (!goodId(id)) throw new Error("Paste your Google Client ID first. It ends in .apps.googleusercontent.com.");
+  if (insideAnApp()) throw new Error("Google doesn’t allow sign-in inside another app. Open this page in Safari or Chrome, then connect.");
   await gsi();
   return new Promise((ok, no) => window.google.accounts.oauth2.initTokenClient({
     client_id: id, scope: SCOPE[who].join(" "), include_granted_scopes: false,
-    error_callback: (e) => no(new Error(e.type === "popup_failed_to_open" ? "Your browser blocked Google’s window. Allow pop-ups for this page, then try again." : "Google’s window was closed before you finished. Try again.")),
-    callback: (r) => { if (r.error) return no(new Error(r.error === "access_denied" ? "Google said no. Check that your email is on the Test users list." : "Google said: " + r.error)); if (!(r.scope ?? "").split(" ").includes(SCOPE[who][0])) return no(new Error(PLAIN.insufficientPermissions)); token[who] = r.access_token; ok(); },
+    error_callback: (e) => no(e.type === "popup_failed_to_open" ? new Error("Your browser blocked Google’s window. Allow pop-ups for this page, then try again.") : refused("Google’s window closed before you were let in.")),
+    callback: (r) => { if (r.error) return no(refused(r.error === "access_denied" ? "Google said no, or Cancel was pressed." : "Google said: " + r.error)); if (!(r.scope ?? "").split(" ").includes(SCOPE[who][0])) return no(new Error(PLAIN.insufficientPermissions)); token[who] = r.access_token; ok(); },
   }).requestAccessToken({ prompt: change ? "select_account" : "", ...(who === "drive" && !change && keep.get("drive-home") ? { login_hint: keep.get("drive-home") } : {}) }));
 }
 
@@ -45,7 +59,7 @@ async function loadChannel() {
 /** What is on the channel already, whoever put it there: so nothing goes up twice, from any device. */
 async function loadTube() {
   let ids = []; try { ids = (await pages("playlistItems", { part: "contentDetails", playlistId: channel.uploads })).map((i) => i.contentDetails.videoId); } catch (e) { if (e.reason !== "playlistNotFound") throw e; }
-  const known = Object.values(keep.json("sent")).map((s) => s.yt).filter((x) => x && !ids.includes(x)), all = [...ids, ...known]; tube = [];
+  const known = Object.values(keep.json("sent")).map((s) => s.yt).filter((x) => x && x !== BY_HAND && !ids.includes(x)), all = [...ids, ...known]; tube = [];
   for (let i = 0; i < all.length; i += 50) tube.push(...((await ytGet("videos", { part: "snippet,status,statistics", id: all.slice(i, i + 50).join(","), maxResults: "50" })).items ?? []));
 }
 /** Each subject is a playlist, and each playlist is a shelf on the channel's front page. */
