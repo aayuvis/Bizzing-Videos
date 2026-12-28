@@ -173,6 +173,228 @@
    "ar": "1:1",
    "p": "A tall, slightly leaning stack of five old thin school notebooks with plain soft covers in raspberry, blue, tangerine and cream, no writing. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
    "sprite": true
+  },
+  "pond": {
+   "ar": "9:16",
+   "p": "A frozen pond at the edge of a small town in Maine in the winter of 1873: one very wide sheet of smooth pale blue ice that fills the whole lower half of the picture down to the bottom edge, snowy banks behind it, little cream and red wooden houses, a white church, bare brown trees and dark pines, soft snow, bright winter sky. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "parlour": {
+   "ar": "9:16",
+   "p": "A cosy farmhouse parlour in 1873: in the middle of the picture a small round table with a sewing basket, spools of thread and a coil of wire, an empty rocking chair, a black iron stove with a warm glow, a window with snow outside, a rag rug on a wooden floor. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "works": {
+   "ar": "9:16",
+   "p": "The inside of a small brick factory in the 1880s, bright and tidy: long wooden workbenches with shiny coils of wire and piles of fluffy pads, big simple wheels and belts along the ceiling, tall sunny windows. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "parade": {
+   "ar": "9:16",
+   "p": "A happy present-day winter parade on the main street of a small American town with old brick shops and snow: families of many ages and looks stand along both sides and walk down the middle, everybody wearing big colourful fluffy earmuffs, blank bunting overhead. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple snowy ground."
+  },
+  "s-chester": {
+   "ar": "16:9",
+   "p": "The same fifteen-year-old American farm boy of 1873 three times in a row, well apart from each other: short brown hair, pale rosy skin, blue wool jacket, brown trousers, simple old metal ice skates strapped on brown boots. First shivering, holding both hands over his bare ears, unhappy; second standing and holding up a thin bent wire headband with a round loop at each end, thinking; third gliding happily on one skate with arms out, wearing brown fluffy round earmuffs on a thin steel band.",
+   "sprite": true
+  },
+  "s-gran": {
+   "ar": "3:4",
+   "p": "A kind grandmother of 1873 sitting on a simple wooden chair, sewing a fluffy brown pad with a needle and thread: grey hair in a bun, round glasses, navy dress, cream apron.",
+   "sprite": true
+  },
+  "s-muffs": {
+   "ar": "1:1",
+   "p": "One pair of old-fashioned earmuffs seen from the front, standing upright by itself: a thin curved steel headband that makes an arch, with one big round fluffy brown fur pad at each end. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-wire": {
+   "ar": "1:1",
+   "p": "One simple homemade headband of bent grey wire seen from the front, standing upright by itself: a thin arch with one empty round wire loop at each end, nothing on the loops. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-patent": {
+   "ar": "3:4",
+   "p": "One old official certificate, a big upright sheet of thick cream paper with a raspberry wax seal and a short blue ribbon at the bottom, completely blank, seen from the front. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "court": {
+   "ar": "9:16",
+   "p": "A bright modern indoor basketball court seen from the half-way line: shiny tangerine wooden floor, one basketball hoop with a cream backboard in the middle of the picture, sky-blue walls, empty raspberry seats. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "murraya": {
+   "ar": "9:16",
+   "p": "A beautiful small tree in a sunny garden, in the middle of the picture: glossy mint-green leaves and lots of little white star-shaped flowers, a few small red berries, a sky-blue sky, low hills far away. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-zaila": {
+   "ar": "16:9",
+   "p": "The same present-day fourteen-year-old Black girl with dark brown skin two times in a row, well apart from each other, both times seen from directly behind so no face is seen: dark curly hair in a high ponytail, a loose raspberry T-shirt, long navy tracksuit trousers, white trainers. First standing with knees a little bent and both hands held out low at her sides, palms down, as if bouncing balls, but there are no balls; second jumping for joy high in the air, both arms up.",
+   "sprite": true
+  },
+  "s-bball": {
+   "ar": "1:1",
+   "p": "One round tangerine basketball with simple dark lines. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "library60": {
+   "ar": "9:16",
+   "p": "A public library in an American town in the early 1960s: tall wooden bookshelves full of plain coloured books with blank spines, a wooden ladder, a reading table with a green-shaded brass lamp, big sunny window. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "room60": {
+   "ar": "9:16",
+   "p": "A teenager's bedroom at night in the early 1960s in Oklahoma: in the middle of the picture a wooden desk with a small butter-yellow typewriter and a warm lamp, a bed with a blue blanket, a window with a night sky, a shelf with a small radio and plain books. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-susan": {
+   "ar": "16:9",
+   "p": "The same teenage American girl of the early 1960s two times in a row, well apart from each other, both times seen from directly behind so no face is seen: shoulder-length light-brown hair, a blue denim jacket, rolled-up jeans, white shoes. First sitting on a wooden chair at a small wooden desk, typing on a butter-yellow typewriter; second standing, reaching one arm up high, as if to a shelf, but there is no shelf.",
+   "sprite": true
+  },
+  "s-sheet": {
+   "ar": "3:4",
+   "p": "One single sheet of cream school paper with faint blue lines, completely blank, seen exactly from the front, filling most of the picture. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-manus": {
+   "ar": "1:1",
+   "p": "One neat thick stack of cream typing paper tied with a raspberry ribbon, completely blank, seen from the front and a little from above. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-novel": {
+   "ar": "3:4",
+   "p": "One closed paperback book standing upright, seen exactly from the front, with a completely plain navy cover and cream page edges, no writing and no picture on it. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-readers": {
+   "ar": "16:9",
+   "p": "Five different present-day teenagers standing in a row, well apart from each other, facing us, each one happily reading a plain navy paperback book held open in front of them: different skin tones from pale rosy to deep brown, different hair, everyday clothes in coral, blue, cream and yellow.",
+   "sprite": true
+  },
+  "arena": {
+   "ar": "9:16",
+   "p": "A big bright sports arena in the 1970s seen from the floor: a pair of gymnastics uneven bars on slim steel posts in the middle of the picture, one bar higher than the other, a thick blue mat under them, curved rows of seats full of tiny simple round-headed spectators far behind, and a plain empty sky-blue wall above. Nobody on the bars. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-nadia": {
+   "ar": "16:9",
+   "p": "The same fourteen-year-old girl gymnast of the 1970s three times in a row, well apart from each other, each time seen from directly behind so no face is seen: dark-brown hair in a ponytail with a red ribbon, wearing a plain white full-length tracksuit that covers arms and legs down to the ankles, white gym shoes. First stretched out straight, both arms straight up, hands closed as if hanging from a bar, but there is no bar; second standing proudly with both arms up in a V; third standing with one hand on the back of her head, puzzled.",
+   "sprite": true
+  },
+  "s-announcer": {
+   "ar": "3:4",
+   "p": "A friendly sports announcer of the 1970s, a woman in a navy blazer with a scarf, speaking happily into a silver microphone on a small stand, one arm out.",
+   "sprite": true
+  },
+  "village": {
+   "ar": "9:16",
+   "p": "A village in the countryside of Malawi in southern Africa on a bright day: warm red-brown earth, a few neat small brick houses with thatched and tin roofs, a green-gold maize field, tall slim blue-gum trees, soft hills far away, a very wide sky. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "villagenight": {
+   "ar": "9:16",
+   "p": "The same kind of village in the countryside of Malawi on a clear night: neat small brick houses with thatched and tin roofs, tall slim blue-gum trees, soft hills, a deep navy sky with many simple clay stars and a big moon, everything clearly visible in soft blue moonlight, all windows dark. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "smalllibrary": {
+   "ar": "9:16",
+   "p": "A small, simple one-room village library in Malawi: cream walls, two wooden shelves with plain coloured books with blank spines, one wooden table and a stool, a sunny window with a maize field outside. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "scrapyard": {
+   "ar": "9:16",
+   "p": "A tidy scrapyard in the countryside of Malawi on a sunny day: rounded piles of old car parts, wheels, pipes and metal sheets in faded blue, tangerine and rust brown, an old rusty tractor without wheels, blue-gum trees behind, red-brown earth. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-william": {
+   "ar": "16:9",
+   "p": "The same fourteen-year-old Malawian boy three times in a row, well apart from each other, each time seen from directly behind so no face is seen: dark brown skin, very short black hair, a plain butter-yellow T-shirt, long navy trousers, sandals. First sitting on a small wooden stool, bending over a big open book on his knees; second walking and carrying one bicycle wheel under his arm; third standing with both arms thrown up in joy, looking up.",
+   "sprite": true
+  },
+  "s-textbook": {
+   "ar": "1:1",
+   "p": "One big thick closed school textbook with a plain sky-blue cover, standing at a slight angle, no writing and no picture on it. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-fan": {
+   "ar": "1:1",
+   "p": "One old rusty metal cooling fan from a tractor engine seen from the front: a small round hub with a hole in the middle and six separate wide flat metal blades around it like flower petals, with clear empty space between the blades. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-shock": {
+   "ar": "1:1",
+   "p": "One old car shock absorber, a grey metal tube with a thinner shiny rod coming out and a coiled spring around it, lying at a slant. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-oldbike": {
+   "ar": "4:3",
+   "p": "One old broken bicycle in side view: a faded blue frame, only one wheel, a loose hanging chain, a missing saddle. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-pipe": {
+   "ar": "1:1",
+   "p": "Three straight hollow plastic water pipes, cream coloured, of different lengths, seen exactly from the side, one above the other, plain smooth tubes. The pipe ends are dark open holes. No face of any kind. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-wtower": {
+   "ar": "9:16",
+   "p": "One tall slim homemade tower for a small windmill, seen exactly from the front: three long rough wooden poles leaning together to a narrow top, joined by many short wooden rungs like a ladder. At the very top only a small grey metal box. No blades and no wheel. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-wblades": {
+   "ar": "1:1",
+   "p": "The turning part of a small homemade windmill, seen exactly from the front: a round rusty fan in the centre with four long flat cream-coloured blades fixed to it, pointing exactly up, down, left and right, in the shape of a plus sign, all the same length. Nothing else, no pole, no tower. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-bulb": {
+   "ar": "3:4",
+   "p": "One clear glass light bulb hanging straight down from a short plain wire, switched off, seen from the front. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-neighbours": {
+   "ar": "16:9",
+   "p": "The attached picture shows a Malawian boy with dark brown skin and black hair. Draw five more people from his village, with the same dark brown skin and black, grey or covered hair, in the same clay look. Five cheerful Malawian villagers of different ages standing in a row, well apart from each other, facing us, every one of the five has the same dark brown skin as the boy on face, neck, arms and hands, all neatly dressed and all wearing sandals or shoes: a grandfather in a blue shirt and long trousers with a walking stick, a mother in a coral blouse and a long bright patterned wrap skirt, a young man in a yellow shirt and long trousers holding a small mobile phone, a teenage girl in an orange dress with sleeves holding a small mobile phone, an older woman in a cream blouse, long navy skirt and a bright headscarf. All smile happily.",
+   "sprite": true,
+   "ref": [
+    "s-william.webp"
+   ]
+  },
+  "mumbai": {
+   "ar": "9:16",
+   "p": "A lively street in Mumbai on a bright morning: old four-storey apartment houses with balconies and plants in cream, coral and pale blue, one black-and-yellow taxi parked, a red double-decker bus far away, palm trees, a glimpse of the sea. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "mumbaitrain": {
+   "ar": "9:16",
+   "p": "A railway platform in Mumbai in the morning: a long local train in cream and raspberry stands at the platform with its wide doors open, a tiled platform roof on iron pillars, a round clock with a blank face, warm sunlight. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "flat": {
+   "ar": "9:16",
+   "p": "A child's study corner in a Mumbai flat: in the middle of the picture a wooden desk that is completely empty, with an empty chair and an open empty blue school bag on the floor, a window with palm trees and apartment houses outside, a ceiling fan, a pot plant. Nobody in it. Tall portrait picture. Keep every important thing in the middle half of the height; the lowest quarter is plain simple ground."
+  },
+  "s-tilak": {
+   "ar": "16:9",
+   "p": "The same thirteen-year-old Indian schoolboy three times in a row, well apart from each other, each time seen from directly behind so no face is seen: brown skin, short black hair, a white short-sleeved school shirt, long navy trousers, black shoes. First standing with both hands on top of his head, worried; second standing with one arm up, one finger pointing up, he has an idea; third standing and holding up a brown parcel tied with string.",
+   "sprite": true
+  },
+  "s-dabbawalas": {
+   "ar": "16:9",
+   "p": "Four friendly Mumbai lunch carriers standing in a row, well apart from each other, facing us: Indian men of different ages from young to grey-haired, brown skin, loose white cotton shirts, light trousers, sandals, each wearing a white boat-shaped cotton cap, each carrying one or two round steel lunch tins, proud and smiling.",
+   "sprite": true
+  },
+  "s-dabba": {
+   "ar": "1:1",
+   "p": "One plain shiny grey steel Indian lunch tin: a tall cylinder made of three stacked round steel boxes, a steel frame at both sides and a round carrying handle on top, one small tangerine paint dot on the lid. Plain metal all round. Definitely no face of any kind. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-dabbabike": {
+   "ar": "4:3",
+   "p": "One dark-blue bicycle in side view facing right, standing free: one plain handlebar with nothing on it, a brown saddle, two wheels, and over the back wheel one flat wooden carrier with six plain grey steel cylinders like tin cans standing upright on it in a neat row. The cylinders are smooth plain metal. Nobody on it. It is an ordinary object: absolutely no faces, eyes or mouths anywhere, no bell, no lamp.",
+   "sprite": true
+  },
+  "s-parcel": {
+   "ar": "1:1",
+   "p": "One brown paper parcel tied with raspberry string, seen from the front, completely blank. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-phone": {
+   "ar": "3:4",
+   "p": "One modern smartphone standing upright seen exactly from the front, navy case, its screen plain butter yellow and completely empty. It is an ordinary object: no face, no eyes, no mouth, no little figures or buttons on it anywhere.",
+   "sprite": true
+  },
+  "s-dad": {
+   "ar": "3:4",
+   "p": "A kind Indian father of about forty in a light-blue shirt and beige trousers, short black hair, a moustache-free smiling face, one hand held out as if resting on someone's shoulder.",
+   "sprite": true
   }
  }
 }
