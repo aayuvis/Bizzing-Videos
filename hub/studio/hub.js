@@ -34,7 +34,7 @@ function diary() {
   return { days, plan };
 }
 const styleLine = (k) => { const s = looks?.subjects.find((x) => x.id === k); return s ? ` Style: ${s.styles.map((x) => `${x.name} (${x.when.toLowerCase().replace("india", "India")})`).join(" or ")}.` : ""; };
-const request = (k, title, note) => `Make a Bizzing Hive video. Subject: ${subject(k).name}. Idea: ${title}.${note ? " " + note : ""}${styleLine(k)} Follow hub/README.md: check every fact, show me the script and stills, then render it and send it to the Studio page.`;
+const request = (k, title, note) => `Make a Bizzing Hive video. Subject: ${subject(k).name}. Idea: ${title}${/[.?!]$/.test(title) ? "" : "."}${note ? " " + note : ""}${styleLine(k)} Follow hub/README.md: check every fact, write it the way a person would tell it, show me the script and stills, then render it and send it to the Studio page.`;
 
 /* ---------- pictures and players ---------- */
 function cover(v) {
@@ -43,7 +43,8 @@ function cover(v) {
 }
 async function play(v) { try { v.pct = 1; v.doing = "Getting the video"; paint(); const b = await film(v, (p) => bar(v, p)); v.src ??= URL.createObjectURL(b); } catch (e) { say(e.message); } v.pct = null; v.doing = ""; paint(); }
 const bar = (v, p) => { v.pct = p; const b = document.querySelector(`[data-id="${CSS.escape(v.id)}"] progress`); if (b) b.value = p; };
-const saveEdits = (v) => { if (v.own) return; const e = keep.json("edits"); e[v.id] = { title: v.title, desc: v.desc, caption: v.caption, pick: v.pick, day: v.day, to: v.to, kids: v.kids }; keep.put("edits", e); };
+/** Only words the person really changed are kept, and only for the video they changed them on: a new cut brings its own words. */
+const WORDS = ["title", "desc", "caption", "day"], saveEdits = (v) => { if (v.own) return; const e = keep.json("edits"); e[v.id] = { cut: v.sha256, pick: v.pick, to: v.to, kids: v.kids, ...Object.fromEntries(WORDS.filter((k) => (v[k] ?? "") !== (v.card[k] ?? "")).map((k) => [k, v[k] ?? ""])) }; keep.put("edits", e); };
 async function share(v) {
   copy(words(v), "Words copied. Paste them into Instagram.");
   if (!v.blob) { await play(v); if (!v.blob) return; return say("Ready. Tap Share again."); }     // a phone only opens Share straight after a tap
@@ -248,7 +249,10 @@ async function results() {
 }
 
 /* ---------- start ---------- */
-function ready(x) { const m = keep.json("edits")[x.id] ?? {}; return { desc: "", caption: "", tags: [], kind: "short", kids: true, ai: true, pick: "plan", to: x.kind === "film" ? ["yt", "fb"] : ["yt", "fb", "ig"], ...x, ...m }; }
+function ready(x) {
+  const { cut, ...m } = keep.json("edits")[x.id] ?? {}; if (cut ? cut !== x.sha256 : x.made >= "2026-12-28") for (const k of WORDS) delete m[k];     // before that day every tap kept all the words
+  return { desc: "", caption: "", tags: [], kind: "short", kids: true, ai: true, pick: "plan", to: x.kind === "film" ? ["yt", "fb"] : ["yt", "fb", "ig"], ...x, ...m, card: x };
+}
 async function loadVideos() { const own = videos.filter((v) => v.own), was = new Map(videos.map((v) => [v.id, v])); videos = [...(await loadList()).map((x) => { const o = was.get(x.id); return { ...ready(x), ...(o && o.sha256 === x.sha256 ? { blob: o.blob, src: o.src, coverBlob: o.coverBlob, open: o.open } : {}) }; }), ...own]; }
 function show(t) { tab = t; for (const s of ["plan", "videos", "styles", "results", "setup"]) $(s).hidden = s !== t; document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false")); paint(); if (t === "results") results(); scrollTo(0, 0); }
 document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => { picked = b.dataset.tab; if (P) show(picked); }; });

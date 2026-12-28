@@ -1,6 +1,6 @@
 // node --test tests/studio.test.mjs      Google and Meta are played by fake.mjs; nothing leaves this computer.
 import { after, before, describe, it as test } from "node:test"; import assert from "node:assert/strict"; import { spawn } from "node:child_process"; import { readFileSync, statSync } from "node:fs"; import { createRequire } from "node:module";
-import { APP, ID, fake } from "./fake.mjs"; const { chromium } = createRequire(import.meta.url)("playwright");
+import { APP, CARDS, ID, fake } from "./fake.mjs"; const { chromium } = createRequire(import.meta.url)("playwright");
 const PORT = process.env.PORT ?? "3199", URL_ = `http://localhost:${PORT}/Bizzing-Videos/studio/`, SHOTS = process.env.SHOTS; let server, browser;
 before(async () => { server = spawn("node", [new URL("serve.mjs", import.meta.url).pathname], { stdio: "ignore" }); browser = await chromium.launch(); for (let i = 0; i < 50; i++) { try { await fetch(URL_); break; } catch { await new Promise((r) => setTimeout(r, 100)); } } });
 after(async () => { await browser.close(); server.kill(); });
@@ -95,6 +95,12 @@ test("every subject shows its two or three styles, and a copied request names th
   for (const s of S.subjects) { assert.ok(s.styles.length >= 2 && s.styles.length <= 3, s.name); for (const x of s.styles) { assert.ok(drawn.has(x.name), x.name + " has drawing instructions"); assert.ok(statSync(at(`../styles/${x.pic}.webp`)).size > 2000); } }
   const { c, page: p, errors } = await open(); await tab(p, "Styles"); await p.locator("#looks figure").first().waitFor(); assert.equal(await p.locator("#looks figure").count(), S.subjects.reduce((n, s) => n + s.styles.length, 0) + S.arts.length); assert.equal(await p.locator("#next").isVisible(), false);
   await tab(p, "Plan"); await p.locator("#idea").fill("Why is the sea salty?"); await p.locator("#isub").selectOption("geography"); await p.locator("#ask").click(); assert.match(await p.evaluate(() => navigator.clipboard.readText()), /Style: Travel Camera \(real places\) or Postcard \(long journeys\)\. Follow hub/); assert.deepEqual(errors, []); await c.close();
+});
+test("a new cut brings its own words: only words a person changed, on this cut, are kept", async () => {
+  const cards = (n) => [{ ...CARDS[1], title: "Title " + n, desc: "Words " + n + "." }], r = await open({ cards: cards("one") }), { page: p } = r; await tab(p, "Videos");
+  const kept = () => p.evaluate(() => JSON.parse(localStorage.getItem("bizzing-hub-edits") || "{}").gladiolus); await p.locator('[data-f="gladiolusno"]').click(); let e = await kept(); assert.equal(e.pick, "no"); assert.equal(e.title, undefined, "a tap keeps no words");
+  await p.evaluate((x) => { localStorage.setItem("bizzing-hub-edits", JSON.stringify({ gladiolus: { ...x, title: "Mine" } })); }, e); await p.reload(); await tab(p, "Videos"); await p.getByText("Mine").first().waitFor();
+  await p.evaluate((x) => { localStorage.setItem("bizzing-hub-edits", JSON.stringify({ gladiolus: { ...x, title: "Mine", cut: "an older cut" } })); }, e); await p.reload(); await tab(p, "Videos"); await p.getByText("Title one").first().waitFor(); assert.equal(await p.getByText("Mine", { exact: true }).count(), 0); assert.equal(await p.locator('[data-f="gladiolusno"]').getAttribute("aria-pressed"), "true", "Not yet is still Not yet"); clean(r); await r.c.close();
 });
 test("a video with its own day keeps it, and one whose day has gone waits for a person", async () => {
   const ymd = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }), mk = (id, day) => ({ id, day, subject: "geography", kind: "short", title: "Video " + id, desc: "d", caption: "c", tags: ["t"], sec: 40, parts: 1 });
