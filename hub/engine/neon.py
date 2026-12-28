@@ -149,6 +149,33 @@ def d_heap(f, c, x, t, T, key, cam, now):
         z = 1 + 1.2 * math.exp(-k * 1.2); X, Y = W * .05 + dx * (i % per + .5), y0 * H + dy * (i // per + .5); c.save(); c.translate(X, Y); c.rotate(((i * 37) % 17 - 8) + 4 * math.sin(now * 3 + i)); c.scale(z, z); c.drawImage(im, -w / 2, -h / 2, LIN); c.restore()
     d_title(f, c, dict(t=f"{int(q * n) * each:,}" + ("+" if x.get("more") and q >= 1 else ""), y=x.get("y", .22), px=.085, gap=0, wide=.9), 9, T, key, cam, now)
 
+def d_bounce(f, c, x, t, T, key, cam, now):
+    """Things that bounce like balls: what=[(img or a letter, x, when it joins, height of the bounce, seconds a bounce)]. They squash on the floor and leave a ring there."""
+    W, H, u = f.W, f.H, f.u; Y = x.get("y", .76) * H; px = x.get("px", .10) * H; now = t
+    for i, (w, X, when, up, per) in enumerate(x["what"]):
+        k = t - when
+        if k < 0: continue
+        q = (k / per + .5) % 1; h = 4 * q * (1 - q) * up * H; X = X * W; near = clamp(1 - h / (.16 * H)); hit = q * per
+        c.save(); c.translate(X, Y + 6 * u); c.scale(1, .22); c.drawCircle(0, 0, px * (.30 + .16 * near), ink(NAVY, .30 + .35 * near))
+        if hit < .22: c.drawCircle(0, 0, px * (.45 + 3.2 * hit), line((CYA, MAG, YEL)[i % 3], 13 * u, 1 - hit / .22))
+        c.restore(); sq = .20 * clamp(1 - h / (.035 * H)); c.save(); c.translate(X, Y - h); c.scale(1 + sq, 1 - sq)
+        if len(w) == 1: ft = stage.font("fraunces-800", px * .95); (path, adv), = f.glyphs(w, ft); c.rotate(8 * math.sin(k * 3 + i)); c.translate(-adv / 2, 0); f.letter(c, path, px * .95, x.get("face", YEL), None)
+        else: im, _, _, iw, ih = f.cut(w, px); c.translate(0, -ih / 2); c.rotate((k * 150 * (-1) ** i) % 360); c.drawImage(im, -iw / 2, -ih / 2, LIN)
+        c.restore()
+def d_hours(f, c, x, t, T, key, cam, now):
+    """A clock face whose coloured slice is exactly n of its twelve hours, with a hand that sweeps it open."""
+    n = x["n"]; W, H, u = f.W, f.H, f.u; R = x.get("r", .32) * W; q = io(clamp(t / x.get("over", 1.6))); a = 30 * n * q; z = back(clamp(t / .25)) if t > 0 else 0
+    if z <= 0: return
+    c.save(); c.translate(x.get("x", .5) * W, x.get("y", .46) * H); c.scale(z, z); [c.drawCircle(dx, dx * .5, R * 1.06, ink(h)) for dx, h in ((-13 * u, CYA), (13 * u, MAG))]; c.drawCircle(0, 0, R * 1.06, ink(INK)); c.drawCircle(0, 0, R, ink(WHITE)); o = skia.Rect.MakeLTRB(-R, -R, R, R); c.drawArc(o, -90, a, True, ink(x.get("face", YEL)))
+    for i in range(12): g = math.radians(30 * i); L = .80 if i % 3 else .70; c.drawLine(R * L * math.sin(g), -R * L * math.cos(g), R * .92 * math.sin(g), -R * .92 * math.cos(g), line(INK, (15 if i % 3 else 24) * u))
+    c.drawLine(0, 0, 0, -R * .62, line(INK, 26 * u)); g = math.radians(a); c.drawLine(0, 0, R * .62 * math.sin(g), -R * .62 * math.cos(g), line(MAG, 30 * u)); c.drawCircle(0, 0, 32 * u, ink(INK)); c.restore()
+def d_twirl(f, c, x, t, T, key, cam, now):
+    """A figure that spins on the spot like a paper cut-out, then stops facing the way it started."""
+    if t < 0: return
+    im, _, _, w, h = f.cut(x["img"], x.get("h", .46) * f.H); q = clamp(t / x.get("over", 1.1)); k = math.cos(2 * math.pi * x.get("turns", 2) * out3(q)); k = math.copysign(max(abs(k), .14), k); c.save(); c.translate(x.get("x", .5) * f.W, x.get("y", .76) * f.H - .05 * f.H * math.sin(math.pi * q))
+    for dx, hue in ((-20 * f.u, CYA), (20 * f.u, MAG)): c.save(); c.translate(dx * (1 - q * .6), 0); c.scale(k, 1); c.drawImage(im, -w / 2, -h, LIN, only(hue)); c.restore()
+    c.scale(k, 1); c.drawImage(im, -w / 2, -h, LIN); c.restore()
+
 if __name__ == "__main__":
     # neon.py mat|comb FILE: two plain backdrops made here, because drawn ones grow things nobody asked for
     import sys; W, H = 1080, 1920; y, x = np.mgrid[0:H, 0:W].astype(np.float32); x, y = x / W - .5, y / H - .5; c3 = lambda h: np.array(stage.rgb(h), np.float32); r = np.hypot(x, y * 1.25); k = np.clip(1.05 - r / .62, 0, 1)[..., None]; a = c3(NAVY) * (1 - k) + (c3("#4a22c4") * (1 - k ** 2) + c3("#d02ab0") * k ** 2) * k; a = np.dstack([a.clip(0, 255), np.full((H, W), 255.)]).astype(np.uint8).copy(); s = skia.Surface(a, colorType=skia.kRGBA_8888_ColorType); c = s.getCanvas()

@@ -10,6 +10,10 @@ flash = lambda img, x=.5, y=.76, h=.44, hue=YEL, **k: prop("flash", img=img, x=x
 panels = lambda *steps: prop("panels", steps=list(steps), imgs=[q["img"] for _, q in steps])
 call = lambda t, x, y, tx, ty, **k: dict(tag(t, x, y, **k), k="call", tx=tx, ty=ty)
 heap = lambda img, total, each, **k: prop("heap", img=img, total=total, each=each, **k)
+bounce = lambda *what, **k: prop("bounce", what=list(what), imgs=[w[0] for w in what if len(w[0]) > 1], **k)
+hours = lambda n, **k: prop("hours", n=n, **k)
+twirl = lambda img, x=.5, y=.76, h=.46, **k: prop("twirl", img=img, x=x, y=y, h=h, **k)
+drop = lambda w, **k: dict(dict(k="letters", w=w, face=YEL), **k)
 air = lambda of="snow", **k: dict(dict(k="bits", of=of, colors=[MAG, CYA, YEL, WHITE]), **k)
 badge = lambda t="A kid did that", x=.5, y=.085, **k: tag(t, x, y, **dict(dict(face=MAG, ink=WHITE, slip=(CYA, YEL), px=.055), **k))
 def shots():
