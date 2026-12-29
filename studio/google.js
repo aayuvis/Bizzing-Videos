@@ -7,14 +7,15 @@ const token = { yt: "", drive: "" }; let channel = null, lists = {}, tube = [], 
 const PLAIN = {
   quotaExceeded: "YouTube’s daily limit for this tool is reached. Come back tomorrow and tap Send again.", rateLimitExceeded: "Google asked us to slow down. Wait a minute and try again.", RATE_LIMIT_EXCEEDED: "Google asked us to slow down. Wait a minute and try again.",
   uploadLimitExceeded: "Your channel has reached YouTube’s upload limit for today. Come back tomorrow and tap Send again.", youtubeSignupRequired: "This Google account has no YouTube channel. Make the Bizzing Hive channel first, then connect again.",
-  accessNotConfigured: "One Google service isn’t switched on yet. Open Set up, do “Switch on the free services”, then wait five minutes.", SERVICE_DISABLED: "One Google service isn’t switched on yet. Open Set up, do “Switch on the free services”, then wait five minutes.",
   insufficientPermissions: "Google didn’t give this tool permission. Connect again and tick every box Google shows you.", ACCESS_TOKEN_SCOPE_INSUFFICIENT: "Google didn’t give this tool permission. Connect again and tick every box Google shows you.",
-  invalidPublishAt: "That date and time has passed. Pick a later one.", authError: "Your Google sign-in has ended. Connect again; nothing is lost.", storageQuotaExceeded: "Your Google Drive is full.",
+  invalidPublishAt: "That date and time has passed. Pick a later one.", authError: "Your Google sign-in has ended. Connect again; nothing is lost.", storageQuotaExceeded: "Your Google Drive is full. Empty its bin, delete big files, or get more space at one.google.com/storage. Then press Save again.",
 };
+/** Each service has its own switch in Google Cloud. Until it's on, Google turns every request away. */
+const SERVICE = { yt: ["YouTube Data API", "youtube.googleapis.com"], drive: ["Google Drive API", "drive.googleapis.com"] };
 function googleProblem(who, { status, text }) {
   let e = {}; try { e = JSON.parse(text).error ?? {}; } catch { /* not JSON */ }
-  const reason = e.errors?.[0]?.reason, detail = e.details?.find((d) => d.reason)?.reason, err = new Error(PLAIN[detail] ?? PLAIN[reason] ?? (status === 401 ? PLAIN.authError : status ? `Google said: ${e.message ?? "error " + status}` : "The connection dropped. Check your internet and try again."));
-  if (status === 401) token[who] = ""; err.reason = reason ?? detail ?? ""; err.status = status; return err;
+  const reason = e.errors?.[0]?.reason, detail = e.details?.find((d) => d.reason)?.reason, off = reason === "accessNotConfigured" || detail === "SERVICE_DISABLED", err = new Error(off ? `The ${SERVICE[who === "yt" ? "yt" : "drive"][0]} isn’t switched on yet.` : PLAIN[detail] ?? PLAIN[reason] ?? (status === 401 ? PLAIN.authError : status ? `Google said: ${e.message ?? "error " + status}` : "The connection dropped. Check your internet and try again."));
+  if (status === 401) token[who] = ""; err.reason = reason ?? detail ?? ""; err.status = status; err.off = off; return err;
 }
 async function gcall(who, method, url, o = {}) { try { return await http(method, url, { ...o, headers: { Authorization: "Bearer " + token[who], ...o.headers } }); } catch (e) { throw googleProblem(who, e); } }
 const ytGet = async (path, q) => JSON.parse((await gcall("yt", "GET", "https://youtube.googleapis.com/youtube/v3/" + path + "?" + new URLSearchParams(q))).responseText);
@@ -28,11 +29,15 @@ const clientId = () => { let old = ""; try { old = localStorage.getItem("studio-
 const goodId = (id) => /^[\w-]+\.apps\.googleusercontent\.com$/.test(id);
 /** Google shows a refusal only in its own window, and tells this page no more than “closed”. So the page lists what that window can say, and what fixes each. */
 const refused = (t) => Object.assign(new Error(t), { refused: true });
-const AUDIENCE = ["https://console.cloud.google.com/auth/audience", "Open Audience"], CLIENTS = ["https://console.cloud.google.com/auth/clients", "Open Google clients"];
+/** A Client ID starts with the number of its Google project, so every link can open the right project by itself. */
+const project = () => (goodId(clientId()) && /^(\d+)-/.exec(clientId())?.[1]) || "";
+const cloud = (path) => "https://console.cloud.google.com/" + path + (project() && path !== "projectcreate" ? "?project=" + project() : "");
+const AUDIENCE = ["auth/audience", "Open Audience"], CLIENTS = ["auth/clients", "Open Google clients"];
 const REFUSALS = [
   ["Google hasn’t verified this app", "This one is normal: it’s your own app. Press Continue. If you only see “Back to safety”, press Advanced first, then the link to go on.", null],
-  ["Error 403: access_denied", "Your Gmail isn’t on the guest list yet. Open Audience, find Test users, press Add users, type the Gmail address you use for YouTube, and save.", AUDIENCE],
+  ["Error 403: access_denied", "Your Gmail isn’t on the guest list yet. Open Audience, find Test users, press Add users, type the Gmail address you’re signing in with, and save.", AUDIENCE],
   ["Error 403: org_internal", "The Google project belongs to a work account and lets in only that company. Open Audience and press Make external. Then add your Gmail under Test users on the same page.", AUDIENCE],
+  ["Error 400: admin_policy_enforced", "That’s a work account, and the company blocks tools like this one. Try again and pick your own Gmail.", null],
   ["Error 400: origin_mismatch", "Google doesn’t know this page’s address. Open the client, and under Authorized JavaScript origins add the address below. Save, then wait five minutes.", CLIENTS, true],
   ["Error 401: invalid_client", "The Client ID on this page is wrong, or was deleted. Copy it again from Google and paste it in Set up.", CLIENTS],
   ["Error 403: disallowed_useragent", "Google doesn’t allow sign-in inside another app. Open this page in Safari or Chrome itself.", null],
@@ -122,8 +127,11 @@ async function gitFile(name, onBytes = () => {}) {
 }
 async function driveFile(id) { let r; try { r = await fetch(G + "drive/v3/files/" + encodeURIComponent(id) + "?alt=media", { headers: { Authorization: "Bearer " + token.drive } }); } catch { throw googleProblem("drive", { status: 0, text: "" }); } if (!r.ok) throw googleProblem("drive", { status: r.status, text: await r.text() }); return r.blob(); }
 async function loadList() { try { return JSON.parse(await (await gitFile("list.json?" + Date.now())).text()); } catch (e) { if (e.status === 404) return []; throw e; } }
-/** Whose Drive this is, so a video can never land in the wrong account. */
-const whoseDrive = async () => (await drive("about", { fields: "user(emailAddress)" })).user.emailAddress;
+let room = Infinity;   // free space in the connected Drive, in bytes; a Drive with no limit doesn't say
+/** Whose Drive this is, so a video can never land in the wrong account, and how much fits in it. It asks with a sign-in that can't save anything yet. */
+async function aboutDrive(t) {
+  token.probe = t; try { const a = JSON.parse((await gcall("probe", "GET", G + "drive/v3/about?" + new URLSearchParams({ fields: "user(emailAddress),storageQuota(limit,usage)" }))).responseText), q = a.storageQuota; return { who: a.user.emailAddress, room: q?.limit ? Math.max(0, q.limit - q.usage) : Infinity }; } finally { token.probe = ""; }
+}
 /** This page can see only the files it saved itself, never the rest of the Drive. */
 async function loadDrive() {
   saved = {}; folder = (await drive("files", { q: `name = '${FOLDER}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`, fields: "files(id)", orderBy: "createdTime" })).files?.[0]?.id ?? null;
@@ -140,11 +148,11 @@ async function film(v, onPct = () => {}) {
 }
 /** Saves the finished video to Drive as one normal file, then checks Google has every byte. */
 async function saveToDrive(v, onPct) {
-  if (inDrive(v)) return; const b = await film(v, (p) => onPct(p / 2)), post = (path, body, more = {}) => gcall("drive", "POST", G + path, { headers: { "Content-Type": "application/json; charset=UTF-8", ...more }, body: JSON.stringify(body) });
+  if (inDrive(v)) return; if (v.size > room) throw new Error(PLAIN.storageQuotaExceeded); const b = await film(v, (p) => onPct(p / 2)), post = (path, body, more = {}) => gcall("drive", "POST", G + path, { headers: { "Content-Type": "application/json; charset=UTF-8", ...more }, body: JSON.stringify(body) });
   folder ??= JSON.parse((await post("drive/v3/files?fields=id", { name: FOLDER, mimeType: "application/vnd.google-apps.folder" })).responseText).id;
   const name = v.title.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() + ".mp4";
   const to = (await post("upload/drive/v3/files?uploadType=resumable&fields=id,size,sha256Checksum", { name, parents: [folder], appProperties: { hub: v.id } }, { "X-Upload-Content-Type": MP4, "X-Upload-Content-Length": String(b.size) })).getResponseHeader("Location");
   if (!to || !new URL(to).hostname.endsWith(".googleapis.com")) throw new Error("Google Drive didn’t say where to send the file. Try again.");
   const r = await inPieces("drive", to, b, MP4, (p) => onPct(50 + p / 2)); if (!right(r, v.size ? v : { size: b.size })) { await gcall("drive", "DELETE", G + "drive/v3/files/" + r.id).catch(() => {}); throw new Error("Drive didn’t get the whole video, so the bad copy was removed. Tap Save again."); }
-  saved[v.id] = r;
+  saved[v.id] = r; room -= b.size;
 }
