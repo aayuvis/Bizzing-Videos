@@ -42,6 +42,8 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 
 **Never put pieces, covers or working files in Drive.** The chat's own Drive connection takes only about 7 MB a file, which is why the page does the saving.
 
+**Google Drive has its own guide in the page**, under Set up, with every step and Google's own button names (`studio/guide.js`). Send people to `…/studio/#drive`: it opens at the first step they haven't done. Links open the right Google project, because a Client ID starts with its project's number. If the Drive API is off, the page says so, opens the switch and keeps checking; it never shows Drive as connected until Google has answered.
+
 **If Google refuses the sign-in**, the page only learns that the window closed. It then lists what Google's window can say and the fix for each (`REFUSALS` in `studio/google.js`). Until Google lets the owner in, every video still has **Post it on YouTube yourself**: the file, the words and YouTube's upload page, with nothing to set up.
 
 **Which Drive:** the owner's own Gmail, never a work account. The page asks once, shows the address, and refuses any other account. Don't write the address in this repository: it is public.

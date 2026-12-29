@@ -1,7 +1,7 @@
 /* The screens: Plan, Videos, Results, Set up. */
 "use strict";
 const DAY = 864e5, PLACES = [["yt", "YouTube"], ["fb", "Facebook"], ["ig", "Instagram"]];
-let P = null, videos = [], busy = "", sure = false, view = "all", tab = "plan", picked = "", choose = null, asked = null, looks = null;
+let P = null, videos = [], busy = "", sure = false, view = "all", tab = "plan", picked = "", choose = null, asked = null, looks = null, lastProblem = "";
 const subject = (k) => P.subjects[k] ?? P.subjects.film;
 
 /* ---------- where each video is ---------- */
@@ -65,7 +65,8 @@ function places(v, date) {
 /** Where a set of videos would go now, in words. The channel's handle is there so nobody posts to the wrong one. */
 const NAMES = PLACES.filter(([k]) => k !== "ig"), goesTo = (w) => { const t = NAMES.filter(([k]) => w.some((v) => missing(v).includes(k))).map(([, n]) => n).join(" and "); return [t, channel?.handle ? t.replace("YouTube", `YouTube (${channel.handle})`) : t]; };
 /** Connects in one tap if this device has done it before; the first time, the steps are in Set up. */
-const quick = (k) => (goodId(clientId()) && (k !== "drive" || keep.get("drive-home")) ? go(k) : show("setup"));
+const quick = (k) => (goodId(clientId()) && (k !== "drive" || keep.get("drive-home")) ? go(k) : steps(k));
+function steps(k) { show("setup"); $("steps-" + k).open = true; $("acc-" + k).scrollIntoView({ block: "start" }); }
 /** What to do now: a heading, a line, the main button and a second one. Posting never waits for Drive. */
 function nextStep(d) {
   const w = [...d.plan.keys()], now = w.filter((v) => d.plan.get(v) === null), later = w.filter((v) => d.plan.get(v)), dates = later.map((v) => +d.plan.get(v)).sort((a, b) => a - b), u = unsaved();
@@ -139,7 +140,7 @@ function details(v, s, locked) {
 }
 async function saveAll() {
   if (busy) return; const w = unsaved(); let done = 0, trouble = ""; busy = `0 of ${w.length} saved.`;
-  for (const v of w) { v.doing = "Saving to your Drive"; v.pct = 0; paint(); try { await saveToDrive(v, (p) => bar(v, p)); busy = `${++done} of ${w.length} saved.`; letGo(v); } catch (e) { trouble = e.message; } v.doing = ""; v.pct = null; if (trouble) break; }
+  for (const v of w) { v.doing = "Saving to your Drive"; v.pct = 0; paint(); try { await saveToDrive(v, (p) => bar(v, p)); busy = `${++done} of ${w.length} saved.`; letGo(v); } catch (e) { trouble = lastProblem = e.message; } v.doing = ""; v.pct = null; if (trouble) break; }
   busy = ""; paint(); say(trouble ? `${count(done)} saved, then it stopped. ${trouble}` : `Done. ${count(done)} saved in “${FOLDER}”.`, !!trouble);
 }
 
@@ -154,7 +155,7 @@ async function send(only) {
   for (const [v, date] of w) {
     try {
       v.pct = 0; v.doing = "Getting the video"; paint(); const b = await film(v, (p) => bar(v, p)); if (!v.coverBlob && v.cover) v.coverBlob = await gitFile(v.cover).catch(() => null);
-      if (token.drive && !inDrive(v)) { v.pct = 0; v.doing = "Saving to your Drive"; paint(); try { await saveToDrive(v, (p) => bar(v, p)); } catch (e) { notes.push(`“${v.title}” isn’t in Drive yet: ${e.message}`); } }
+      if (token.drive && !inDrive(v)) { v.pct = 0; v.doing = "Saving to your Drive"; paint(); try { await saveToDrive(v, (p) => bar(v, p)); } catch (e) { lastProblem = e.message; notes.push(`“${v.title}” isn’t in Drive yet: ${e.message}`); } }
       for (const k of missing(v)) { v.pct = 0; v.doing = "Sending to " + (k === "yt" ? "YouTube" : "Facebook"); paint(); const r = await (k === "yt" ? toYouTube : toFacebook)(v, subject(v.subject), b, date, (p) => bar(v, p)); remember(v, k, r.id); notes.push(...r.notes.map((n) => `“${v.title}”: ${n}.`)); }
       done++; busy = `${done} of ${w.length} done.`; letGo(v);
     } catch (e) { trouble = e.message; }
@@ -167,10 +168,22 @@ window.addEventListener("beforeunload", (e) => { if (busy) e.preventDefault(); }
 /* ---------- two windows: sign-in refused, and posting without connecting ---------- */
 function sheet(title, ...kids) { document.querySelector("dialog")?.remove(); const d = el("dialog", { onclose: () => d.remove() }, el("h2", { textContent: title }), ...kids, el("div", { className: "row" }, el("button", { textContent: "Close", onclick: () => d.close() }))); document.body.append(d); d.showModal(); return d; }
 function whyNot(k, e) {
-  hush(); const d = sheet("Google didn’t let this page in", el("p", { textContent: e.message + " What did Google’s window say? Tap the line that matches to see the fix." }),
-    ...REFUSALS.map(([t, fix, to, addr]) => el("details", {}, el("summary", { textContent: t }), el("p", { textContent: fix }), addr ? address(location.origin) : "", to ? link(...to) : "")),
+  hush(); const d = sheet(e ? "Google didn’t let this page in" : "What did Google say?", el("p", { textContent: (e ? e.message + " What did Google’s window say? " : "") + "Tap the line that matches to see the fix." }),
+    ...REFUSALS.map(([t, fix, to, addr]) => el("details", {}, el("summary", { textContent: t }), el("p", { textContent: fix }), addr ? address(location.origin) : "", to ? link(cloud(to[0]), to[1]) : "")),
     el("p", { className: "hint", textContent: "Something else? Copy what the window said and paste it into the Bizzing Videos chat." }),
     el("div", { className: "row" }, el("button", { className: "go", textContent: "Try again", onclick: () => { d.close(); go(k, true); } }), k === "yt" && videos.some(can) ? el("button", { textContent: "Post without connecting", onclick: () => { d.close(); view = "all"; show("videos"); } }) : ""));
+}
+/** Google says the service is switched off. This opens the right switch, then keeps asking, so nobody has to sign in twice. */
+function switchOn(k, again) {
+  hush(); const [name, api] = SERVICE[k]; let over = false, asking = false;
+  const note = el("p", { className: "st", textContent: "Leave this open. It checks every ten seconds and carries on by itself." }); note.setAttribute("role", "status");
+  const check = async (tap) => { if (over || asking) return; asking = true; if (tap) note.textContent = "Checking"; try { const ok = await again(); over = true; d.close(); landed(k, ok); } catch (e) { if (!e.off) { over = true; d.close(); paint(); oops(e); } else if (tap) note.textContent = "Still off. After you press Enable, Google can take up to five minutes. This keeps checking."; } asking = false; };
+  const d = sheet(`Switch on the ${name}`, el("p", { textContent: `You’re signed in. Google just needs the ${name} switched on for this tool.` }), el("ol", {},
+    el("li", {}, el("p", { textContent: "Open the page. It goes straight to the right project." }), link(cloud("apis/library/" + api), "Open the " + name + " page", "b go")),
+    el("li", {}, el("p", { textContent: "Check the round picture in the top right corner is your own Gmail. If Google says you need more access, it’s the wrong account." })),
+    el("li", {}, el("p", {}, ...marked("Press the blue *Enable* button. It’s on when the button says *Manage*."))),
+    el("li", {}, el("p", { textContent: "Come back to this page." }), el("button", { textContent: "Check now", onclick: () => check(true) }))), note);
+  const t = setInterval(() => !document.hidden && check(), 10000); d.addEventListener("close", () => { over = true; clearInterval(t); });
 }
 /** Needs no Google set-up: the file, the words and YouTube’s own upload page. */
 function byHand(v) {
@@ -186,39 +199,49 @@ function byHand(v) {
 /* ---------- set up ---------- */
 const step = (title, how, ...links) => el("li", {}, el("h3", { textContent: title }), el("p", { textContent: how }), el("div", { className: "row" }, ...links));
 const address = (t) => el("p", { className: "copy" }, el("code", { textContent: t }), el("button", { textContent: "Copy", onclick: () => copy(t) }));
-function account(k, name, use, state, acts, first, steps) {
-  const det = el("details", { open: !!$("steps-" + k)?.open, id: "steps-" + k }, el("summary", { textContent: first }), el("ol", {}, ...steps));
+function account(k, name, use, state, acts, first, steps, after = "") {
+  const det = el("details", { open: $("steps-" + k)?.open ?? (k === "drive" && !keep.get("drive-home")), id: "steps-" + k }, el("summary", { textContent: first }), el("ol", {}, ...steps), after);
   return el("section", { className: "acc" + (state ? " on" : ""), id: "acc-" + k }, el("div", { className: "head" }, state?.pic ? el("img", { src: state.pic, alt: "", width: 48, height: 48, referrerPolicy: "no-referrer" }) : "", el("div", {}, el("h2", { textContent: name }), el("p", { className: "st", textContent: state ? state.text : use }))), el("div", { className: "row" }, ...acts), det);
 }
 const idBox = (id, label, value, hint, save_) => el("div", {}, el("label", { htmlFor: id, textContent: label }), el("input", { id, value, autocomplete: "off", spellcheck: false, data: { f: id }, onchange: (e) => save_(e.target.value.trim()) }), el("p", { className: "hint", textContent: hint }));
 async function go(k, change) {
-  const old = $("cid")?.value.trim(); if (old && k !== "fb") keep.set("client", old); const app = $("aid")?.value.trim(); if (app && k === "fb") keep.set("meta-app", app);
+  const old = ["cid", "cid2"].map((i) => $(i)?.value.trim()).find((x) => x && x !== clientId()); if (old && k !== "fb") keep.set("client", old); const app = $("aid")?.value.trim(); if (app && k === "fb") keep.set("meta-app", app);
+  if (k === "drive" && !goodId(clientId())) { steps(k); return say("These steps come first. They’re done once."); }
   try {
-    if (k === "fb") { const t = await metaSignIn(), l = await loadPages(t); if (l.length > 1) { choose = l; paint(); return $("acc-fb").scrollIntoView({ block: "start" }); } fb = l[0]; await loadMeta(); } else if (k === "yt") { await signIn(k, change); await loadChannel(); } else if (!(await pickDrive(change))) return;
-    paint(); say(k === "fb" ? `Connected to ${fb.name}.` : k === "yt" ? `Connected to ${channel.name}${channel.handle ? ", " + channel.handle : ""}.` : `Connected to the Drive of ${keep.get("drive-home")}.`);
-  } catch (e) { paint(); if (e.refused) whyNot(k, e); else oops(e); }
+    if (k === "fb") { const t = await metaSignIn(), l = await loadPages(t); if (l.length > 1) { choose = l; paint(); return $("acc-fb").scrollIntoView({ block: "start" }); } fb = l[0]; await loadMeta(); } else if (k === "yt") { await signIn(k, change); await loadChannel(); } else return landed(k, await pickDrive(change));
+    landed(k, true);
+  } catch (e) { lastProblem = e.message; paint(); if (e.refused) whyNot(k, e); else if (e.off) switchOn(k, e.again ?? (() => loadChannel().then(() => true))); else oops(e); }
+}
+/** Connected, or, for a Drive this device hasn't seen before, waiting for a yes. */
+function landed(k, ok) {
+  paint(); if (!ok) return $("acc-drive").scrollIntoView({ block: "start" });
+  say(k === "fb" ? `Connected to ${fb.name}.` : k === "yt" ? `Connected to ${channel.name}${channel.handle ? ", " + channel.handle : ""}.` : `Connected to the Drive of ${keep.get("drive-home")}.`);
 }
 /** The first time, and whenever the account changes, it asks before anything is saved. After that, no other account gets in. */
-async function pickDrive(change) {
-  const home = keep.get("drive-home"); asked = null; token.drive = ""; await signIn("drive", change || !home); const who = await whoseDrive();
-  if (who === home) { await loadDrive(); return true; }
-  const t = token.drive; token.drive = ""; if (home && !change) throw new Error(`That’s the Drive of ${who}. Your videos go to ${home}. Connect again and pick that one.`);
-  asked = { who, t }; paint(); $("acc-drive").scrollIntoView({ block: "start" }); return false;
+async function pickDrive(change) { asked = null; token.drive = ""; await signIn("drive", change || !keep.get("drive-home")); const t = token.drive; token.drive = ""; return enterDrive(t, change); }
+/** Nothing counts as connected until Google has answered. Before that, a switched-off service looked like an open Drive. */
+async function enterDrive(t, change) {
+  const home = keep.get("drive-home"); let a; try { a = await aboutDrive(t); } catch (e) { throw Object.assign(e, { again: () => enterDrive(t, change) }); }
+  if (a.who === home) { await openDrive(t, a.room); return true; }
+  if (home && !change) throw new Error(`That’s the Drive of ${a.who}. Your videos go to ${home}. Connect again and pick that one.`);
+  asked = { who: a.who, room: a.room, t }; return false;
 }
-async function useDrive() { const { who, t } = asked; asked = null; token.drive = t; keep.set("drive-home", who); try { await loadDrive(); say(`Connected to the Drive of ${who}.`); } catch (e) { oops(e); } paint(); }
+async function openDrive(t, free) { token.drive = t; try { await loadDrive(); room = free; } catch (e) { token.drive = ""; throw e; } }
+async function useDrive() { const { who, t, room: free } = asked; asked = null; try { await openDrive(t, free); keep.set("drive-home", who); openStep = null; landed("drive", true); } catch (e) { lastProblem = e.message; paint(); oops(e); } }
+const space = () => { const need = total(unsaved()); return room === Infinity ? "" : need > room ? ` It has ${size(room)} free, and the videos still to save need ${size(need)}. Make space, or get more at one.google.com/storage.` : ` ${size(room)} free.`; };
 function paintSetup() {
-  if (["cid", "aid"].includes(document.activeElement?.id)) return;
+  if (["cid", "cid2", "aid"].includes(document.activeElement?.id)) return;
   const origin = location.origin, back = new URL("signed-in.html", location.href).href, id = clientId(), con = (k, on_, t) => [el("button", { className: on_ ? "" : "go", textContent: on_ ? "Switch " + t : "Connect " + t, data: { f: "go-" + k }, onclick: () => go(k, !!on_) })];
-  const gid = idBox("cid", "Google Client ID", id, id ? "Found on this device. It’s the same one Uprooters Studio uses." : "It’s a name for this tool, not a password. Never paste a “client secret” here.", (t) => { if (/^GOCSPX/i.test(t)) { $("cid").value = ""; return say("That’s the client secret. Don’t share it. Copy the Client ID instead."); } keep.set("client", t); if (goodId(t)) gsi().catch(() => {}); });
+  const gid = (box) => idBox(box, "Google Client ID", id, id ? "Found on this device. It’s the same one Uprooters Studio uses." : "It’s a name for this tool, not a password. Never paste a “client secret” here.", (t) => { if (/^GOCSPX/i.test(t)) { $(box).value = ""; return say("That’s the client secret. Don’t share it. Copy the Client ID instead."); } keep.set("client", t); if (goodId(t)) { gsi().catch(() => {}); openStep = null; } else if (t) say("That doesn’t look like a Client ID. It ends in .apps.googleusercontent.com."); setTimeout(paint); });
   $("accounts").replaceChildren(
     account("yt", "YouTube", "Where the videos are posted, one playlist for each subject.", channel && { pic: channel.pic, text: `Connected to ${channel.name}${channel.handle ? ", " + channel.handle : ""}. Wrong channel? Press Switch channel.` }, con("yt", channel, channel ? "channel" : "YouTube"), "First time? Do these steps", [
       step("Make the Bizzing Hive channel", "Sign in to YouTube with your personal account. Press Create a channel and call it Bizzing Hive. It sits beside your own channel. The handle can be anything: this page follows the channel you pick, and shows its handle before you send.", link("https://www.youtube.com/channel_switcher", "Open YouTube channels")),
-      step("Switch on the free services", "Use the same Google project as Uprooters Studio. Open each link and press Enable.", link("https://console.cloud.google.com/apis/library/youtube.googleapis.com", "YouTube Data API"), link("https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com", "YouTube Analytics API"), link("https://console.cloud.google.com/apis/library/drive.googleapis.com", "Google Drive API")),
-      step("Let your Gmail in", "Open Audience. Under Test users, add the Gmail address you use for YouTube and Drive, if it isn’t there.", link("https://console.cloud.google.com/auth/audience", "Open Audience")),
-      el("li", {}, el("h3", { textContent: "Check the Client ID" }), gid, el("p", { className: "hint", textContent: "No Client ID yet? Create one as a Web application and add this address under Authorized JavaScript origins:" }), address(origin), link("https://console.cloud.google.com/auth/clients", "Open Google clients")),
+      step("Switch on the free services", "Use the same Google project as Uprooters Studio. Open each link and press Enable.", link(cloud("apis/library/youtube.googleapis.com"), "YouTube Data API"), link(cloud("apis/library/youtubeanalytics.googleapis.com"), "YouTube Analytics API"), link(cloud("apis/library/drive.googleapis.com"), "Google Drive API")),
+      step("Let your Gmail in", "Open Audience. Under Test users, add the Gmail address you use for YouTube and Drive, if it isn’t there.", link(cloud("auth/audience"), "Open Audience")),
+      el("li", {}, el("h3", { textContent: "Check the Client ID" }), gid("cid"), el("p", { className: "hint", textContent: "No Client ID yet? Create one as a Web application and add this address under Authorized JavaScript origins:" }), address(origin), link(cloud("auth/clients"), "Open Google clients")),
       step("Press Connect YouTube", "Pick the Bizzing Hive channel, not your own name. Google will say it hasn’t checked this app. It’s your app, so press Continue."),
     ]),
-    account("drive", "Google Drive", "Where each finished video is saved, as one file.", token.drive && { text: `Connected to the Drive of ${keep.get("drive-home")}. ${count(Object.keys(saved).length)} saved.` }, asked ? [el("p", { className: "ask" }, "Save your videos in the Drive of ", el("b", { textContent: asked.who }), "?"), el("button", { className: "go", textContent: "Yes, save here", data: { f: "driveyes" }, onclick: useDrive }), el("button", { textContent: "No, pick another", data: { f: "driveno" }, onclick: () => go("drive", true) })] : [...con("drive", token.drive, token.drive ? "account" : "Google Drive"), token.drive ? el("button", { textContent: "Refresh", data: { f: "again" }, onclick: () => Promise.all([loadVideos(), loadDrive()]).then(() => { paint(); say(`${count(videos.length)} found.`); }, (e) => say(e.message)) }) : ""], "First time? Do these steps", [step("Switch on Google Drive", "Use the same Google project as Uprooters Studio. Open the link and press Enable.", link("https://console.cloud.google.com/apis/library/drive.googleapis.com", "Google Drive API")), step("Let your Gmail in", "Under Test users, add your Gmail address, if it isn’t there.", link("https://console.cloud.google.com/auth/audience", "Open Audience")), step("Press Connect Google Drive, and pick your own Gmail account", "Not a work account, and not the channel. This page then asks you to confirm the address, and refuses any other account after that."), step("What it can see", "Only the videos it saves. It can’t open anything else in your Drive.")]),
+    account("drive", "Google Drive", "Where each finished video is saved, as one file.", token.drive && { text: `Connected to the Drive of ${keep.get("drive-home")}. ${count(Object.keys(saved).length)} saved.${space()}` }, asked ? [el("p", { className: "ask" }, "Save your videos in the Drive of ", el("b", { textContent: asked.who }), "?"), el("button", { className: "go", textContent: "Yes, save here", data: { f: "driveyes" }, onclick: useDrive }), el("button", { textContent: "No, pick another", data: { f: "driveno" }, onclick: () => go("drive", true) })] : [...con("drive", token.drive, token.drive ? "account" : "Google Drive"), token.drive ? el("button", { textContent: "Refresh", data: { f: "again" }, onclick: () => Promise.all([loadVideos(), loadDrive()]).then(() => { paint(); say(`${count(videos.length)} found.`); }, (e) => say(e.message)) }) : ""], "Set it up, step by step", driveSteps(() => gid("cid2")), driveHelp()),
     account("fb", "Facebook and Instagram", "Where parents find the apps.", fb && { pic: fb.pic, text: `Connected to ${fb.name}` + (fb.ig ? ` and @${fb.ig.username}` : ". No Instagram account is linked to this Page yet.") }, choose ? [el("p", { textContent: "Which Page?" }), ...choose.map((p) => el("button", { textContent: p.name, onclick: () => { fb = p; choose = null; loadMeta().then(() => { paint(); say(`Connected to ${fb.name}.`); }, (e) => { say(e.message); paint(); }); } }))] : con("fb", fb, fb ? "Page" : "Facebook"), "First time? Do these steps", [
       step("Make the Page and the Instagram account", "Make a Facebook Page called Bizzing Hive. In Instagram, switch the account to Professional, then link it to the Page.", link("https://www.facebook.com/pages/create", "Create a Page"), link("https://www.facebook.com/settings/?tab=linked_instagram", "Link Instagram")),
       step("Make a free Meta app", "Create an app and choose the use case for managing a Page. Add the Instagram one too if it’s offered. Name it Bizzing Hive Studio.", link("https://developers.facebook.com/apps/creation/", "Create the app")),
@@ -259,5 +282,7 @@ document.querySelectorAll("nav button").forEach((b) => { b.onclick = () => { pic
 $("time").value = keep.get("time") || "16:00"; $("time").onchange = () => { keep.set("time", $("time").value); paint(); }; $("from").onchange = paint;
 $("ask").onclick = () => { const t = $("idea").value.trim(); if (!t) return say("Write what the video should be about."); copy(request($("isub").value, t, ""), "Copied. Paste it into the Bizzing Videos chat."); };
 $("add").onclick = () => { const f = $("file").files[0], t = $("nt").value.trim(); if (!f || !t) return say("Choose a file and give it a title."); videos.push({ ...ready({ id: "own-" + Date.now(), title: t, desc: $("nd").value, subject: $("ns").value, ai: false }), own: true, blob: f, size: f.size, src: URL.createObjectURL(f) }); $("file").value = $("nt").value = $("nd").value = ""; paint(); say("Added to the list."); };
-Promise.all([fetch("plan.json").then((r) => r.json()), fetch("styles.json").then((r) => r.json()).catch(() => null)]).then(([p, s]) => { P = p; looks = s; for (const id of ["isub", "ns"]) $(id).append(...Object.entries(p.subjects).map(([k, s]) => el("option", { value: k, textContent: s.name }))); show(picked || (clientId() || appId() ? "plan" : "setup")); return loadVideos().then(paint, (e) => say(e.message)); }).catch(() => say("The plan didn’t load. Reload the page."));
+Promise.all([fetch("plan.json").then((r) => r.json()), fetch("styles.json").then((r) => r.json()).catch(() => null)]).then(([p, s]) => { P = p; looks = s; for (const id of ["isub", "ns"]) $(id).append(...Object.entries(p.subjects).map(([k, s]) => el("option", { value: k, textContent: s.name }))); show(picked || (clientId() || appId() ? "plan" : "setup")); aim(); return loadVideos().then(paint, (e) => say(e.message)); }).catch(() => say("The plan didn’t load. Reload the page."));
+/** A link ending in #drive or #youtube opens those steps. */
+function aim() { const k = { "#drive": "drive", "#youtube": "yt" }[location.hash]; if (k && P) steps(k); } addEventListener("hashchange", aim);
 if (clientId()) gsi().catch(() => {});   // ready before the tap, so the browser lets Google's window open

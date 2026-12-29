@@ -25,7 +25,8 @@ export async function fake(page, o = {}) {
     if (q.method() === "OPTIONS") return r.fulfill({ status: 204, headers: cors });
     if (p.includes("/drive/")) {
       if (q.headers().authorization !== "Bearer D") return json({ error: { message: "wrong sign-in for Drive" } }, 403);
-      if (p.endsWith("/about")) return json({ user: { emailAddress: o.who?.shift() ?? "you@example.com" } });
+      log.drive = (log.drive ?? 0) + 1; if (o.off > 0) { o.off--; return json({ error: { code: 403, message: "Google Drive API has not been used in project 123 before or it is disabled.", errors: [{ reason: "accessNotConfigured", domain: "usageLimits" }], status: "PERMISSION_DENIED", details: [{ "@type": "type.googleapis.com/google.rpc.Help" }, { reason: "SERVICE_DISABLED", metadata: { service: "drive.googleapis.com", consumer: "projects/123" } }] } }, 403); }
+      if (p.endsWith("/about")) return json({ user: { emailAddress: o.who?.shift() ?? "you@example.com" }, ...(o.quota_ ? { storageQuota: o.quota_ } : {}) });
       if (q.method() === "DELETE") { log.removed.push(p); return r.fulfill({ status: 204, headers: cors }); }
       if (post && p.includes("/upload/")) { log.saved.push(q.postDataJSON()); session = "drive"; return json({}, 200, { Location: "https://www.googleapis.com/upload/drive/v3/files?upload_id=1" }); }
       if (post) { log.made.push(q.postDataJSON()); return json({ id: "FOLDER" }); }
