@@ -180,7 +180,7 @@ function switchOn(k, again) {
   const check = async (tap) => { if (over || asking) return; asking = true; if (tap) note.textContent = "Checking"; try { const ok = await again(); over = true; d.close(); landed(k, ok); } catch (e) { if (!e.off) { over = true; d.close(); paint(); oops(e); } else if (tap) note.textContent = "Still off. After you press Enable, Google can take up to five minutes. This keeps checking."; } asking = false; };
   const d = sheet(`Switch on the ${name}`, el("p", { textContent: `You’re signed in. Google just needs the ${name} switched on for this tool.` }), el("ol", {},
     el("li", {}, el("p", { textContent: "Open the page. It goes straight to the right project." }), link(cloud("apis/library/" + api), "Open the " + name + " page", "b go")),
-    el("li", {}, el("p", { textContent: "Check the round picture in the top right corner is your own Gmail. If Google says you need more access, it’s the wrong account." })),
+    el("li", {}, el("p", { textContent: "Check the round picture in the top right corner is your own Gmail. If Google says you need more access, it’s the wrong account." }), el("details", {}, el("summary", { textContent: "It asks which project" }), el("p", { textContent: WHICH(project()) }))),
     el("li", {}, el("p", {}, ...marked("Press the blue *Enable* button. It’s on when the button says *Manage*."))),
     el("li", {}, el("p", { textContent: "Come back to this page." }), el("button", { textContent: "Check now", onclick: () => check(true) }))), note);
   const t = setInterval(() => !document.hidden && check(), 10000); d.addEventListener("close", () => { over = true; clearInterval(t); });
