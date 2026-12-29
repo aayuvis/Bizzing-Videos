@@ -36,6 +36,10 @@ function diary() {
 const styleLine = (k) => { const s = looks?.subjects.find((x) => x.id === k); return s ? ` Style: ${s.styles.map((x) => `${x.name} (${x.when.toLowerCase().replace("india", "India")})`).join(" or ")}.` : ""; };
 const request = (k, title, note) => `Make a Bizzing Hive video. Subject: ${subject(k).name}. Idea: ${title}${/[.?!]$/.test(title) ? "" : "."}${note ? " " + note : ""}${styleLine(k)} Follow hub/README.md: check every fact, write it the way a person would tell it, show me the script and stills, then render it and send it to the Studio page.`;
 
+/** The long lessons, one each Sunday. Each says what a child can do afterwards, and borrows the styles of its own subject. */
+const made = (l) => videos.find((v) => same(v.title) === same(l.title) || v.idea === l.title), lessonIdea = (l) => [l.title, `It’s a long lesson, 7 to 9 minutes, for ${l.grades[0].toLowerCase() + l.grades.slice(1)}, and it goes out on ${new Date(l.day + "T00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}. Afterwards a child can ${l.can}. ${l.note} Its subject is ${subject(l.subject).name}.${styleLine(l.subject)}`];
+const nextLesson = (day) => { const todo = (P.lessons ?? []).filter((l) => !made(l)); return todo.find((l) => l.day === day) ?? todo.find((l) => l.day < day); };
+
 /* ---------- pictures and players ---------- */
 function cover(v) {
   const s = v.subject ? subject(v.subject) : { colour: "#d9cfe6", name: "" }, i = el("img", { alt: "", className: "pic", loading: "lazy", hidden: !v.cover }), box = el("div", { className: "cover " + (v.kind === "film" ? "wide" : "tall") }, i); box.style.setProperty("--c", s.colour); if (v.cover) i.src = GIT + v.cover;
@@ -82,7 +86,7 @@ function nextStep(d) {
   return ["All set", "The next two weeks are full.", null];
 }
 function gaps(d) {
-  const used = {}, out = [], day0 = new Date(); for (let i = 0; i < 14; i++) { const date = at(new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i)), k = P.week[date.getDay()]; if (date < Date.now() || d.days.has(ymd(date))) continue; const list = P.ideas[k].filter(([t]) => !videos.some((v) => same(v.title) === same(t) || v.idea === t)); const n = used[k] = (used[k] ?? -1) + 1; if (list.length) out.push({ date, k, idea: list[n % list.length] }); } return out;
+  const used = {}, out = [], day0 = new Date(); for (let i = 0; i < 14; i++) { const date = at(new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i)), k = P.week[date.getDay()]; if (date < Date.now() || d.days.has(ymd(date))) continue; const lesson = k === "film" && nextLesson(ymd(date)); if (lesson) { out.push({ date, k, idea: lessonIdea(lesson), lesson }); continue; } const list = P.ideas[k].filter(([t]) => !videos.some((v) => same(v.title) === same(t) || v.idea === t)); const n = used[k] = (used[k] ?? -1) + 1; if (list.length) out.push({ date, k, idea: list[n % list.length] }); } return out;
 }
 function paint() {
   if (!P) return; const d = diary(), had = document.activeElement?.dataset?.f, [h, p, b, b2] = nextStep(d);
@@ -97,10 +101,11 @@ function paintPlan(d) {
     const date = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i), k = P.week[date.getDay()], has = d.days.get(ymd(date)) ?? [], hole = holes.find((g) => ymd(g.date) === ymd(date)), label = el("div", { className: "date" }, el("b", { textContent: i === 0 ? "Today" : i === 1 ? "Tomorrow" : date.toLocaleDateString("en-US", { weekday: "long" }) }), el("span", { textContent: date.toLocaleDateString("en-US", { month: "short", day: "numeric" }) }));
     const row = el("article", { className: "day" + (has.length ? " full" : ""), data: { day: ymd(date) } }, label);
     if (has.length) for (const { v, state } of has) row.append(cover(v), el("div", {}, v.subject ? chip(v.subject) : "", el("h3", { textContent: v.title }), el("p", { className: "st", textContent: (state === "planned" ? "Scheduled" : "Ready to send") + (v.other ? "" : ", " + length(v.sec)) }), v.other ? "" : places(v, date)));
-    else { const e = el("div", { className: "cover empty" }); e.style.setProperty("--c", subject(k).colour); row.append(e, el("div", {}, chip(k), el("h3", { textContent: hole ? hole.idea[0] : i === 0 ? "Nothing planned for today" : "Pick an idea below" }), el("p", { className: "hint", textContent: hole ? hole.idea[1] : "" }), hole ? el("button", { textContent: "Copy the request for Claude", data: { f: "ask" + i }, onclick: () => copy(request(hole.k, ...hole.idea), "Copied. Paste it into the Bizzing Videos chat.") }) : "")); }
+    else { const e = el("div", { className: "cover empty" }); e.style.setProperty("--c", subject(k).colour); row.append(e, el("div", {}, chip(k), el("h3", { textContent: hole ? hole.idea[0] : i === 0 ? "Nothing planned for today" : "Pick an idea below" }), el("p", { className: "hint", textContent: hole?.lesson ? `Long lesson. ${hole.lesson.grades}. Afterwards a child can ${hole.lesson.can}.` : hole ? hole.idea[1] : "" }), hole ? el("button", { textContent: "Copy the request for Claude", data: { f: "ask" + i }, onclick: () => copy(request(hole.k, ...hole.idea), "Copied. Paste it into the Bizzing Videos chat.") }) : "")); }
     rows.push(row);
   }
   $("days").replaceChildren(...rows);
+  $("lessons").replaceChildren(...(P.lessons ?? []).map((l) => el("article", { className: "lesson" }, el("div", { className: "date" }, el("b", { textContent: new Date(l.day + "T00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) }), el("span", { textContent: "Sunday" })), el("div", {}, chip(l.subject), " ", el("span", { className: "hint", textContent: l.grades }), el("h3", { textContent: l.title }), el("p", { textContent: `Afterwards a child can ${l.can}.` }), el("p", { className: "hint", textContent: l.note })), made(l) ? el("p", { className: "st", textContent: "Made" }) : el("button", { textContent: "Copy the request", aria: { label: "Copy the request for " + l.title }, data: { f: "lesson" + l.day }, onclick: () => copy(request("film", ...lessonIdea(l)), "Copied. Paste it into the Bizzing Videos chat.") }))));
 }
 const look = (pic, name, line) => el("figure", {}, el("img", { src: `styles/${pic}.webp`, alt: "", width: 360, height: 450, loading: "lazy" }), el("figcaption", {}, el("b", { textContent: name }), el("span", { textContent: line })));
 function paintStyles() {

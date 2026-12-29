@@ -19,8 +19,9 @@ def faults(text):
     out = [f"{why}: “{m.group(0).strip()[:70]}”" for rx, why in RULES for m in re.finditer(rx, text)]; S = [s.strip() for s in re.findall(r"[^.!?]+[.!?]+", re.sub(r"\b([A-Z])\.(?= )|(?<=\d)\.(?=\d)", r"\1", text)) if s.strip()]; n = [len(s.split()) for s in S]
     if S:
         q = sum(s.endswith("?") for s in S); short = [s for s, k in zip(S, n) if k <= 3]
-        if q > 1: out.append(f"{q} questions: one is plenty")
-        if len(short) > 2: out.append("chopped into scraps: " + " / ".join(short[:5]))
+        long = max(1, sum(n) / 160)     # the limits below are for a Short; a lesson of ten minutes gets them once for every minute, and may ask the child things
+        if q > max(1, long): out.append(f"{q} questions: one a minute is plenty")
+        if len(short) > 2 * long: out.append("chopped into scraps: " + " / ".join(short[:5]))
         if len(S) > 5 and max(n) - min(n) < 9: out.append("every sentence is about as long as the next")
         if len(S) > 5 and sum(n) / len(S) < 9.5: out.append(f"sentences average {sum(n) / len(S):.1f} words: join some up, the way people talk")
         if sum(s.endswith("!") for s in S) > 2: out.append("more than two exclamation marks")

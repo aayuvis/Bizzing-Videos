@@ -50,6 +50,19 @@ Every weekday has a subject: Monday Bee, Tuesday English, Wednesday Maths, Thurs
 
 A Short is 1080 x 1920, H.264, AAC. Keep faces and words between 8% and 78% of the height: each app covers the bottom with its buttons.
 
+## Long lessons (Sundays)
+
+On 28 December 2026 the owner asked for the long films to teach. The first list was mostly stories. The twenty that replaced it are in `studio/plan.json` under `lessons`, and the Studio's Plan tab shows them.
+
+- **One skill for each film**, and `can` says it: "Afterwards a child can…". If the end of the film doesn't deliver that sentence, it isn't finished.
+- **7 to 9 minutes, about 1,000 to 1,250 words** at the 150 words a minute our narrator speaks, and room for the pauses. Match the grade in the plan.
+- **The order that works:** say what they'll be able to do, teach one small step, show it, let them try it, give the answer. Show the mistake most children make and why. Three to try at the end, then how to practise it this week. `films/twenty-one-times-tables/script.txt` is the pattern.
+- **Leave real time to think.** After each question put five silent seconds in the voice with `engine/pause.py`, and show only the question. The answer never appears on screen before the narrator gives it.
+- **Check every sum and answer with code**, and make the picture do the working (144 boxes that really cross out), so a wrong number can't be drawn.
+- **Styles come from the lesson's own subject.** Use the ending every video has.
+- **Hindi letters, words and numbers are read by a real person.** Bizzing India's rule: nothing a child will copy is made by a machine. Set the script properly, and never let Hindi stand for all of India.
+- A lesson gives three or four Shorts, cut with `engine/cut.py`.
+
 ## Rules that hold for every video
 
 - **No generated video.** Pictures are drawn once, then moved by code, so a word on screen is always spelled right.
