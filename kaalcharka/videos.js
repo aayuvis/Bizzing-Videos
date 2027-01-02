@@ -30,7 +30,9 @@ desc:'From the title song of KaalCharka.'+end+t+' #HindiRock #Shorts'},
 {id:'short-dost',short:true,pin:'What did you call your imaginary friend?',rel:'KaalCharka | Official Trailer (after 15 January: Episode 1)',file:'kaalcharka-short-dost.mp4',title:'Who is he talking to? | KaalCharka #Shorts',at:'2027-01-11T18:00:00-08:00',sec:26,ai:false,music:false,
 desc:'“Maa, one more plate. For him. He’s hungry too.” Dinner at Dhruv’s house, from Episode 1.'+end+t+' #AnimatedSeries #Shorts'},
 {id:'short-saans',short:true,pin:'Who would you show this to?',rel:'Ek Saans | KaalCharka Love Song',file:'kaalcharka-short-saans.mp4',title:'She said hello to Saturn | Ek Saans | KaalCharka #Shorts',at:'2027-01-14T18:00:00-08:00',sec:37,ai:true,music:true,
-desc:'Dhruv, Meher and an old telescope. From the love song of KaalCharka.'+end+t+' #Sufi #Shorts'}]})();
+desc:'Dhruv, Meher and an old telescope. From the love song of KaalCharka.'+end+t+' #Sufi #Shorts'},
+{id:'short-soja',short:true,pin:'Which song did your mother sing to you?',rel:'So Ja | KaalCharka Lullaby',file:'kaalcharka-short-soja.mp4',title:'The moon in a bowl of kheer | So Ja | KaalCharka #Shorts',at:'2027-01-12T18:00:00-08:00',sec:29,ai:true,music:true,
+desc:'Kheer, mango pickle and a sky full of stories. From the lullaby of KaalCharka.'+end+t+' #Lori #Lullaby #Shorts'}]})();
 
 window.CHANNEL={
 "name": "Vish Universe",
