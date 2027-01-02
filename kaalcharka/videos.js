@@ -1,14 +1,15 @@
 // What goes on the Vish Universe channel. at = release time with its zone; file = name of the video on your computer
-window.VIDEOS=(()=>{const end=`
+window.VIDEOS=(()=>{const own=`
+
+© 2027 A Vish / Vish Universe. All rights reserved. KaalCharka, including its story, characters, script, lyrics, songs and films, may not be copied, re-uploaded, dubbed, edited, monetised or used to train AI without written permission. Registration filed with the U.S. Copyright Office for the original short story and the lyrics of So Ja and Toota Taara. We monitor for copies and will pursue takedowns, copyright strikes and legal action. For licensing or permission, contact us through this channel.`,
+end=`
 
 KaalCharka, Episode 1: Friday 15 January, 6:00 PM Pacific. In India: Saturday 16 January, 7:30 AM.
 
 Written and directed by A Vish
 Lyrics by A Vish
 
-Pictures, voices and music made with AI, directed shot by shot.
-
-© 2027 A Vish / Vish Universe. All rights reserved. KaalCharka, including its story, characters, script, lyrics, songs and films, may not be copied, re-uploaded, dubbed, edited, monetised or used to train AI without written permission. We monitor for copies and will pursue takedowns, copyright strikes and legal action. For licensing or permission, contact us through this channel.`,
+Pictures, voices and music made with AI, directed shot by shot.${own}`,
 t='\n\n#KaalCharka #HindiSciFi #IndianAnimation';
 return[
 {id:'trailer',pin:'Nine hours until dawn. What would you tell? Episode 1: Friday 15 January, 6:00 PM Pacific. Saturday 16 January, 7:30 AM in India.',rel:'Episode 1 and Subscribe',file:'kaalcharka-ep1-trailer.mp4',title:'KaalCharka | Official Trailer | Hindi Sci-Fi Animated Series',at:'2027-01-04T18:00:00-08:00',sec:119,ai:false,music:false,
@@ -22,9 +23,9 @@ desc:`The moon in a steel bowl, pickled stars, crickets in a band and a wedding 
 {id:'saans',page:1,pin:'Who would you show Saturn to?',rel:'Episode 1 and Subscribe',file:'kaalcharka-ep1-saans.mp4',title:'Ek Saans | KaalCharka Love Song | Hindi Sufi',at:'2027-01-13T18:00:00-08:00',sec:78,ai:true,music:true,
 desc:`Dhruv, Meher, an old telescope and Saturn.`+end+t+' #Sufi'},
 {id:'ep1',pin:'What did you promise your father? Tell me below. Episode 2 is on its way.',rel:'Trailer of Episode 2 when it is there, and Subscribe',file:'KaalCharka-Episode-1-HD.mp4',title:'KaalCharka | Episode 1: Papa, main wahan jaaunga | Hindi Sci-Fi Series',at:'2027-01-15T18:00:00-08:00',sec:1820,ai:false,music:false,
-desc:`In a snowbound village an old prisoner asks for one night. Nine hours. In that night he tells the story of Dhruv: the boy who heard the stars breathe, the father who carried him across a railway bridge, the telescope made of umbrellas, and the girl who said hello to Saturn.\n\nEpisode 1 of 8.\n\nWritten and directed by A Vish\nLyrics by A Vish\n\nPictures, voices and music made with AI, directed shot by shot.`+t},
+desc:`In a snowbound village an old prisoner asks for one night. Nine hours. In that night he tells the story of Dhruv: the boy who heard the stars breathe, the father who carried him across a railway bridge, the telescope made of umbrellas, and the girl who said hello to Saturn.\n\nEpisode 1 of 8.\n\nWritten and directed by A Vish\nLyrics by A Vish\n\nPictures, voices and music made with AI, directed shot by shot.${own}`+t},
 {id:'ep1-en',srt:'kaalcharka-ep1-english.srt',pin:'Prefer Hindi? The original is on the channel.',rel:'Trailer of Episode 2 when it is there, and Subscribe',file:'kaalcharka-ep1-english.mp4',title:'KaalCharka | Episode 1 in English: Papa, I Will Go There | Indian Sci-Fi Series',at:'2027-01-16T18:00:00-08:00',sec:1820,ai:false,music:false,
-desc:`In a snowbound village an old prisoner asks for one night. Nine hours. In that night he tells the story of Dhruv: the boy who heard the stars breathe, the father who carried him across a railway bridge, the telescope made of umbrellas, and the girl who said hello to Saturn.\n\nEpisode 1 of 8, English version. The songs stay in Hindi.\n\nWritten and directed by A Vish\nLyrics by A Vish\n\nPictures, voices and music made with AI, directed shot by shot.\n\n#KaalCharka #IndianSciFi #IndianAnimation`},
+desc:`In a snowbound village an old prisoner asks for one night. Nine hours. In that night he tells the story of Dhruv: the boy who heard the stars breathe, the father who carried him across a railway bridge, the telescope made of umbrellas, and the girl who said hello to Saturn.\n\nEpisode 1 of 8, English version. The songs stay in Hindi.\n\nWritten and directed by A Vish\nLyrics by A Vish\n\nPictures, voices and music made with AI, directed shot by shot.${own}\n\n#KaalCharka #IndianSciFi #IndianAnimation`},
 {id:'short-trailer',short:true,pin:'Would you run towards it or away from it?',rel:'KaalCharka | Official Trailer',file:'kaalcharka-short-trailer.mp4',title:'He promised his father the stars | KaalCharka #Shorts',at:'2027-01-05T18:00:00-08:00',sec:36,ai:false,music:false,
 desc:'Nine hours until dawn. One story, kept for ten years.'+end+t+' #Trailer #Shorts'},
 {id:'short-toota',short:true,pin:'Loud enough?',rel:'Toota Taara | KaalCharka Title Song',file:'kaalcharka-short-toota.mp4',title:'Toota Taara: a star breaks | KaalCharka #Shorts',at:'2027-01-08T18:00:00-08:00',sec:28,ai:true,music:true,
