@@ -1,7 +1,7 @@
 // What goes on the Vish Universe channel. at = release time with its zone; file = name of the video on your computer
 window.VIDEOS=(()=>{const own=`
 
-© 2027 A Vish / Vish Universe. All rights reserved. KaalCharka, including its story, characters, script, lyrics, songs and films, may not be copied, re-uploaded, dubbed, edited, monetised or used to train AI without written permission. Registration filed with the U.S. Copyright Office for the original short story and the lyrics of So Ja and Toota Taara. We monitor for copies and will pursue takedowns, copyright strikes and legal action. For licensing or permission, contact us through this channel.`,
+© 2027 A Vish / Vish Universe. All rights reserved. KaalCharka, including its story, characters, script, lyrics, songs and films, may not be copied, re-uploaded, dubbed, edited, monetised or used to train AI without written permission. Registration filed with the U.S. Copyright Office for the original short story and the lyrics of So Ja, Toota Taara and Bhaag Bhaag. We monitor for copies and will pursue takedowns, copyright strikes and legal action. For licensing or permission, contact us through this channel.`,
 end=`
 
 KaalCharka, Episode 1: Friday 15 January, 6:00 PM Pacific. In India: Saturday 16 January, 7:30 AM.
