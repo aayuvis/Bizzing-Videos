@@ -8,5 +8,5 @@ window.UPDATED={
  "kaalcharka-short-toota.mp4": 1798847718951,
  "kaalcharka-short-trailer.mp4": 1798848317627,
  "kaalcharka-short-dost.mp4": 1798847718939,
- "kaalcharka-short-soja.mp4": 1798860047379
+ "kaalcharka-short-soja.mp4": 1798860304515
 };
