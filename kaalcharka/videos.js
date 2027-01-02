@@ -6,7 +6,9 @@ KaalCharka, Episode 1: Friday 15 January, 6:00 PM Pacific. In India: Saturday 16
 Written and directed by A Vish
 Lyrics by A Vish
 
-Pictures, voices and music made with AI, directed shot by shot.`,
+Pictures, voices and music made with AI, directed shot by shot.
+
+© 2027 A Vish / Vish Universe. All rights reserved. KaalCharka, including its story, characters, script, lyrics, songs and films, may not be copied, re-uploaded, dubbed, edited, monetised or used to train AI without written permission. We monitor for copies and will pursue takedowns, copyright strikes and legal action. For licensing or permission, contact us through this channel.`,
 t='\n\n#KaalCharka #HindiSciFi #IndianAnimation';
 return[
 {id:'trailer',pin:'Nine hours until dawn. What would you tell? Episode 1: Friday 15 January, 6:00 PM Pacific. Saturday 16 January, 7:30 AM in India.',rel:'Episode 1 and Subscribe',file:'kaalcharka-ep1-trailer.mp4',title:'KaalCharka | Official Trailer | Hindi Sci-Fi Animated Series',at:'2027-01-04T18:00:00-08:00',sec:119,ai:false,music:false,
